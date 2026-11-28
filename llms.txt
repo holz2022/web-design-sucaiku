@@ -5,10 +5,12 @@
 > Curated GitHub-sourced design system, anti-slop art direction, 10 aesthetic archetypes, CSS tokens, scroll-driven & view-transition rules, SVG filters, WebGL2 shaders, Bento layouts, vanilla JS motion utilities, HTML/Tailwind blocks, typography pairings, Radix/OKLCH palettes, modern React UI registries, and Lucide SVGs.
 
 ## Entrypoints
+- [llms-full.txt](./llms-full.txt): **SINGLE-URL ALL-IN-ONE DIGEST (Recommended for Web Chat AI)** — complete anti-slop rules, 8 archetype tokens, all CDN links, component class signatures, and prompt conventions in one file.
+- [registry.json](./registry.json): **Machine-Readable Catalog** — structured JSON metadata for archetypes, CSS/JS snippets, standalone UI components, and full templates.
 - [README.md](./README.md): Setup, jsDelivr CDN URLs, and overview.
 - [data_structure.md](./data_structure.md): Detailed layered table of all documents, templates, and snippets.
 - [PROMPTS_FOR_AI.md](./PROMPTS_FOR_AI.md): Ready-to-copy strict workflow prompts for web chat AI, coding agents, and visual showcase picking.
-- [index.html](./index.html): Live interactive visual showcase gallery (hosted on GitHub Pages) to preview archetypes, shaders, SVG filters, and generate prompts.
+- [index.html](./index.html): Live interactive visual showcase gallery (hosted on GitHub Pages) to preview archetypes, shaders, SVG filters, standalone UI blocks, and generate prompts.
 
 ## Full-Page Starter Templates (`templates/`)
 - [templates/01-industrial-swiss-b2b.html](./templates/01-industrial-swiss-b2b.html): Zero-radius Swiss industrial B2B site with exposed 1px grids, sticky spec sheet, marquee, chamfer masks, and `@starting-style` modal.
@@ -29,6 +31,8 @@
 - [11_webgl_shaders_and_scrollytelling.md](./11_webgl_shaders_and_scrollytelling.md): Zero-dependency WebGL2 FBM/aurora/contour shaders, Lusion DOM-to-WebGL scroll sync math, and Scrollytelling architecture.
 - [12_modern_css_scroll_and_view_transitions.md](./12_modern_css_scroll_and_view_transitions.md): Native CSS Scroll-Driven Animations, MPA/SPA View Transitions, `@starting-style`, `@container`, `:has()`, and `oklch()`.
 - [13_generative_graphics_patterns_and_blocks.md](./13_generative_graphics_patterns_and_blocks.md): Generative Bauhaus/Marble SVG artwork (`boring-avatars`), 12 CSS geometric patterns (`pattern.css`), hand-drawn highlights (`rough-notation`), split-wave/scramble text, comparison slider, number counters, and 2D particle constellation.
+- [14_component_blocks_cookbook.md](./14_component_blocks_cookbook.md): Copy-paste recipes for standalone high-craft UI blocks (scaling Dock, zero-JS CSS Grid Accordion, monthly/annual Pricing Switch, Process Timeline, Command Terminal, Status Badges).
+- [15_unconventional_layouts_and_rhythms.md](./15_unconventional_layouts_and_rhythms.md): 6 anti-cookie-cutter page composition blueprints and CJK + Latin/Monospace typographic calibration rules.
 
 ## Zero-Dependency Code Snippets
 - [snippets/design-tokens.css](./snippets/design-tokens.css): Fluid sizes, CSS `linear()` springs, multi-layer shadows, Radix hex tokens, corner-cut masks, reduced-motion guard.

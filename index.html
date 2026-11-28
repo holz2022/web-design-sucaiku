@@ -615,12 +615,122 @@
       </div>
     </section>
 
+    <!-- Exhibition 04B: Standalone High-Craft Component Blocks Lab -->
+    <section class="sec" id="standalone-components">
+      <div class="container">
+        <div class="tag-kicker">EXHIBITION 04B // STANDALONE COMPONENT BLOCKS COOKBOOK</div>
+        <h2 class="sec-title">独立高定网页组件库：邻近缩放码头、零脚本手风琴、定价开关、时间轴与终端</h2>
+        <p class="sec-sub">做局部专题组件或功能模块时直接整块拷走使用；鼠标划过下方图标坞体验平滑物理缩放，点击问答或切换定价模式查看动态切换。</p>
+
+        <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <nav class="ui-dock fx-glass-material" aria-label="物理邻近放大坞">
+            <a href="#visual-blocks" class="ui-dock-item" data-tooltip="设备样机"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></a>
+            <a href="#patterns" class="ui-dock-item" data-tooltip="几何底纹"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></a>
+            <a href="#svg-lab" class="ui-dock-item" data-tooltip="滤镜遮罩"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></a>
+            <a href="#templates" class="ui-dock-item" data-tooltip="整页骨架"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></a>
+            <a href="#prompt-builder" class="ui-dock-item" data-tooltip="提示词生成"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></a>
+          </nav>
+
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <span class="ui-badge ui-badge-accent">SINGLE-URL ALL-IN-ONE</span>
+            <a href="./llms-full.txt" class="pill-btn fx-pressable" style="text-decoration:none;">查看单链全能手册 (llms-full.txt)</a>
+            <a href="./registry.json" class="pill-btn fx-pressable" style="text-decoration:none;">机器词典 (registry.json)</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <!-- Left: Zero-JS Smooth Grid Accordion + Status Badges -->
+          <div class="spot-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+              <span class="tag-kicker" style="margin:0;">ZERO-JS GRID ACCORDION</span>
+              <div style="display:flex;gap:0.4rem;">
+                <span class="ui-badge ui-badge-success">ISO 9001</span>
+                <span class="ui-badge ui-badge-warn">IP65</span>
+              </div>
+            </div>
+            <div class="ui-accordion">
+              <details open>
+                <summary><span>为什么用原生网格过渡实现手风琴更流畅？</span><span class="ui-acc-icon" aria-hidden="true"></span></summary>
+                <div class="ui-acc-body"><div><p>利用 CSS Grid 的 0fr 至 1fr 行高插值直接平滑收放容器，彻底解决传统固定高度折叠被截断且无需挂载多余折叠脚本。</p></div></div>
+              </details>
+              <details>
+                <summary><span>单页独立组件是否支持一键切换到八套美学流派？</span><span class="ui-acc-icon" aria-hidden="true"></span></summary>
+                <div class="ui-acc-body"><div><p>所有构件色彩与圆角均自动继承页面流派变量，只需切一下顶部主题按钮，手风琴、定价卡、终端窗立刻统一换肤。</p></div></div>
+              </details>
+              <details>
+                <summary><span>普通网页聊天模型一次只读一个链接怎么用法？</span><span class="ui-acc-icon" aria-hidden="true"></span></summary>
+                <div class="ui-acc-body"><div><p>把仓库内单文件精华版地址发给它即可，里面已把八套色板、全部引用网址与组件结构浓缩在同一页正文里。</p></div></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Right: Timeline + OPC-UA Terminal Card -->
+          <div style="display:grid;gap:1.15rem;">
+            <div class="spot-box">
+              <div class="tag-kicker" style="margin-bottom:0.85rem;">ENGINEERING TIMELINE STEPS</div>
+              <ol class="ui-timeline">
+                <li class="ui-timeline-step">
+                  <span class="ui-timeline-dot">01</span>
+                  <div><h4>读取单文件全能手册与选定唯一流派</h4><p>锁定底层色彩、对比字体层级与打破单调的非对称结构节奏。</p></div>
+                </li>
+                <li class="ui-timeline-step">
+                  <span class="ui-timeline-dot">02</span>
+                  <div><h4>直挂静态加速代码并组合高定独立积木</h4><p>零打包构建成本，将设备窗、对比滑块、三维画布与矢量艺术画作拼接上线。</p></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="ui-terminal">
+              <div class="ui-terminal-bar">
+                <span>CLI / TELEMETRY STREAM</span>
+                <span class="ui-badge ui-badge-success">ONLINE</span>
+              </div>
+              <pre class="ui-terminal-body"><code><span class="t-muted">$</span> fetch-registry --url=llms-full.txt
+<span class="t-accent">[READY]</span> 8 archetypes &middot; 17 components &middot; 3 templates loaded</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly / Annual Interactive Pricing Switcher -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <div class="tag-kicker" style="margin:0;">INTERACTIVE SEGMENTED PRICING CARDS</div>
+            <strong style="font-size:1.1rem;">方案定价切换对比双卡（点击右侧切换计费周期）</strong>
+          </div>
+          <div class="ui-segmented" id="pricing-toggle">
+            <button type="button" data-cycle="monthly" aria-selected="true">单台 / 月度计费</button>
+            <button type="button" data-cycle="annual" aria-selected="false">整线 / 年度签约 (-18%)</button>
+          </div>
+        </div>
+        <div class="ui-pricing-grid">
+          <article class="ui-pricing-card">
+            <div class="tag-kicker">STANDARD UNIT</div>
+            <div class="ui-price-num">&yen;<span data-p-m="18,800" data-p-a="15,400">18,800</span></div>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">适用单店升级或独立模块试机部署。</p>
+            <ul class="ui-check-list">
+              <li>全自动温湿度闭环与数据导出接口</li>
+              <li>十二个月整机质保与远程工程指导</li>
+            </ul>
+          </article>
+          <article class="ui-pricing-card fx-border-beam">
+            <div class="tag-kicker">ENTERPRISE TURNKEY LINE</div>
+            <div class="ui-price-num">&yen;<span data-p-m="68,000" data-p-a="55,800">68,000</span></div>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">面向中央厨房与连续产线定制交钥匙工程。</p>
+            <ul class="ui-check-list">
+              <li>全厂能耗遥测平台与总线直连协议</li>
+              <li>含现场勘测排版与四十八小时备件响应</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Exhibition 05: Enhanced Prompt Composer -->
     <section class="sec" id="prompt-builder">
       <div class="container">
         <div class="tag-kicker">EXHIBITION 05 // 8-ARCHETYPE AI PROMPT COMPOSER</div>
         <h2 class="sec-title">一键组装发给任意大模型的精确设计施工指令</h2>
-        <p class="sec-sub">自由组合八套流派、十二款几何底纹、粒子/着色器画布与全套视觉积木，复制右侧文本发给大模型即可稳定出图。</p>
+        <p class="sec-sub">自由组合八套流派、反常规页面节奏、几何底纹与粒子/着色器画布，右侧默认引用单文件全量入口，网页大模型读一个链接就能懂全库。</p>
 
         <div class="builder-grid">
           <div style="display:grid;gap:0.85rem;align-content:start;">
@@ -643,6 +753,16 @@
                 <option value="templates/01-industrial-swiss-b2b.html">01 工业制造与商业装备官网骨架</option>
                 <option value="templates/02-dark-studio-saas.html" selected>02 暖黑科技与软件旗舰骨架</option>
                 <option value="templates/03-warm-editorial-story.html">03 高定工艺与品牌长卷骨架</option>
+                <option value="14_component_blocks_cookbook.md">04 不做整站，只开发高定独立组件模块</option>
+              </select>
+            </label>
+            <label>
+              <div class="tag-kicker">3. 反常规版式节奏（拒绝三栏套模板）</div>
+              <select id="p-rhythm" class="builder-select">
+                <option value="科技旗舰矩阵流（单焦点动态首屏 + 跑马灯 + 错落8+4矩阵 + 分段定价）" selected>科技旗舰矩阵流（Hero舞台 + 8/4错落网格 + 定价开关）</option>
+                <option value="工业规格手册流（暴露1px指标格 + 粘性图纸规格表 + 原生平滑问答）">工业规格手册流（1px指标矩阵 + 粘性规格表 + 手风琴）</option>
+                <option value="交互对比证明流（拖拽前后对比滑块 + 交付步骤时间轴 + 立体叠卡）">交互对比证明流（前后对比滑块 + 时间轴 + 立体叠卡）</option>
+                <option value="期刊杂志长卷流（左定吸顶导航 + 右侧长图文叙事与拱门画框）">期刊杂志长卷流（左侧吸顶索引 + 右侧宽幅图文长卷）</option>
               </select>
             </label>
             <label>
@@ -686,7 +806,7 @@
   <footer style="padding:2.5rem 0;color:var(--fx-muted);font-size:0.84rem;">
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
       <span>WEB DESIGN ASSETS SHOWCASE // holz2022/web-design-sucaiku</span>
-      <span><a href="./PROMPTS_FOR_AI.md" style="color:inherit;">PROMPTS_FOR_AI.md</a> &middot; <a href="./13_generative_graphics_patterns_and_blocks.md" style="color:inherit;">13_generative_graphics_patterns_and_blocks.md</a> &middot; <a href="./llms.txt" style="color:inherit;">llms.txt</a></span>
+      <span><a href="./llms-full.txt" style="color:inherit;">llms-full.txt</a> &middot; <a href="./registry.json" style="color:inherit;">registry.json</a> &middot; <a href="./14_component_blocks_cookbook.md" style="color:inherit;">14_component_blocks_cookbook.md</a> &middot; <a href="./15_unconventional_layouts_and_rhythms.md" style="color:inherit;">15_unconventional_layouts_and_rhythms.md</a></span>
     </div>
   </footer>
 
@@ -860,9 +980,23 @@
     document.getElementById('open-modal-btn')?.addEventListener('click', () => dlg.showModal());
     document.getElementById('close-modal-btn')?.addEventListener('click', () => dlg.close());
 
-    // Prompt Builder
+    // Pricing Billing Cycle Switcher
+    document.querySelectorAll('#pricing-toggle button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cycle = btn.getAttribute('data-cycle');
+        document.querySelectorAll('#pricing-toggle button').forEach((b) =>
+          b.setAttribute('aria-selected', String(b === btn))
+        );
+        document.querySelectorAll('[data-p-m]').forEach((el) => {
+          el.textContent = cycle === 'annual' ? el.getAttribute('data-p-a') : el.getAttribute('data-p-m');
+        });
+      });
+    });
+
+    // Prompt Builder (Upgraded with Single-URL llms-full.txt & Layout Blueprint)
     const archSel = document.getElementById('p-arch');
     const tplSel = document.getElementById('p-tpl');
+    const rhythmSel = document.getElementById('p-rhythm');
     const shSel = document.getElementById('p-shader');
     const patSel = document.getElementById('p-pat');
     const topicInp = document.getElementById('p-topic');
@@ -874,22 +1008,22 @@
           ? `启用 creative-blocks.js 的交互粒子星云连线 initParticleConstellation() 叠底纹 ${patSel.value}`
           : `首屏启用 shader-canvas.js 的三维着色器 ${shSel.value} 叠底纹 ${patSel.value}`;
       outArea.value =
-`请先联网读取我的公开网页设计素材库后严格施工：
-1. 资源地图：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt
-2. 审美红线：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/08_art_direction_and_anti_slop.md
-3. 视觉积木：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/13_generative_graphics_patterns_and_blocks.md
-4. 骨架基准：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/${tplSel.value}
+`请先联网读取这份单链接全量设计手册后严格施工（含全部色板、CDN 地址与独立组件类）：
+1. 单链接全能手册：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms-full.txt
+2. 组件/版式深度参考：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/${tplSel.value}
+（如需按结构化字段检视全部构件可参考 registry.json）
 
 本页面定稿参数：
 - 唯一美学流派：${archSel.value}
+- 页面版式骨架节奏：${rhythmSel?.value || '反常规错落排版'}
 - 背景引擎与纹理：${bgCmd}
 - 直接挂载 CDN 底座：design-tokens.css、backgrounds.css、bento-layouts.css、modern-css-fx.css、ui-components.css、motion-utils.js、shader-canvas.js、creative-blocks.js
-- 视觉要求：禁止空白素色卡片堆砌，务必使用硬件框、等宽参数表、程序化矢量插画或数据走势曲线丰富画面。
+- 中文排印与画面要求：汉字正文行高 1.72 以上配等宽数字 tabular-nums；严禁连续两屏相同栏数或空白素色文字卡堆砌，务必使用硬件窗框、手风琴、对比滑块、程序化矢量插画或曲线图丰富表现。
 
 目标行业与具体内容需求：
 ${topicInp.value.trim()}`;
     };
-    [archSel, tplSel, shSel, patSel, topicInp].forEach((el) => el?.addEventListener('input', buildPrompt));
+    [archSel, tplSel, rhythmSel, shSel, patSel, topicInp].forEach((el) => el?.addEventListener('input', buildPrompt));
     buildPrompt();
 
     document.getElementById('copy-prompt')?.addEventListener('click', async (e) => {

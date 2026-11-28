@@ -7,10 +7,12 @@
 将本仓库设为 **Public** 后，任意 AI Agent、网页项目或构建脚本可直接通过以下地址读取文档或引入静态样式脚本：
 
 ### 1. AI 跨平台入口（给 Claude / ChatGPT / Cursor / Antigravity 读取）
-- **在线可视化展厅**：`https://holz2022.github.io/web-design-sucaiku/`（可直接在浏览器预览流派换肤、着色器、SVG 滤镜与生成提示词）
+- **在线可视化展厅**：`https://holz2022.github.io/web-design-sucaiku/`（可直接在浏览器预览 8 套流派换肤、着色器、SVG 滤镜、独立组件与生成提示词）
+- **单文件全量 AI 直读入口（推荐给网页端聊天 AI）**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms-full.txt`（把全部规范、色值、CDN 与积木类名浓缩在一个网址里，单轮抓取即完全掌握）
+- **机器可读组件词典**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/registry.json`
 - **提示词手册**：[`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) — 直接复制给外部大模型的话术模板
 - **GitHub 仓库主页**：`https://github.com/holz2022/web-design-sucaiku`
-- **AI 总索引文件**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt`
+- **AI 轻量导航清单**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt`
 - **分层目录**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/data_structure.md`
 
 ### 2. 网页直接 `<link>` / `<script>` 引入（通过 jsDelivr CDN）
@@ -70,6 +72,9 @@
 - [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) — WebGL2 着色器画布、Lusion DOM-WebGL 滚动像素同步与 Scrollytelling 编排
 - [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) — 原生 CSS Scroll-Driven 滚动动画、View Transitions、`@starting-style`、`@container` 与 `oklch()`
 - [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) — 程序化矢量图形、12 款纯 CSS 几何底纹、对比滑块、数字滚动与粒子连线积木
+- [`14_component_blocks_cookbook.md`](./14_component_blocks_cookbook.md) — 物理放大 Dock 坞、零 JS 手风琴、动态定价对比卡、时间轴与遥测终端组件配方
+- [`15_unconventional_layouts_and_rhythms.md`](./15_unconventional_layouts_and_rhythms.md) — 打破常规的 6 套页面版式骨架与中文高定排印混排法则
+- [`llms-full.txt`](./llms-full.txt) & [`registry.json`](./registry.json) — 面向普通聊天 AI 与编程智能体的单文件全量入口与结构化组件词典
 - [`snippets/`](./snippets) — 9 个零依赖可直接引入的 CSS / ES Module / SVG 源码文件
 
 ---

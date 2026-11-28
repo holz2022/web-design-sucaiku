@@ -8,7 +8,9 @@
 
 | 文件 | 用途与定位 | 适用场景 |
 | :--- | :--- | :--- |
-| [`index.html`](./index.html) | 在线可视化素材展厅首页（支持 4 套流派一键换肤、WebGL2 着色器/SVG 滤镜实时试玩与提示词生成） | 浏览器挑款预览 / GitHub Pages 展示站点 |
+| [`llms-full.txt`](./llms-full.txt) | **单文件全量 AI 精华入口**（8 套流派参数、全部 CDN 链接、积木类名与版式规范全浓缩在一处） | 只能抓取单个网址的普通网页端 AI 一轮掌握全库 |
+| [`registry.json`](./registry.json) | 机器可读全库结构化词典（Archetypes、Components、CDN Assets 元数据） | 智能体、代码生成器与自动化脚本按字段检索 |
+| [`index.html`](./index.html) | 在线可视化素材展厅首页（支持 8 套流派一键换肤、着色器/粒子/滤镜/独立组件实时试玩与提示词生成） | 浏览器挑款预览 / GitHub Pages 展示站点 |
 | [`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) | 给普通网页版 AI、编程 Agent 与“看展厅点菜”的标准复制即用提示词模板 | 跨平台喂给外部大模型快速出高质量页面 |
 | [`templates/01-industrial-swiss-b2b.html`](./templates/01-industrial-swiss-b2b.html) | 完整单页骨架 01：瑞士工业印刷 + B2B 装备官网（暴露网格 + Sticky 规格书 + 原生询盘弹窗） | 工业设备、外贸建站、机械制造 |
 | [`templates/02-dark-studio-saas.html`](./templates/02-dark-studio-saas.html) | 完整单页骨架 02：暖黑工程豪华 + SaaS 旗舰页（WebGL2 首屏 + Bento + BorderBeam + 3D 倾斜） | AI 工具、研发平台、现代软件官网 |
@@ -31,6 +33,8 @@
 | [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) | `awesome-webgl`、`awesome-creative-coding`、`lusionltd/WebGL-Scroll-Sync`、`basementstudio/scrollytelling` | 零依赖 WebGL2 着色器背景集成、Lusion DOM-WebGL 滚动像素同步公式与长篇 Scrollytelling 编排 |
 | [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) | `GoogleChromeLabs/view-transitions-toolkit`、W3C CSS Scroll-Driven / `@starting-style` | 纯 CSS 滚动驱动动画、MPA 跨页共享元素转场、`@starting-style`、`@container`、`:has()` 与 `oklch()` |
 | [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) | `pattern.css`、`rough-notation`、`boring-avatars`、`SplitType`、`tsparticles`、`21st-dev` | 程序化包豪斯/大理石矢量插画、12 款纯 CSS 几何底纹、硬件外框、对比拖拽滑块、数字滚动与手绘重点标注 |
+| [`14_component_blocks_cookbook.md`](./14_component_blocks_cookbook.md) | Apple Dock / 原生手风琴 / 定价切换 / 时间轴 / 终端与徽章芯片 | 高定独立组件积木配方手册：单组件或局部板块直接按语义结构拷走即用 |
+| [`15_unconventional_layouts_and_rhythms.md`](./15_unconventional_layouts_and_rhythms.md) | 反套路页面版式工程与中文排印规范 | 6 套打破默认三栏套路的版式蓝图与中文/西文/等宽数字混排校对法则 |
 
 ## 即插即用代码资产 (`snippets/`)
 

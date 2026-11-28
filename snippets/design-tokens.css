@@ -4,11 +4,11 @@
    ========================================================================== */
 
 :where(html) {
-  /* ── 1. Font Stacks (Open Props) ── */
-  --font-system-ui: system-ui, sans-serif;
-  --font-editorial: 'Instrument Serif', 'DM Serif Display', 'Iowan Old Style', Georgia, serif;
-  --font-humanist: 'Plus Jakarta Sans', 'Inter', Seravek, 'Segoe UI', sans-serif;
-  --font-industrial: 'Space Grotesk', 'IBM Plex Sans', Bahnschrift, 'DIN Alternate', sans-serif;
+  /* ── 1. Font Stacks (Open Props + High-Craft CJK Support) ── */
+  --font-system-ui: system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', sans-serif;
+  --font-editorial: 'Instrument Serif', 'DM Serif Display', 'Iowan Old Style', 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-humanist: 'Plus Jakarta Sans', 'Inter', Seravek, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', sans-serif;
+  --font-industrial: 'Space Grotesk', 'IBM Plex Sans', Bahnschrift, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
   --font-mono-tech: 'JetBrains Mono', 'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace;
 
   /* ── 2. Fluid Sizes & Leading ── */

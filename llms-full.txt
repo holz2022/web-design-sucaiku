@@ -1,0 +1,107 @@
+# Web Design Assets Library — ALL-IN-ONE AI CONTEXT (`llms-full.txt`)
+> Repo: https://github.com/holz2022/web-design-sucaiku
+> Visual Showcase: https://holz2022.github.io/web-design-sucaiku/
+> Machine Registry: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/registry.json
+> Purpose: Single-URL complete reference for LLMs to build distinctive, non-generic websites and standalone UI components.
+
+================================================================================
+1. ZERO-DEPENDENCY CDN ASSETS (LOAD DIRECTLY IN <head> / <body>)
+================================================================================
+CSS (load in order):
+  1. https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/design-tokens.css
+  2. https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/backgrounds.css
+  3. https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/bento-layouts.css
+  4. https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/modern-css-fx.css
+  5. https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/ui-components.css
+
+ES Modules (<script type="module">):
+  - Motion/Interaction: https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/motion-utils.js
+    Exports: initSpotlightCards(), initTiltCards(), initMagneticElements(), initScrollReveal(), initScrollProgress()
+  - WebGL2 Shaders: https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/shader-canvas.js
+    Exports: initShaderCanvas(selectorOrEl, { preset: 'silk-mesh'|'aurora-ribbon'|'topo-contour', colors: [hex0, hex1, hex2], grain: 0.035, speed: 1.0 })
+  - Creative Blocks: https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/creative-blocks.js
+    Exports: renderBauhausArtSVG(seed, colors, size, square), renderMarbleArtSVG(seed, colors, size, square), initSplitWave(), initScrambleText(), initCountUp(), initHandDrawnHighlight(), initCompareSlider(), initParticleConstellation(el, { count, color, linkDistance })
+
+SVG Filters & Clip Masks (inline once in <body>):
+  Raw source: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/snippets/svg-filters.html
+  IDs: #fx-goo-metaball, #fx-liquid-turbulence, #fx-liquid-glass, #fx-chromatic-split, #fx-film-grain,
+       #clip-editorial-arch, #clip-organic-blob, #clip-chamfer-frame, #clip-diagonal-blade
+
+================================================================================
+2. ANTI-SLOP ENGINEERING RULES (MANDATORY)
+================================================================================
+FORBIDDEN DEFAULTS:
+  - NO generic purple/cyan/pink neon radial glows or dark gradients unless specified.
+  - NO meaningless glowing card shadows (`box-shadow: 0 0 30px purple`).
+  - NO uniform default Inter display type everywhere; pair high-contrast display fonts (`clamp(2.5rem, 5.4vw, 4.5rem)`, letter-spacing `-0.03em`) with `tabular-nums` monospace metadata.
+  - NO boring Hero -> 3 Cards -> 3 Cards -> Footer layout repetition.
+  - NO `scale(0)` modal popups (start from `scale(0.95)` anchored to trigger) and NO `transition: all`.
+  - NO pure `#000`/`#fff` harsh collision where warm tint (`#08090a`, `#f4f4f0`, `#f1ecde`) elevates craft.
+  - Always include `@media (prefers-reduced-motion: reduce)` safety and keep UI transitions under 300ms (`cubic-bezier(0.22, 1, 0.36, 1)`).
+
+================================================================================
+3. 8 BUILT-IN AESTHETIC ARCHETYPES (SET <html data-archetype="...">)
+================================================================================
+1. `dark-studio` (Linear/Vercel Warm Dark):
+   bg `#08090a`, surface `#16171c`, ink `#f7f8f8`, hairline `rgba(255,255,255,0.08)`, accent `#5e6ad2`, radius `12px`.
+2. `swiss-print` (Swiss Industrial Grid / Dieter Rams):
+   bg `#f4f4f0`, surface `#eae8e3`, ink `#050505`, hairline `#111111`, accent `#e61919`, radius `0px`.
+3. `warm-editorial` (Stripe Press / Aesop Serif & Cream):
+   bg `#f1ecde`, surface `#e6dcc4`, ink `#1a1a18`, hairline `#c8bea4`, accent `#a04a2a`, radius `0px`.
+4. `forest-atelier` (Organic Forest & Matte Gold):
+   bg `#0c1d17`, surface `#132a22`, ink `#eae6da`, hairline `rgba(212,175,55,0.22)`, accent `#d4af37`, radius `6px`.
+5. `bauhaus-poster` (Bold Geometric Primaries):
+   bg `#f7f2e7`, surface `#ffffff`, ink `#111111`, hairline `#111111`, accent `#1b499f`, radius `0px`.
+6. `ocean-glass` (Deep Abyssal Navy & Glacier Cyan):
+   bg `#060e1f`, surface `#0b1a33`, ink `#e2e8f0`, hairline `rgba(56,189,248,0.22)`, accent `#0284c7`, radius `14px`.
+7. `crt-telemetry` (High-Density Mission Terminal):
+   bg `#0a0a0a`, surface `#121212`, ink `#eaeaea`, hairline `#27272a`, accent `#e61919` (+ `#4af626` telemetry dot), radius `0px`.
+8. `chrome-y2k` (Architectural Silver & Indigo):
+   bg `#e4e9f0`, surface `#f5f7fa`, ink `#0f172a`, hairline `#b8c2d0`, accent `#4f46e5`, radius `18px`.
+
+================================================================================
+4. READY CSS CLASS & HTML COMPONENT QUICK REFERENCE
+================================================================================
+LAYOUTS (`bento-layouts.css`):
+  - `.bento-grid` > `.bento-cell` (`.bento-span-8`, `.bento-span-6`, `.bento-span-4`, `.bento-tall`)
+  - `.hairline-matrix`: zero-gap 1px grid cells (`--matrix-surface`, `--matrix-line`)
+  - `.editorial-sticky-split` > narrative column + `.editorial-sticky-panel`
+  - `.spec-dl`: key-value engineering table (`<div><dt>Key</dt><dd>Value</dd></div>`, auto `tabular-nums`)
+
+BACKGROUNDS & GEOMETRY (`backgrounds.css`):
+  - Technical grids/auras: `.bg-grid-light`, `.bg-grid-light-fade`, `.bg-grid-dark`, `.bg-grid-dark-spotlight`, `.bg-dark-amber-aura`, `.bg-dark-blue-aura`, `.bg-dots-light`, `.bg-dots-dark`
+  - Geometric fills (color-driven via `color`): `.pattern-crosshatch`, `.pattern-diagonal-stripe`, `.pattern-checks-md`, `.pattern-cross-dots-md`, `.pattern-zigzag-md`, `.pattern-triangles-md`, `.pattern-diagonal-lines-md`, `.pattern-vertical-stripes-md`, `.fx-text-pattern`
+  - Texture overlay: `.noise-overlay`
+
+MODERN CSS FX (`modern-css-fx.css`):
+  - `.fx-grid-exposed`: exposed 1px structured grid using archetype `--fx-hairline`
+  - `.fx-glass-material`: Apple blur + saturate(180%) + top 1px bright specular bevel
+  - `.fx-border-beam`: pure CSS `@property` rotating conic-gradient edge highlight
+  - `.fx-dim-siblings`: hovers focus active child and dims siblings via `:has()`
+  - `.fx-marquee` > `.fx-marquee-track` (duplicated twice for seamless infinite loop)
+  - `.fx-pressable`: instant tactile `:active { transform: scale(0.97) }`
+  - `.fx-scroll-reveal`, `.fx-scroll-clip-unveil`, `.fx-scroll-progress-native`: GPU Scroll-Driven Animations
+  - `dialog.fx-dialog`, `.fx-popover`: `@starting-style` + `allow-discrete` smooth entry/exit
+  - `.fx-cq-container` > `.fx-cq-split`: Container Query responsive split
+
+STANDALONE UI BUILDING BLOCKS (`ui-components.css` + `creative-blocks.js`):
+  - Hardware Browser Window: `<div class="ui-browser-frame"><div class="ui-browser-bar"><div class="ui-browser-dots"><span></span><span></span><span></span></div><div class="ui-browser-url">...</div></div>...</div>`
+  - Draggable Before/After Comparison: `<div class="ui-compare" data-compare><div class="ui-compare-before">...</div><div class="ui-compare-after">...</div><div class="ui-compare-divider"><div class="ui-compare-handle">&harr;</div></div></div>`
+  - Apple Scaling Hover Dock: `<nav class="ui-dock"><a class="ui-dock-item" data-tooltip="Home">...</a>...</nav>`
+  - Smooth Zero-JS CSS Grid Accordion: `<div class="ui-accordion"><details open><summary>Question<span></span></summary><div class="ui-acc-body"><div><p>Answer</p></div></div></details></div>`
+  - Monthly/Annual Segmented Pricing: `<div class="ui-segmented"><button aria-selected="true">Monthly</button>...</div>` + `<div class="ui-pricing-grid">`
+  - Process Step Timeline: `<ol class="ui-timeline"><li class="ui-timeline-step">...</li></ol>`
+  - Command Terminal Card: `<div class="ui-terminal"><div class="ui-terminal-bar">...</div><pre class="ui-terminal-body">...</pre></div>`
+  - Corner Crosshairs Box: `<div class="ui-crosshair-box">`
+  - Stacked Hover Deck: `<div class="ui-card-stack"><div class="stack-layer">...</div>...</div>`
+  - Interactive Kinetic Typography: `[data-split-wave]`, `[data-scramble]`, `[data-count-to]`, `[data-rough="underline|circle|box"]`
+
+================================================================================
+5. FULL-PAGE STARTER TEMPLATES & DEEP GUIDES
+================================================================================
+- Full Showcase Demo: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/index.html
+- Swiss Industrial B2B Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/01-industrial-swiss-b2b.html
+- Dark Studio SaaS Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/02-dark-studio-saas.html
+- Warm Editorial Story Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/03-warm-editorial-story.html
+- Deep Cookbook for Standalone Components: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/14_component_blocks_cookbook.md
+- Unconventional Page Layouts & CJK Typography: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/15_unconventional_layouts_and_rhythms.md

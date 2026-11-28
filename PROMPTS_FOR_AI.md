@@ -13,26 +13,19 @@
 适合 **ChatGPT / Claude / DeepSeek / Kimi / 通义千问 / Gemini** 等网页端对话框：
 
 ```text
-请先联网读取以下两个网址作为本次网页开发的唯一设计规范与代码底座：
-1. 资源地图：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt
-2. 审美准则：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/08_art_direction_and_anti_slop.md
+请先联网读取这份单文件全量设计系统手册（包含 8 套美学流派精确色板、全套 CDN 组件与反套路红线）：
+https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms-full.txt
 
-如果你需要参考成品页面结构，请再读取其中一个最贴近本次业务的骨架样本：
+（可选参考其中一套完整页面结构，如仅做局部独立组件可查阅 14_component_blocks_cookbook.md）：
 - 工业制造 / B2B 官网：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/01-industrial-swiss-b2b.html
 - 现代 SaaS / 科技产品：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/02-dark-studio-saas.html
 - 高定品牌 / 社论故事：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/03-warm-editorial-story.html
 
 强制执行规则：
-1. 先声明本次选用的【唯一美学流派】、【主辅色彩】、【字体层级】与【动效克制原则】，严禁出现默认 AI 廉价紫粉发光渐变、无意义悬停光晕、`scale(0)` 弹窗与 `transition: all`。
-2. 在输出的单文件 HTML 中，直接通过 <link> 和 <script type="module"> 引入以下免构建加速地址，禁止手写重复底层样式：
-   - https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/design-tokens.css
-   - https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/backgrounds.css
-   - https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/bento-layouts.css
-   - https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/modern-css-fx.css
-   - https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/motion-utils.js
-   - （如需三维背景）https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/shader-canvas.js
-3. 现在请为我制作以下网页：
-【在这里填写你的行业、核心卖点、栏目结构与语言要求】
+1. 先声明本次选用的【唯一美学流派 (`data-archetype`)】、【反常规版式节奏（拒绝全站三栏套模板）】与【字体层级】，严禁出现默认 AI 廉价紫粉发光渐变、无意义悬停光晕、`scale(0)` 弹窗与 `transition: all`。
+2. 在输出的单文件 HTML 中，直接通过 <link> 和 <script type="module"> 引入 `llms-full.txt` 列出的 CDN 地址（`design-tokens.css` / `backgrounds.css` / `bento-layouts.css` / `modern-css-fx.css` / `ui-components.css` / `motion-utils.js` / `shader-canvas.js` / `creative-blocks.js`），禁止手写重复底层样式或留下空文字方框。
+3. 现在请为我制作以下网页或独立组件：
+【在这里填写你的行业、核心卖点、需要的组件积木或页面结构】
 ```
 
 ---

@@ -1,0 +1,134 @@
+{
+  "name": "web-design-sucaiku",
+  "repository": "https://github.com/holz2022/web-design-sucaiku",
+  "showcaseUrl": "https://holz2022.github.io/web-design-sucaiku/",
+  "rawBase": "https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/",
+  "cdnBase": "https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/",
+  "entrypoints": {
+    "llmsFull": "llms-full.txt",
+    "llmsIndex": "llms.txt",
+    "dataStructure": "data_structure.md",
+    "prompts": "PROMPTS_FOR_AI.md"
+  },
+  "cdnAssets": {
+    "styles": [
+      "snippets/design-tokens.css",
+      "snippets/backgrounds.css",
+      "snippets/bento-layouts.css",
+      "snippets/modern-css-fx.css",
+      "snippets/ui-components.css"
+    ],
+    "scripts": [
+      "snippets/motion-utils.js",
+      "snippets/shader-canvas.js",
+      "snippets/creative-blocks.js"
+    ],
+    "inlineSvgHtml": "snippets/svg-filters.html"
+  },
+  "archetypes": [
+    {
+      "id": "dark-studio",
+      "label": "暖黑工程豪华 (Linear/Vercel)",
+      "bg": "#08090a",
+      "surface": "#16171c",
+      "ink": "#f7f8f8",
+      "accent": "#5e6ad2",
+      "radius": "12px",
+      "bestFor": ["SaaS", "AI Tools", "Developer Platforms"]
+    },
+    {
+      "id": "swiss-print",
+      "label": "瑞士工业印刷 (Dieter Rams/Vignelli)",
+      "bg": "#f4f4f0",
+      "surface": "#eae8e3",
+      "ink": "#050505",
+      "accent": "#e61919",
+      "radius": "0px",
+      "bestFor": ["Manufacturing", "B2B Equipment", "Architecture"]
+    },
+    {
+      "id": "warm-editorial",
+      "label": "温润社论出版 (Stripe Press/Aesop)",
+      "bg": "#f1ecde",
+      "surface": "#e6dcc4",
+      "ink": "#1a1a18",
+      "accent": "#a04a2a",
+      "radius": "0px",
+      "bestFor": ["Publishing", "Artisan Consumer", "Hospitality"]
+    },
+    {
+      "id": "forest-atelier",
+      "label": "深森林有机奢华 (Pine + Matte Gold)",
+      "bg": "#0c1d17",
+      "surface": "#132a22",
+      "ink": "#eae6da",
+      "accent": "#d4af37",
+      "radius": "6px",
+      "bestFor": ["Luxury Food", "Bespoke Interiors", "Boutique Brands"]
+    },
+    {
+      "id": "bauhaus-poster",
+      "label": "包豪斯原色撞击 (High-Contrast Geometric)",
+      "bg": "#f7f2e7",
+      "surface": "#ffffff",
+      "ink": "#111111",
+      "accent": "#1b499f",
+      "radius": "0px",
+      "bestFor": ["Creative Studios", "Events", "Exhibitions"]
+    },
+    {
+      "id": "ocean-glass",
+      "label": "深海极光架构 (Midnight Navy + Cyan)",
+      "bg": "#060e1f",
+      "surface": "#0b1a33",
+      "ink": "#e2e8f0",
+      "accent": "#0284c7",
+      "radius": "14px",
+      "bestFor": ["Marine Tech", "Data Cloud", "Hardware Telemetry"]
+    },
+    {
+      "id": "crt-telemetry",
+      "label": "战术遥测终端 (CRT Monospace Terminal)",
+      "bg": "#0a0a0a",
+      "surface": "#121212",
+      "ink": "#eaeaea",
+      "accent": "#e61919",
+      "radius": "0px",
+      "bestFor": ["Monitoring", "CLI Docs", "Security Dashboards"]
+    },
+    {
+      "id": "chrome-y2k",
+      "label": "液态铬银未来 (Metallic High-Radius)",
+      "bg": "#e4e9f0",
+      "surface": "#f5f7fa",
+      "ink": "#0f172a",
+      "accent": "#4f46e5",
+      "radius": "18px",
+      "bestFor": ["Fashion", "Music Tech", "Consumer Apps"]
+    }
+  ],
+  "components": [
+    { "id": "browser-frame", "css": ".ui-browser-frame", "source": "snippets/ui-components.css" },
+    { "id": "compare-slider", "css": ".ui-compare", "js": "initCompareSlider('[data-compare]')", "source": "snippets/creative-blocks.js" },
+    { "id": "hover-dock", "css": ".ui-dock", "source": "snippets/ui-components.css" },
+    { "id": "grid-accordion", "css": ".ui-accordion", "source": "snippets/ui-components.css" },
+    { "id": "pricing-switcher", "css": ".ui-pricing-grid", "source": "snippets/ui-components.css" },
+    { "id": "process-timeline", "css": ".ui-timeline", "source": "snippets/ui-components.css" },
+    { "id": "command-terminal", "css": ".ui-terminal", "source": "snippets/ui-components.css" },
+    { "id": "card-stack", "css": ".ui-card-stack", "source": "snippets/ui-components.css" },
+    { "id": "border-beam", "css": ".fx-border-beam", "source": "snippets/modern-css-fx.css" },
+    { "id": "spotlight-card", "js": "initSpotlightCards('[data-spotlight]')", "source": "snippets/motion-utils.js" },
+    { "id": "tilt-card", "js": "initTiltCards('[data-tilt]')", "source": "snippets/motion-utils.js" },
+    { "id": "shader-canvas", "js": "initShaderCanvas('#canvas', { preset })", "presets": ["silk-mesh", "aurora-ribbon", "topo-contour"] },
+    { "id": "particle-constellation", "js": "initParticleConstellation('#canvas')", "source": "snippets/creative-blocks.js" },
+    { "id": "bauhaus-marble-art", "js": "renderBauhausArtSVG / renderMarbleArtSVG", "source": "snippets/creative-blocks.js" },
+    { "id": "rough-highlight", "js": "initHandDrawnHighlight('[data-rough]')", "source": "snippets/creative-blocks.js" },
+    { "id": "split-wave", "js": "initSplitWave('[data-split-wave]')", "source": "snippets/creative-blocks.js" },
+    { "id": "count-up", "js": "initCountUp('[data-count-to]')", "source": "snippets/creative-blocks.js" }
+  ],
+  "templates": [
+    "templates/01-industrial-swiss-b2b.html",
+    "templates/02-dark-studio-saas.html",
+    "templates/03-warm-editorial-story.html"
+  ]
+}
