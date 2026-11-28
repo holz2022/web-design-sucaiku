@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Design Tokens — Curated from argyleink/open-props & radix-ui/colors (MIT)
+   Zero-dependency CSS custom properties for any HTML / CMS / React project.
+   ========================================================================== */
+
+:where(html) {
+  /* ── 1. Font Stacks (Open Props) ── */
+  --font-system-ui: system-ui, sans-serif;
+  --font-editorial: 'Instrument Serif', 'DM Serif Display', 'Iowan Old Style', Georgia, serif;
+  --font-humanist: 'Plus Jakarta Sans', 'Inter', Seravek, 'Segoe UI', sans-serif;
+  --font-industrial: 'Space Grotesk', 'IBM Plex Sans', Bahnschrift, 'DIN Alternate', sans-serif;
+  --font-mono-tech: 'JetBrains Mono', 'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* ── 2. Fluid Sizes & Leading ── */
+  --size-fluid-1: clamp(0.875rem, 1.2vw, 1rem);
+  --size-fluid-2: clamp(1rem, 1.8vw, 1.25rem);
+  --size-fluid-3: clamp(1.375rem, 3vw, 2.25rem);
+  --size-fluid-4: clamp(2rem, 5vw, 3.75rem);
+  --size-fluid-hero: clamp(2.5rem, 5.4vw, 4.5rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  /* ── 3. Motion Easings (Open Props cubic-bezier + CSS linear() spring) ── */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-elastic-out: cubic-bezier(0.5, 1, 0.75, 1.25);
+  --ease-spring-1: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
+    0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001
+  );
+  --ease-spring-2: linear(
+    0, 0.007, 0.029 2.2%, 0.118 4.7%, 0.625 14.4%, 0.826 19%, 0.902, 0.962,
+    1.008 26.1%, 1.041 28.7%, 1.064 32.1%, 1.07 36%, 1.061 40.5%, 1.015 53.4%,
+    0.999 61.6%, 0.995 71.2%, 1
+  );
+
+  /* ── 4. Multi-Layered Elevation Shadows (Open Props) ── */
+  --shadow-color: 220 3% 15%;
+  --shadow-strength: 1%;
+  --shadow-sm: 0 1px 2px -1px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 9%));
+  --shadow-md:
+    0 3px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
+    0 7px 14px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%));
+  --shadow-lg:
+    0 -2px 5px 0 hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
+    0 2px 2px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
+    0 5px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 4%)),
+    0 9px 9px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
+    0 16px 16px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 6%));
+  --shadow-xl:
+    0 -1px 2px 0 hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
+    0 7px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
+    0 22px 18px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
+    0 41px 33px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 6%)),
+    0 100px 80px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 7%));
+  --inner-bevel: inset 0 -0.5px 0 0 rgba(255, 255, 255, 0.14), inset 0 0.5px 0 0 rgba(0, 0, 0, 0.25);
+
+  /* ── 5. Radix Accessible Color Scales (Light & Dark Core Anchors) ── */
+  --rx-slate-1: #fcfcfd;
+  --rx-slate-3: #f0f0f3;
+  --rx-slate-6: #d9d9e0;
+  --rx-slate-9: #8b8d98;
+  --rx-slate-11: #60646c;
+  --rx-slate-12: #1c2024;
+
+  --rx-slate-dark-1: #111113;
+  --rx-slate-dark-2: #18191b;
+  --rx-slate-dark-4: #272a2d;
+  --rx-slate-dark-6: #363a3f;
+  --rx-slate-dark-11: #b0b4ba;
+  --rx-slate-dark-12: #edeef0;
+
+  --rx-sand-1: #fdfdfc;
+  --rx-sand-3: #f1f0ef;
+  --rx-sand-6: #dad9d6;
+  --rx-sand-11: #63635e;
+  --rx-sand-12: #21201c;
+
+  --rx-gold-7: #cbc0aa;
+  --rx-gold-9: #978365;
+  --rx-gold-11: #71624b;
+  --rx-gold-dark-9: #978365;
+  --rx-gold-dark-11: #cbb99f;
+
+  --rx-amber-9: #ffc53d;
+  --rx-amber-11: #ab6400;
+  --rx-blue-9: #0090ff;
+  --rx-blue-11: #0d74ce;
+
+  /* ── 6. Architectural Corner-Cut Masks (Open Props) ── */
+  --mask-chamfer-sm:
+    conic-gradient(from -45deg at 1rem 1rem, #0000 25%, #000 0) -1rem 0 / 100% 51% repeat-x,
+    conic-gradient(from 135deg at 1rem calc(100% - 1rem), #0000 25%, #000 0) -1rem 100% / 100% 51% repeat-x;
+  --mask-chamfer-md:
+    conic-gradient(from -45deg at 2rem 2rem, #0000 25%, #000 0) -2rem 0 / 100% 51% repeat-x,
+    conic-gradient(from 135deg at 2rem calc(100% - 2rem), #0000 25%, #000 0) -2rem 100% / 100% 51% repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

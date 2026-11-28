@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Asymmetric Bento Grid & High-Craft Layout Primitives
+   Works in plain HTML / EyouCMS / Astro / React without Tailwind dependency.
+   ========================================================================== */
+
+/* ── 1. Bento Grid (Asymmetric 12-Col Architectural Showcase) ── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bento-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.25s ease;
+}
+
+.bento-cell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(185, 155, 104, 0.55);
+}
+
+.bento-span-8 { grid-column: span 8; }
+.bento-span-6 { grid-column: span 6; }
+.bento-span-4 { grid-column: span 4; }
+.bento-tall   { grid-row: span 2; min-height: 380px; }
+
+@media (max-width: 960px) {
+  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-span-8, .bento-span-6, .bento-span-4 { grid-column: span 1; }
+  .bento-span-8 { grid-column: span 2; }
+  .bento-tall { grid-row: auto; min-height: 260px; }
+}
+
+@media (max-width: 640px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-span-8, .bento-span-6, .bento-span-4 { grid-column: span 1; }
+}
+
+/* ── 2. Hairline 1px Architectural Matrix (Zero-gap bordered grid) ── */
+.hairline-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background-color: var(--matrix-line, rgba(128, 128, 128, 0.22));
+  border: 1px solid var(--matrix-line, rgba(128, 128, 128, 0.22));
+}
+
+.hairline-matrix > * {
+  background-color: var(--matrix-surface, #ffffff);
+  padding: 2rem;
+}
+
+/* ── 3. Sticky Editorial Split (Narrative Left + Sticky Spec/Media Right) ── */
+.editorial-sticky-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.editorial-sticky-panel {
+  position: sticky;
+  top: 6rem;
+}
+
+@media (max-width: 960px) {
+  .editorial-sticky-split { grid-template-columns: 1fr; }
+  .editorial-sticky-panel { position: static; }
+}
+
+/* ── 4. Key-Value Technical Spec Rows ── */
+.spec-dl {
+  margin: 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+.spec-dl > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.36fr) 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+  font-size: 0.925rem;
+}
+
+.spec-dl dt {
+  font-weight: 600;
+  opacity: 0.7;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.spec-dl dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

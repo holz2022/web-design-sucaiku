@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Modern CSS Backgrounds & SVG Textures
+   Curated from ibelick/background-snippets, iros/patternfills, open-props
+   Usage: Add any class to a relative container or ::before overlay.
+   ========================================================================== */
+
+/* ── 1. Light Technical Grids & Dot Matrices ── */
+.bg-grid-light {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-grid-light-fade {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(79, 79, 79, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 79, 79, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 65%, transparent 105%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 65%, transparent 105%);
+}
+
+.bg-dots-light {
+  background-color: #ffffff;
+  background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.bg-dots-light-radial {
+  background-color: #ffffff;
+  background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 70%, transparent 100%);
+}
+
+/* ── 2. Dark Industrial Grids & Spotlights ── */
+.bg-grid-dark {
+  background-color: #090c10;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-dark-spotlight {
+  background-color: #0b1014;
+  background-image:
+    radial-gradient(circle 520px at 50% 18%, rgba(255, 255, 255, 0.08), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+
+.bg-dark-amber-aura {
+  background-color: #0b1014;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -15%, rgba(185, 155, 104, 0.24), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+
+.bg-dark-blue-aura {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(56, 189, 248, 0.18), transparent 70%),
+    radial-gradient(circle at 85% 30%, rgba(120, 119, 198, 0.14), transparent 45%);
+}
+
+.bg-dots-dark {
+  background-color: #0a0d12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ── 3. SVG Tileable Architectural Patterns (from iros/patternfills, MIT) ── */
+.pattern-crosshatch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 0L12 12ZM12 0L0 12Z' stroke='rgba(128,128,128,0.12)' stroke-width='0.7'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.pattern-diagonal-stripe {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M-1,1 l2,-2 M0,10 l10,-10 M9,11 l2,-2' stroke='rgba(128,128,128,0.14)' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ── 4. Film Grain Noise Overlay (Open Props SVG feTurbulence) ── */
+.noise-overlay {
+  position: relative;
+}
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

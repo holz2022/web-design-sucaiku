@@ -1,0 +1,24 @@
+# Web Design Assets Library (AI & Cross-Platform Index)
+> Repo: https://github.com/holz2022/web-design-sucaiku
+> Raw Base: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/
+> CDN Base: https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/
+> Curated GitHub-sourced design system, CSS tokens, backgrounds, Bento layouts, vanilla JS motion utilities, HTML/Tailwind blocks, typography pairings, Radix color scales, and Lucide SVGs.
+
+## Entrypoints
+- [README.md](./README.md): Setup, jsDelivr CDN URLs, and overview.
+- [data_structure.md](./data_structure.md): Detailed layered table of all documents and snippets.
+
+## Reference Guides
+- [01_repo_catalog.md](./01_repo_catalog.md): Curated catalog of 15 verified open-source web design GitHub repositories.
+- [02_stock_media_sources.md](./02_stock_media_sources.md): Free commercial photography, video loops, SVG generators, mockups, and WebP/AVIF compressors.
+- [03_typography_and_colors.md](./03_typography_and_colors.md): Designer-vetted free commercial fonts, pairings, and Radix Light/Dark color palettes.
+- [04_backgrounds_and_patterns.md](./04_backgrounds_and_patterns.md): Copy-paste Tailwind/CSS grids, spotlights, SVG tileable patterns, noise grain, and corner-cut masks.
+- [05_html_tailwind_blocks.md](./05_html_tailwind_blocks.md): Pure HTML/Tailwind section blueprints (stats, split sections, product cards, spec lists, logo clouds) and Bento layouts.
+- [06_motion_and_3d_recipes.md](./06_motion_and_3d_recipes.md): Lenis + GSAP ScrollTrigger, Atropos 3D tilt, Splitting.js, Motion Primitives, and React Bits patterns.
+- [07_svg_icons_and_badges.md](./07_svg_icons_and_badges.md): Unified vector icon conventions and 20 ready-to-paste Lucide inline SVGs.
+
+## Zero-Dependency Code Snippets
+- [snippets/design-tokens.css](./snippets/design-tokens.css): Fluid sizes, CSS `linear()` springs, multi-layer shadows, Radix hex tokens, corner-cut masks, reduced-motion guard.
+- [snippets/backgrounds.css](./snippets/backgrounds.css): Light/dark grids, spotlights, dot matrices, SVG crosshatch/stripes, fractalNoise grain overlay.
+- [snippets/bento-layouts.css](./snippets/bento-layouts.css): 12-col asymmetric Bento grid, 1px hairline matrix, sticky split, spec `<dl>` rows.
+- [snippets/motion-utils.js](./snippets/motion-utils.js): Vanilla ES module for cursor spotlight, 3D tilt, magnetic CTAs, IntersectionObserver reveal, and scroll progress.
