@@ -69,7 +69,8 @@
 - [`10_modern_react_motion_ecosystems.md`](./10_modern_react_motion_ecosystems.md) — MagicUI、cosscom/ui、SmoothUI、KokonutUI 与企业级设计系统及原生平替指南
 - [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) — WebGL2 着色器画布、Lusion DOM-WebGL 滚动像素同步与 Scrollytelling 编排
 - [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) — 原生 CSS Scroll-Driven 滚动动画、View Transitions、`@starting-style`、`@container` 与 `oklch()`
-- [`snippets/`](./snippets) — 7 个零依赖可直接引入的 CSS / ES Module / SVG 源码文件
+- [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) — 程序化矢量图形、12 款纯 CSS 几何底纹、对比滑块、数字滚动与粒子连线积木
+- [`snippets/`](./snippets) — 9 个零依赖可直接引入的 CSS / ES Module / SVG 源码文件
 
 ---
 

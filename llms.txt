@@ -28,12 +28,15 @@
 - [10_modern_react_motion_ecosystems.md](./10_modern_react_motion_ecosystems.md): Verified component index for Magic UI, cosscom/ui, SmoothUI, KokonutUI, enterprise design systems, and native CSS equivalents.
 - [11_webgl_shaders_and_scrollytelling.md](./11_webgl_shaders_and_scrollytelling.md): Zero-dependency WebGL2 FBM/aurora/contour shaders, Lusion DOM-to-WebGL scroll sync math, and Scrollytelling architecture.
 - [12_modern_css_scroll_and_view_transitions.md](./12_modern_css_scroll_and_view_transitions.md): Native CSS Scroll-Driven Animations, MPA/SPA View Transitions, `@starting-style`, `@container`, `:has()`, and `oklch()`.
+- [13_generative_graphics_patterns_and_blocks.md](./13_generative_graphics_patterns_and_blocks.md): Generative Bauhaus/Marble SVG artwork (`boring-avatars`), 12 CSS geometric patterns (`pattern.css`), hand-drawn highlights (`rough-notation`), split-wave/scramble text, comparison slider, number counters, and 2D particle constellation.
 
 ## Zero-Dependency Code Snippets
 - [snippets/design-tokens.css](./snippets/design-tokens.css): Fluid sizes, CSS `linear()` springs, multi-layer shadows, Radix hex tokens, corner-cut masks, reduced-motion guard.
-- [snippets/backgrounds.css](./snippets/backgrounds.css): Light/dark grids, spotlights, dot matrices, SVG crosshatch/stripes, fractalNoise grain overlay.
+- [snippets/backgrounds.css](./snippets/backgrounds.css): Light/dark grids, spotlights, dot matrices, SVG crosshatch/stripes, fractalNoise grain overlay, plus geometric checks/zigzag/triangles/dots from `pattern.css`.
 - [snippets/bento-layouts.css](./snippets/bento-layouts.css): 12-col asymmetric Bento grid, 1px hairline matrix, sticky split, spec `<dl>` rows.
-- [snippets/modern-css-fx.css](./snippets/modern-css-fx.css): 4 aesthetic `data-archetype` presets, `animation-timeline: view()/scroll()`, `@view-transition`, `@starting-style`, CSS BorderBeam & Marquee.
+- [snippets/modern-css-fx.css](./snippets/modern-css-fx.css): 8 distinct aesthetic `data-archetype` presets, `animation-timeline: view()/scroll()`, `@view-transition`, `@starting-style`, CSS BorderBeam & Marquee.
+- [snippets/ui-components.css](./snippets/ui-components.css): Browser mockup frames, draggable comparison slider, stacked hover card deck, segmented toggle pills, crosshair corner decorators, and rough SVG wrapper styles.
 - [snippets/motion-utils.js](./snippets/motion-utils.js): Vanilla ES module for cursor spotlight, 3D tilt, magnetic CTAs, IntersectionObserver reveal, and scroll progress.
 - [snippets/shader-canvas.js](./snippets/shader-canvas.js): Vanilla WebGL2 shader canvas (`silk-mesh`, `aurora-ribbon`, `topo-contour`) with DPR cap, IntersectionObserver pause, and reduced-motion static fallback.
+- [snippets/creative-blocks.js](./snippets/creative-blocks.js): Vanilla ES module for procedural Bauhaus/Marble SVG graphics, SplitWave typography, scramble decode, animated count-up, hand-drawn highlights, comparison slider, and 2D particle constellation.
 - [snippets/svg-filters.html](./snippets/svg-filters.html): 6 reusable SVG `<filter>` presets (gooey, liquid turbulence, liquid glass, RGB split, film grain, scroll blur) + 4 `clipPath` masks + vanilla hover controller.

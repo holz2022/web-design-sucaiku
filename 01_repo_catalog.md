@@ -104,3 +104,16 @@
 | `terkelg/awesome-creative-coding` | https://github.com/terkelg/awesome-creative-coding | GLSL / Canvas / WebGL | 《The Book of Shaders》、`Lygia` 着色器库、`Theatre.js`、噪声算法与生成艺术大全 |
 | `willianjusten/awesome-svg` | https://github.com/willianjusten/awesome-svg | SVG / CSS / SMIL | 完整 SVG 滤镜、遮罩、SMIL 与矢量动画专题知识索引 |
 | `GoogleChromeLabs/view-transitions-toolkit` | https://github.com/GoogleChromeLabs/view-transitions-toolkit | 原生 CSS / JS | 原生多页（MPA）与单页（SPA）共享元素跨视图过渡工具包 |
+
+---
+
+## 十、生成式矢量图形、纯样式几何底纹与高视觉交互积木
+
+| 仓库 | 地址 | 适用栈 | 核心资产 |
+| :--- | :--- | :--- | :--- |
+| `bansal/pattern.css` | https://github.com/bansal/pattern.css | 纯 CSS | 棋盘格、交叉点阵、锯齿波纹、斜切三角、斜纹与文字图案镂空（已集成至 `snippets/backgrounds.css`） |
+| `rough-stuff/rough-notation` & `rough` | https://github.com/rough-stuff/rough-notation | 原生 JS / SVG | 手绘钢笔下划线、红圈重点标示与草图风格图形 |
+| `boringdesigners/boring-avatars` | https://github.com/boringdesigners/boring-avatars | SVG / 原生提取 | 基于名字种子确定性生成包豪斯几何构成与流体大理石纹理 SVG（已提炼为原生版至 `snippets/creative-blocks.js`） |
+| `lukePeavey/SplitType` & `mattboldt/typed.js` | https://github.com/lukePeavey/SplitType | 原生 JS | 字符波浪拆分入场、打字机解码与随机字符加密解码动效 |
+| `tsparticles/tsparticles` | https://github.com/tsparticles/tsparticles | 原生 Canvas / React | 鼠标排斥交互式粒子连线网络与动态粒子背景 |
+| `21st-dev` / `aceternity-ui` / `eldoraui` | https://github.com/21st-dev | React + Tailwind + Motion | 高视觉辨识度落地页积木、设备外框与前后对比滑块范式 |

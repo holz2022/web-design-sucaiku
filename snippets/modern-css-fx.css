@@ -82,6 +82,58 @@
     background-color: var(--fx-bg);
     color: var(--fx-ink);
   }
+
+  /* Archetype E: Forest Organic Luxury (Deep Pine + Matte Gold + Ivory) */
+  [data-archetype="forest-atelier"] {
+    --fx-bg: #0c1d17;
+    --fx-surface: #132a22;
+    --fx-ink: #eae6da;
+    --fx-muted: #9ab0a6;
+    --fx-hairline: rgba(212, 175, 55, 0.22);
+    --fx-accent: #d4af37;
+    --fx-radius: 6px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype F: Bauhaus Primary Poster (Bold Vermilion + Ultramarine + Raw Cream) */
+  [data-archetype="bauhaus-poster"] {
+    --fx-bg: #f7f2e7;
+    --fx-surface: #ffffff;
+    --fx-ink: #111111;
+    --fx-muted: #4b4942;
+    --fx-hairline: #111111;
+    --fx-accent: #1b499f;
+    --fx-radius: 0px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype G: Abyssal Ocean Architecture (Midnight Navy + Glacier Cyan) */
+  [data-archetype="ocean-glass"] {
+    --fx-bg: #060e1f;
+    --fx-surface: #0b1a33;
+    --fx-ink: #e2e8f0;
+    --fx-muted: #7dd3fc;
+    --fx-hairline: rgba(56, 189, 248, 0.22);
+    --fx-accent: #0284c7;
+    --fx-radius: 14px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype H: Chrome Editorial Silver (Architectural Steel + Indigo Contrast) */
+  [data-archetype="chrome-y2k"] {
+    --fx-bg: #e4e9f0;
+    --fx-surface: #f5f7fa;
+    --fx-ink: #0f172a;
+    --fx-muted: #475569;
+    --fx-hairline: #b8c2d0;
+    --fx-accent: #4f46e5;
+    --fx-radius: 18px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
 }
 
 /* ==========================================================================

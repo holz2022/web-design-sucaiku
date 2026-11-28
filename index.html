@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高质感网页设计素材库 · 在线可视化挑款展厅 (holz2022/web-design-sucaiku)</title>
+  <title>高质感网页设计素材展厅 | holz2022/web-design-sucaiku</title>
   <link rel="stylesheet" href="./snippets/design-tokens.css" />
   <link rel="stylesheet" href="./snippets/backgrounds.css" />
   <link rel="stylesheet" href="./snippets/bento-layouts.css" />
   <link rel="stylesheet" href="./snippets/modern-css-fx.css" />
+  <link rel="stylesheet" href="./snippets/ui-components.css" />
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -17,51 +18,51 @@
       background-color: var(--fx-bg);
       color: var(--fx-ink);
       line-height: 1.62;
-      transition: background-color 260ms ease, color 260ms ease;
+      transition: background-color 280ms ease, color 280ms ease;
     }
-    .container { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+    .container { width: min(1280px, 100% - 2.5rem); margin-inline: auto; }
     .mono { font-family: var(--font-mono-tech); }
     .tag-kicker {
       font-family: var(--font-mono-tech);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--fx-muted);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.45rem;
     }
 
-    /* Sticky Topbar */
+    /* Studio Top Palette Dock */
     .studio-header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: color-mix(in srgb, var(--fx-bg) 86%, transparent);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      z-index: 70;
+      background: color-mix(in srgb, var(--fx-bg) 84%, transparent);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
       border-bottom: 1px solid var(--fx-hairline);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 0;
-      gap: 1rem;
+      padding: 0.75rem 0;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
     .theme-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.35rem;
     }
     .pill-btn {
       appearance: none;
       border: 1px solid var(--fx-hairline);
       background: var(--fx-surface);
       color: var(--fx-ink);
-      padding: 0.42rem 0.85rem;
+      padding: 0.36rem 0.72rem;
       border-radius: var(--fx-radius);
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
     }
@@ -71,56 +72,129 @@
       color: #ffffff;
     }
 
-    /* Sections */
     .sec {
-      padding: clamp(3rem, 6vw, 5rem) 0;
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
       border-bottom: 1px solid var(--fx-hairline);
     }
     .sec-title {
       font-size: var(--size-fluid-3);
       letter-spacing: -0.025em;
       line-height: 1.12;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.5rem;
     }
     .sec-sub {
       color: var(--fx-muted);
-      max-width: 62ch;
-      margin: 0 0 2.2rem;
-      font-size: 0.98rem;
+      max-width: 64ch;
+      margin: 0 0 2rem;
+      font-size: 0.96rem;
     }
 
-    /* WebGL Stage */
-    .shader-stage {
+    /* Full Dual-Engine Interactive Hero */
+    .hero-cinema {
       position: relative;
-      height: 360px;
-      border-radius: var(--fx-radius);
-      border: 1px solid var(--fx-hairline);
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
       overflow: hidden;
-      display: grid;
-      place-items: center;
+      border-bottom: 1px solid var(--fx-hairline);
+      padding: 4.5rem 0 4rem;
     }
-    #showcase-shader {
+    .hero-canvas-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
     }
-    .shader-hud {
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 18%, color-mix(in srgb, var(--fx-bg) 90%, transparent) 92%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-grid {
       position: relative;
       z-index: 2;
-      padding: 1.5rem 2rem;
-      max-width: 560px;
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--fx-hairline);
+      border: 1px solid var(--fx-hairline);
+      border-radius: var(--fx-radius);
+      overflow: hidden;
+    }
+    .hero-kpi-cell {
+      background: color-mix(in srgb, var(--fx-surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      padding: 1.25rem;
+    }
+    .kpi-figure {
+      font-family: var(--font-mono-tech);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
-    /* Spotlight overlay */
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+
+    /* Pattern Swatch Wall */
+    .swatch-card {
+      border: 1px solid var(--fx-hairline);
+      border-radius: var(--fx-radius);
+      overflow: hidden;
+      background: var(--fx-surface);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+    .swatch-preview {
+      height: 112px;
+      width: 100%;
+      border-bottom: 1px solid var(--fx-hairline);
+      display: grid;
+      place-items: center;
+    }
+    .swatch-meta {
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    /* Visual Cards & Masks */
+    .art-gallery-strip {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .art-tile {
+      border: 1px solid var(--fx-hairline);
+      border-radius: var(--fx-radius);
+      padding: 0.6rem;
+      background: var(--fx-bg);
+      text-align: center;
+    }
     .spot-box {
       position: relative;
       background: var(--fx-surface);
       border: 1px solid var(--fx-hairline);
       border-radius: var(--fx-radius);
-      padding: 1.75rem;
+      padding: 1.4rem;
       overflow: hidden;
     }
     .spot-box::after {
@@ -132,27 +206,42 @@
       transition: opacity 220ms ease;
       background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--fx-accent) 26%, transparent), transparent 72%);
     }
-
-    /* Gooey stage */
+    .clip-wrap {
+      height: 185px;
+      border-radius: var(--fx-radius);
+      border: 1px solid var(--fx-hairline);
+      background: var(--fx-surface);
+      padding: 0.75rem;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .clip-artwork {
+      width: 100%;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
     .goo-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      height: 120px;
+      height: 92px;
       filter: url(#fx-goo-metaball);
     }
     .goo-ball {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--fx-accent);
-      animation: gooOrbit 3.4s ease-in-out infinite alternate;
+      animation: gooOrbit 3s ease-in-out infinite alternate;
     }
     .goo-ball:nth-child(2) {
-      width: 34px;
-      height: 34px;
-      animation-delay: -1.6s;
+      width: 30px;
+      height: 30px;
+      animation-delay: -1.4s;
       animation-direction: alternate-reverse;
     }
     @keyframes gooOrbit {
@@ -160,62 +249,39 @@
       to { transform: translateX(18px); }
     }
 
-    /* Clip shape preview boxes */
-    .clip-card {
-      height: 165px;
-      background: linear-gradient(135deg, var(--fx-accent), color-mix(in srgb, var(--fx-ink) 75%, var(--fx-accent)));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    /* Prompt Builder */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 1.5rem;
-    }
-    .builder-input, .builder-select, .builder-output {
-      width: 100%;
-      padding: 0.72rem 0.9rem;
-      border: 1px solid var(--fx-hairline);
-      background: var(--fx-surface);
-      color: var(--fx-ink);
-      border-radius: var(--fx-radius);
-      font: inherit;
-      font-size: 0.9rem;
-    }
-    .builder-output {
-      min-height: 250px;
-      font-family: var(--font-mono-tech);
-      font-size: 0.82rem;
-      line-height: 1.65;
-      resize: vertical;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
     .btn-accent {
       appearance: none;
       border: 0;
       background: var(--fx-accent);
       color: #ffffff;
-      padding: 0.72rem 1.4rem;
+      padding: 0.65rem 1.25rem;
       border-radius: var(--fx-radius);
       font: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* Prompt Composer */
+    .builder-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem; }
+    .builder-input, .builder-select, .builder-output {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border: 1px solid var(--fx-hairline);
+      background: var(--fx-surface);
+      color: var(--fx-ink);
+      border-radius: var(--fx-radius);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .builder-output {
+      min-height: 280px;
+      font-family: var(--font-mono-tech);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
     dialog.fx-dialog {
       border: 1px solid var(--fx-hairline);
       background: var(--fx-surface);
@@ -225,18 +291,17 @@
       max-width: 460px;
       width: calc(100% - 2rem);
     }
-    dialog.fx-dialog::backdrop { background: rgba(0, 0, 0, 0.58); }
+    dialog.fx-dialog::backdrop { background: rgba(0, 0, 0, 0.62); }
 
-    @media (max-width: 900px) {
-      .grid-3, .grid-4, .builder-grid { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .builder-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Progress Bar -->
-  <div class="fx-scroll-progress-native" style="position:fixed;top:0;left:0;width:100%;height:3px;background:var(--fx-accent);z-index:100;"></div>
+  <div class="fx-scroll-progress-native" style="position:fixed;top:0;left:0;width:100%;height:3px;background:var(--fx-accent);z-index:110;"></div>
 
-  <!-- Inline SVG Filters & Clip Masks -->
+  <!-- Inline SVG Filters & Normalized ObjectBoundingBox Clip Paths -->
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
     <defs>
       <filter id="fx-goo-metaball" color-interpolation-filters="sRGB">
@@ -252,8 +317,8 @@
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
-        <feOffset in="red" dx="4" dy="0" result="redShift" />
-        <feOffset in="blue" dx="-4" dy="0" result="blueShift" />
+        <feOffset in="red" dx="5" dy="0" result="redShift" />
+        <feOffset in="blue" dx="-5" dy="0" result="blueShift" />
         <feBlend mode="screen" in="redShift" in2="green" result="rg" />
         <feBlend mode="screen" in="rg" in2="blueShift" />
       </filter>
@@ -270,219 +335,346 @@
   </svg>
   <div id="film-layer" class="fx-film-grain-overlay" style="display:none;"></div>
 
-  <!-- Live Archetype Control Header -->
+  <!-- 8-Archetype Control Bar -->
   <header class="studio-header">
     <div class="container header-inner">
-      <div style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:0.6rem;">
-        <span>高质感网页素材展厅</span>
-        <span class="mono" style="font-size:0.75rem;color:var(--fx-muted);">holz2022/web-design-sucaiku</span>
+      <div style="font-weight:700;font-size:0.92rem;display:flex;align-items:center;gap:0.55rem;">
+        <span>高质感网页设计展厅</span>
+        <span class="mono" style="font-size:0.72rem;color:var(--fx-muted);" data-scramble>WEB-DESIGN-SUCAIKU</span>
       </div>
-      <div class="theme-pills" role="group" aria-label="一键换肤流派">
-        <button class="pill-btn fx-pressable" data-set-theme="dark-studio" aria-pressed="true">02 暖黑工程豪华</button>
-        <button class="pill-btn fx-pressable" data-set-theme="swiss-print" aria-pressed="false">01 瑞士工业印刷</button>
-        <button class="pill-btn fx-pressable" data-set-theme="warm-editorial" aria-pressed="false">03 温润社论出版</button>
-        <button class="pill-btn fx-pressable" data-set-theme="crt-telemetry" aria-pressed="false">04 战术遥测终端</button>
-        <button class="pill-btn fx-pressable" id="toggle-grain" aria-pressed="false">胶片噪点叠层</button>
+      <div class="theme-pills" role="group" aria-label="八大美学流派实时切换">
+        <button class="pill-btn fx-pressable" data-set-theme="dark-studio" aria-pressed="true">01 暖黑工程</button>
+        <button class="pill-btn fx-pressable" data-set-theme="swiss-print" aria-pressed="false">02 瑞士工业</button>
+        <button class="pill-btn fx-pressable" data-set-theme="warm-editorial" aria-pressed="false">03 温润社论</button>
+        <button class="pill-btn fx-pressable" data-set-theme="forest-atelier" aria-pressed="false">04 深林哑金</button>
+        <button class="pill-btn fx-pressable" data-set-theme="bauhaus-poster" aria-pressed="false">05 包豪斯撞色</button>
+        <button class="pill-btn fx-pressable" data-set-theme="ocean-glass" aria-pressed="false">06 深海极光</button>
+        <button class="pill-btn fx-pressable" data-set-theme="crt-telemetry" aria-pressed="false">07 战术终端</button>
+        <button class="pill-btn fx-pressable" data-set-theme="chrome-y2k" aria-pressed="false">08 液态铬银</button>
+        <button class="pill-btn fx-pressable" id="toggle-grain" aria-pressed="false">胶片颗粒</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Intro -->
-    <section class="sec">
-      <div class="container">
-        <div class="tag-kicker">LIVE VISUAL SHOWCASE &middot; AI PROMPT PLAYGROUND</div>
-        <h1 style="font-size:var(--size-fluid-hero);line-height:1.03;letter-spacing:-0.03em;margin:0 0 1rem;max-width:18ch;">
-          先在浏览器亲眼挑中流派与特效，再一键生成发给大模型的精准施工指令
-        </h1>
-        <p class="sec-sub">
-          本页 100% 由仓库内公开的零依赖样式表、脚本与矢量滤镜驱动渲染。点击顶部按钮可实时预览整站换肤，底部可直接组合编号并生成发给任意大模型的标准提示词。
-        </p>
-        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <a href="#prompt-builder" class="btn-accent fx-pressable" style="text-decoration:none;" data-magnetic data-magnetic-strength="0.25">直达提示词生成器</a>
-          <a href="#templates" class="pill-btn fx-pressable" style="text-decoration:none;padding:0.72rem 1.25rem;">浏览三套整页成品样板</a>
+    <!-- Hero Stage with WebGL2 + 2D Particle Constellation Dual Engines -->
+    <section class="hero-cinema">
+      <canvas id="hero-shader-canvas" class="hero-canvas-layer"></canvas>
+      <canvas id="hero-particle-canvas" class="hero-canvas-layer" style="display:none;"></canvas>
+      <div class="hero-vignette"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="tag-kicker">8 ARCHETYPES &middot; 12 PATTERNS &middot; GENERATIVE ARTWORKS &middot; WEBGL2</div>
+          <h1 style="font-size:var(--size-fluid-hero);line-height:1.05;letter-spacing:-0.03em;margin:0 0 1.25rem;" data-split-wave>
+            拒绝对话套模板：打造<span data-rough="circle" data-rough-color="var(--fx-accent)">高辨识度</span>网页积木展厅
+          </h1>
+          <p style="font-size:1.05rem;color:var(--fx-muted);max-width:54ch;margin:0 0 1.65rem;">
+            不仅收录 35+ 开源设计系统与特效仓库，更沉淀为无需打包编译的样式表、硬件外框、生成矢量插画、粒子网络与三维着色器，全部支持在线实时把玩并一键导出提示词。
+          </p>
+
+          <!-- Background Engine Live Switcher -->
+          <div class="ui-segmented" style="margin-bottom:1.4rem;">
+            <button type="button" data-hero-bg="silk-mesh" aria-selected="true">丝绸流体画布</button>
+            <button type="button" data-hero-bg="aurora-ribbon" aria-selected="false">极光丝带画布</button>
+            <button type="button" data-hero-bg="topo-contour" aria-selected="false">等高线画布</button>
+            <button type="button" data-hero-bg="particles" aria-selected="false">交互粒子星云</button>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="#prompt-builder" class="btn-accent fx-pressable" style="text-decoration:none;" data-magnetic data-magnetic-strength="0.28">拼装指令发给大模型</a>
+            <button type="button" class="pill-btn fx-pressable" id="replay-kinetics" style="padding:0.65rem 1.15rem;">重播数字/手绘/拆字动效</button>
+          </div>
+        </div>
+
+        <div class="hero-kpis ui-crosshair-box">
+          <div class="hero-kpi-cell">
+            <div class="tag-kicker">AESTHETIC SKINS</div>
+            <div class="kpi-figure" data-count-to="8" data-count-suffix=" 套">0</div>
+            <div style="font-size:0.84rem;color:var(--fx-muted);">涵盖工业、奢华、社论到金属流派</div>
+          </div>
+          <div class="hero-kpi-cell">
+            <div class="tag-kicker">PATTERN WALL</div>
+            <div class="kpi-figure" data-count-to="12" data-count-suffix=" 款">0</div>
+            <div style="font-size:0.84rem;color:var(--fx-muted);">纯样式零图像体积工业几何底纹</div>
+          </div>
+          <div class="hero-kpi-cell">
+            <div class="tag-kicker">SNIPPET ASSETS</div>
+            <div class="kpi-figure" data-count-to="9" data-count-suffix=" 份">0</div>
+            <div style="font-size:0.84rem;color:var(--fx-muted);">全球加速节点直挂即用底层源码</div>
+          </div>
+          <div class="hero-kpi-cell">
+            <div class="tag-kicker">OPEN REPOSITORIES</div>
+            <div class="kpi-figure" data-count-to="38" data-count-suffix="+">0</div>
+            <div style="font-size:0.84rem;color:var(--fx-muted);">实测拉取核验的精选开源设计仓库</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. Live WebGL2 Shader Playground -->
-    <section class="sec" id="shaders">
+    <!-- Exhibition 01: Visual Component Mockups (Hardware Frame + Charts + Interactive Drag Compare Slider) -->
+    <section class="sec" id="visual-blocks">
       <div class="container">
-        <div class="tag-kicker">EXHIBITION 01 // WEBGL2 SHADER ENGINE</div>
-        <h2 class="sec-title">三维实时着色器舞台（零外部依赖，离屏自动休眠）</h2>
-        <p class="sec-sub">点击下方预设实时切换片元着色器算法；移动鼠标可触发视线级微小视差。</p>
+        <div class="tag-kicker">EXHIBITION 01 // HARDWARE MOCKUPS, DATA CHARTS &amp; COMPARISON</div>
+        <h2 class="sec-title">有画面感的高定积木：设备样机框、矢量数据图、程序化画作与对比滑块</h2>
+        <p class="sec-sub">左侧浏览浏览器样机内嵌实时曲线图与程序化生成的矢量图形；右侧直接按住中心蓝点左右拖动对比“廉价草稿 vs 高定精工”。</p>
 
-        <div class="shader-stage">
-          <canvas id="showcase-shader"></canvas>
-          <div class="shader-hud fx-glass-material">
-            <div class="tag-kicker" style="margin-bottom:0.35rem;color:#e5e7eb;">ACTIVE PRESET: <span id="active-shader-label">silk-mesh</span></div>
-            <p style="margin:0 0 1rem;font-size:0.9rem;color:#f3f4f6;">Apple 质感亮边悬浮层，下方为纯 GPU 运算渐变与地形线</p>
-            <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
-              <button class="pill-btn fx-pressable" data-shader="silk-mesh" aria-pressed="true">01 丝绸流体 (silk-mesh)</button>
-              <button class="pill-btn fx-pressable" data-shader="aurora-ribbon" aria-pressed="false">02 极光丝带 (aurora-ribbon)</button>
-              <button class="pill-btn fx-pressable" data-shader="topo-contour" aria-pressed="false">03 建筑等高线 (topo-contour)</button>
+        <div class="grid-2">
+          <!-- Left: Safari Browser Hardware Frame with SVG Telemetry Chart + Procedural Bauhaus Artworks -->
+          <div class="ui-browser-frame">
+            <div class="ui-browser-bar">
+              <div class="ui-browser-dots"><span></span><span></span><span></span></div>
+              <div class="ui-browser-url">https://studio.preview/telemetry-dashboard</div>
+              <button type="button" id="regen-art-btn" class="pill-btn fx-pressable" style="padding:0.25rem 0.65rem;font-size:0.72rem;">随机换一批矢量画作</button>
+            </div>
+            <div style="padding:1.25rem;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.75rem;">
+                <div>
+                  <div class="tag-kicker" style="margin:0;">PRODUCTION THROUGHPUT CURVE</div>
+                  <div style="font-weight:600;font-size:1.15rem;">矢量遥测波峰曲线 + 实时指标卡</div>
+                </div>
+                <span class="mono" style="font-size:0.82rem;color:var(--fx-accent);font-weight:700;">+24.6% QoQ</span>
+              </div>
+
+              <!-- Pure Crisp SVG Area Chart -->
+              <svg viewBox="0 0 460 130" style="width:100%;height:auto;display:block;border:1px solid var(--fx-hairline);border-radius:calc(var(--fx-radius) * 0.6);background:var(--fx-bg);margin-bottom:1.1rem;" role="img" aria-label="性能趋势图">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--fx-accent)" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="var(--fx-accent)" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <g stroke="var(--fx-hairline)" stroke-width="1" stroke-dasharray="3 3">
+                  <line x1="0" y1="35" x2="460" y2="35" />
+                  <line x1="0" y1="70" x2="460" y2="70" />
+                  <line x1="0" y1="105" x2="460" y2="105" />
+                </g>
+                <path d="M0,108 C45,98 70,58 115,66 C160,74 190,34 240,42 C290,50 325,18 375,26 C415,32 438,14 460,12 L460,130 L0,130 Z" fill="url(#chartGrad)" />
+                <path d="M0,108 C45,98 70,58 115,66 C160,74 190,34 240,42 C290,50 325,18 375,26 C415,32 438,14 460,12" fill="none" stroke="var(--fx-accent)" stroke-width="2.5" />
+                <circle cx="240" cy="42" r="4" fill="var(--fx-bg)" stroke="var(--fx-accent)" stroke-width="2.5" />
+                <circle cx="375" cy="26" r="4" fill="var(--fx-bg)" stroke="var(--fx-accent)" stroke-width="2.5" />
+              </svg>
+
+              <div class="tag-kicker">BORING-AVATARS ALGORITHMIC SVG ARTWORKS (CLICK REGEN ABOVE)</div>
+              <div id="procedural-art-strip" class="art-gallery-strip"></div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Drag Comparison Slider -->
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="ui-compare" data-compare style="min-height:365px;flex:1;">
+              <!-- Layer 1 (Base Right Side): Cluttered Generic AI Template -->
+              <div class="ui-compare-before" style="background:linear-gradient(135deg,#2e1065,#4c1d95,#be185d);padding:1.75rem;color:#fff;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="background:rgba(255,255,255,0.2);padding:0.25rem 0.7rem;border-radius:999px;font-size:0.75rem;">常见普通模板（拖动中心把手）</span>
+                </div>
+                <div>
+                  <div style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">千篇一律的紫粉渐变 + 空心光晕卡片</div>
+                  <p style="margin:0;opacity:0.85;font-size:0.9rem;">缺乏排版张力、圆角过大且毫无产品真实参数质感，访客一眼识别为套模板页面。</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                  <div style="background:rgba(255,255,255,0.14);border-radius:16px;padding:0.9rem;backdrop-filter:blur(8px);">无差异卡片 1</div>
+                  <div style="background:rgba(255,255,255,0.14);border-radius:16px;padding:0.9rem;backdrop-filter:blur(8px);">无差异卡片 2</div>
+                </div>
+              </div>
+
+              <!-- Layer 2 (Left Side clipped): Swiss Architectural Craft -->
+              <div class="ui-compare-after pattern-grid-sm" style="background-color:#f4f4f0;color:#050505;padding:1.75rem;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #050505;padding-bottom:0.6rem;">
+                  <span class="mono" style="font-size:0.76rem;font-weight:700;">[ HIGH-CRAFT ARCHETYPE ]</span>
+                  <span style="background:#e61919;color:#fff;padding:0.15rem 0.5rem;font-size:0.72rem;font-weight:700;">VERIFIED SPEC</span>
+                </div>
+                <div>
+                  <div style="font-size:1.65rem;font-weight:800;line-height:1.08;letter-spacing:-0.03em;margin-bottom:0.55rem;">精确网格 + 等宽技术规格矩阵</div>
+                  <p style="margin:0;color:#444;font-size:0.9rem;">克制单点信号色、暴露式结构分隔线、可读参数表与工业图形构成，专业买手三秒建立信赖。</p>
+                </div>
+                <dl class="spec-dl" style="border-top:1px solid #050505;background:#fff;padding:0 0.8rem;">
+                  <div style="padding:0.45rem 0;border-bottom:1px solid #ddd;"><dt>公差等级</dt><dd>&plusmn;0.05 mm 激光精校</dd></div>
+                  <div style="padding:0.45rem 0;border-bottom:0;"><dt>防护认证</dt><dd>SUS316L / CE EN-60204</dd></div>
+                </dl>
+              </div>
+
+              <div class="ui-compare-divider">
+                <div class="ui-compare-handle">&harr;</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. SVG Filters & Dynamic Masks -->
+    <!-- Exhibition 02: Interactive 12-Pattern Geometric Background Swatch Wall -->
+    <section class="sec" id="patterns">
+      <div class="container">
+        <div class="tag-kicker">EXHIBITION 02 // 12 PURE-CSS GEOMETRIC TEXTURES &amp; PATTERNS</div>
+        <h2 class="sec-title">十二款零体积纯样式底纹画廊（点击任意格子直接复制类名）</h2>
+        <p class="sec-sub">无需任何位图加载请求！融合网格、径向聚光、斜纹、包豪斯棋盘、锯齿波纹与斜切三角，改文字色即可任意调色。</p>
+
+        <div class="grid-4" id="pattern-wall">
+          <button class="swatch-card fx-pressable" data-copy-cls="bg-grid-light"><div class="swatch-preview bg-grid-light" style="color:#111;"></div><div class="swatch-meta"><span class="mono">.bg-grid-light</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="bg-grid-dark-spotlight"><div class="swatch-preview bg-grid-dark-spotlight"></div><div class="swatch-meta"><span class="mono">.bg-grid-dark-spotlight</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="bg-dark-amber-aura"><div class="swatch-preview bg-dark-amber-aura"></div><div class="swatch-meta"><span class="mono">.bg-dark-amber-aura</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="bg-dark-blue-aura"><div class="swatch-preview bg-dark-blue-aura"></div><div class="swatch-meta"><span class="mono">.bg-dark-blue-aura</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="bg-dots-dark"><div class="swatch-preview bg-dots-dark"></div><div class="swatch-meta"><span class="mono">.bg-dots-dark</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-crosshatch"><div class="swatch-preview pattern-crosshatch" style="color:var(--fx-accent);"></div><div class="swatch-meta"><span class="mono">.pattern-crosshatch</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-diagonal-stripe"><div class="swatch-preview pattern-diagonal-stripe" style="color:var(--fx-accent);"></div><div class="swatch-meta"><span class="mono">.pattern-diagonal-stripe</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-checks-md"><div class="swatch-preview pattern-checks-md" style="color:color-mix(in srgb,var(--fx-accent) 32%,transparent);"></div><div class="swatch-meta"><span class="mono">.pattern-checks-md</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-cross-dots-md"><div class="swatch-preview pattern-cross-dots-md" style="color:color-mix(in srgb,var(--fx-ink) 40%,transparent);"></div><div class="swatch-meta"><span class="mono">.pattern-cross-dots-md</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-zigzag-md"><div class="swatch-preview pattern-zigzag-md" style="color:color-mix(in srgb,var(--fx-accent) 28%,transparent);"></div><div class="swatch-meta"><span class="mono">.pattern-zigzag-md</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-triangles-md"><div class="swatch-preview pattern-triangles-md" style="color:color-mix(in srgb,var(--fx-accent) 32%,transparent);"></div><div class="swatch-meta"><span class="mono">.pattern-triangles-md</span><span style="color:var(--fx-accent);">复制</span></div></button>
+          <button class="swatch-card fx-pressable" data-copy-cls="pattern-diagonal-lines-md"><div class="swatch-preview pattern-diagonal-lines-md" style="color:color-mix(in srgb,var(--fx-accent) 45%,transparent);"></div><div class="swatch-meta"><span class="mono">.pattern-diagonal-lines-md</span><span style="color:var(--fx-accent);">复制</span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibition 03: Rich Visual SVG Filter Gallery & Clip Mask Artworks -->
     <section class="sec" id="svg-lab">
       <div class="container">
-        <div class="tag-kicker">EXHIBITION 02 // SVG FILTERS &amp; CLIP MASKS</div>
-        <h2 class="sec-title">矢量液态滤镜与归一化画幅遮罩实验室</h2>
-        <p class="sec-sub">悬停在下方前两张卡片上触发液体波纹畸变与胶片 RGB 色散，第三张为纯矢量液态融合动画。</p>
+        <div class="tag-kicker">EXHIBITION 03 // SVG FILTERS, ROUGH ANNOTATIONS &amp; ARTWORK MASKS</div>
+        <h2 class="sec-title">
+          视觉级特效实验室：<span data-rough="underline" data-rough-color="var(--fx-accent)">手绘划重点</span>、液体形变与红蓝通道色散
+        </h2>
+        <p class="sec-sub">为内置的程序化艺术画作挂上矢量滤镜——悬停前两张卡直接看画作在鼠标下发生液体涟漪或胶片色散。</p>
 
         <div class="grid-3">
           <div class="spot-box" data-svg-warp style="cursor:pointer;">
-            <div class="tag-kicker">FILTER 01 · TURBULENCE WARP</div>
-            <h3 style="margin:0 0 0.5rem;">悬停触发液体波纹形变</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.92rem;">基于柏林噪声位移滤镜，鼠标移入平滑增大形变倍率，移出零延迟收敛。</p>
+            <div class="tag-kicker">TURBULENCE LIQUID WARP</div>
+            <div id="warp-art-slot" style="margin:0.65rem 0;border-radius:var(--fx-radius);overflow:hidden;"></div>
+            <h3 style="margin:0 0 0.3rem;font-size:1.05rem;">悬停图片触发液体涟漪畸变</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.86rem;">矢量噪声置换滤镜，零三维引擎体积实现动态流体质感。</p>
           </div>
           <div class="spot-box fx-chromatic-hover" style="cursor:pointer;">
-            <div class="tag-kicker">FILTER 02 · RGB CHROMATIC</div>
-            <h3 style="margin:0 0 0.5rem;">悬停触发胶片红蓝通道色散</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.92rem;">纯通道矩阵分离与偏移融合，适合品牌作品集与科技专题首图。</p>
+            <div class="tag-kicker">RGB CHROMATIC SPLIT</div>
+            <div id="chroma-art-slot" style="margin:0.65rem 0;border-radius:var(--fx-radius);overflow:hidden;"></div>
+            <h3 style="margin:0 0 0.3rem;font-size:1.05rem;">悬停触发红蓝边缘色散抖动</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.86rem;">通道分离偏置合成，瞬间制造胶片摄影机光学色差。</p>
           </div>
-          <div class="spot-box">
-            <div class="tag-kicker">FILTER 03 · GOOEY METABALL</div>
-            <div class="goo-stage">
-              <div class="goo-ball"></div>
-              <div class="goo-ball"></div>
+          <div class="spot-box" data-spotlight>
+            <div class="tag-kicker">GOOEY LIQUID MERGE &amp; STACK CARDS</div>
+            <div class="goo-stage"><div class="goo-ball"></div><div class="goo-ball"></div></div>
+            <div class="ui-card-stack" style="margin-top:0.25rem;min-height:130px;">
+              <div class="stack-layer"><strong>01 / 工艺层</strong><div style="font-size:0.8rem;color:var(--fx-muted);">悬停扇形展开细节卡片</div></div>
+              <div class="stack-layer"><strong>02 / 认证层</strong><div style="font-size:0.8rem;color:var(--fx-muted);">叠加立体投影景深</div></div>
+              <div class="stack-layer"><strong>03 / 交互叠卡组</strong><div style="font-size:0.8rem;color:var(--fx-muted);">鼠标悬停展开全部层级</div></div>
             </div>
           </div>
         </div>
 
-        <div class="grid-4" style="margin-top:1.5rem;">
-          <div class="clip-card" style="clip-path:url(#clip-editorial-arch);">01 建筑拱门遮罩</div>
-          <div class="clip-card" style="clip-path:url(#clip-organic-blob);">02 有机水滴遮罩</div>
-          <div class="clip-card" style="clip-path:url(#clip-chamfer-frame);">03 工业倒角机箱</div>
-          <div class="clip-card" style="clip-path:url(#clip-diagonal-blade);">04 斜切刀锋画幅</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Modern CSS & Zero-Dependency Micro-Interactions -->
-    <section class="sec" id="motion-lab">
-      <div class="container">
-        <div class="tag-kicker">EXHIBITION 03 // MODERN CSS &amp; MICRO-INTERACTIONS</div>
-        <h2 class="sec-title">纯样式动效原语与无框架微交互（悬停/点击实时体验）</h2>
-        <p class="sec-sub">将鼠标移过 Bento 卡片观察同级聚焦退隐、光束流转、聚光灯与 3D 视差倾斜。</p>
-
-        <div class="bento-grid fx-dim-siblings">
-          <div class="bento-cell bento-span-8 spot-box fx-border-beam" data-spotlight>
-            <div>
-              <div class="tag-kicker">CSS @PROPERTY CONIC BEAM + SPOTLIGHT</div>
-              <h3 style="margin:0 0 0.5rem;">纯 CSS 极光旋转边框 + 指针聚光追踪</h3>
-              <p style="margin:0;color:var(--fx-muted);">结合 :has() 选择器实现“悬停亮卡、旁卡自动降饱和弱化焦点”的电影级聚焦体验。</p>
-            </div>
-            <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
-              <button class="btn-accent fx-pressable" data-magnetic data-magnetic-strength="0.35">物理磁吸按钮（移入体验）</button>
-              <button class="pill-btn fx-pressable" id="open-modal-btn">打开 @starting-style 弹窗</button>
-            </div>
-          </div>
-
-          <div class="bento-cell bento-span-4 spot-box" data-spotlight data-tilt data-tilt-max="10">
-            <div class="tag-kicker">3D PARALLAX TILT</div>
-            <h3 style="margin:0 0 0.5rem;">三维悬停倾斜卡片</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">模拟 Atropos 立体纵深感与五次方阻尼回弹。</p>
-          </div>
-        </div>
-
-        <div style="margin-top:1.5rem;border:1px solid var(--fx-hairline);border-radius:var(--fx-radius);padding:0.9rem 0;background:var(--fx-surface);">
-          <div class="fx-marquee mono" style="font-size:0.82rem;">
-            <div class="fx-marquee-track">
-              <span>SWISS INDUSTRIAL GRID</span><span>&bull;</span>
-              <span>WEBGL2 FBM SHADERS</span><span>&bull;</span>
-              <span>SCROLL-DRIVEN VIEW TIMELINE</span><span>&bull;</span>
-              <span>VIEW TRANSITIONS API</span><span>&bull;</span>
-              <span>SVG DISPLACEMENT FILTERS</span><span>&bull;</span>
-            </div>
-            <div class="fx-marquee-track" aria-hidden="true">
-              <span>SWISS INDUSTRIAL GRID</span><span>&bull;</span>
-              <span>WEBGL2 FBM SHADERS</span><span>&bull;</span>
-              <span>SCROLL-DRIVEN VIEW TIMELINE</span><span>&bull;</span>
-              <span>VIEW TRANSITIONS API</span><span>&bull;</span>
-              <span>SVG DISPLACEMENT FILTERS</span><span>&bull;</span>
-            </div>
-          </div>
+        <div class="grid-4" style="margin-top:1.25rem;">
+          <div class="clip-wrap"><div class="clip-artwork" id="mask-arch" style="clip-path:url(#clip-editorial-arch);"></div><span class="mono" style="font-size:0.74rem;margin-top:0.35rem;">.fx-clip-arch（建筑拱门）</span></div>
+          <div class="clip-wrap"><div class="clip-artwork" id="mask-blob" style="clip-path:url(#clip-organic-blob);"></div><span class="mono" style="font-size:0.74rem;margin-top:0.35rem;">.fx-clip-blob（水滴轮廓）</span></div>
+          <div class="clip-wrap"><div class="clip-artwork" id="mask-chamfer" style="clip-path:url(#clip-chamfer-frame);"></div><span class="mono" style="font-size:0.74rem;margin-top:0.35rem;">.fx-clip-chamfer（工业倒角）</span></div>
+          <div class="clip-wrap"><div class="clip-artwork" id="mask-blade" style="clip-path:url(#clip-diagonal-blade);"></div><span class="mono" style="font-size:0.74rem;margin-top:0.35rem;">.fx-clip-blade（运动斜切）</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Full-Page Templates Directory -->
+    <!-- Exhibition 04: Motion Bento + Starter Templates + Interactive Prompt Generator -->
     <section class="sec" id="templates">
       <div class="container">
-        <div class="tag-kicker">EXHIBITION 04 // COMPLETE SINGLE-PAGE TEMPLATES</div>
-        <h2 class="sec-title">三套开箱即用的完整单页成品骨架（点击预览真实页面）</h2>
-        <p class="sec-sub">每套骨架均已串联好顶栏、首屏、网格、参数表、弹窗与页脚，可直接作为大模型改写基准。</p>
+        <div class="tag-kicker">EXHIBITION 04 // BENTO MOTION MATRIX &amp; FULL TEMPLATES</div>
+        <h2 class="sec-title">极光光束边框、三维倾斜、原生弹窗与三套完整整页样板</h2>
+        <p class="sec-sub">下方左侧体验悬停聚焦与旋转光束；右侧三张整页成品样板可直接点开浏览器新页面预览实景。</p>
+
+        <div class="bento-grid fx-dim-siblings" style="margin-bottom:2rem;">
+          <div class="bento-cell bento-span-8 spot-box fx-border-beam" data-spotlight>
+            <div>
+              <div class="tag-kicker">CONIC BORDER BEAM + SIBLING DIMMING</div>
+              <h3 style="margin:0 0 0.5rem;">纯 CSS 角度动画边框光束 + 相邻卡片退隐专注</h3>
+              <p style="margin:0;color:var(--fx-muted);font-size:0.92rem;">悬停任意卡片时其余卡片柔和降对比，支持无框架原生对话框与物理磁吸交互。</p>
+            </div>
+            <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="button" class="btn-accent fx-pressable" data-magnetic data-magnetic-strength="0.34">物理磁吸按钮</button>
+              <button type="button" class="pill-btn fx-pressable" id="open-modal-btn" style="padding:0.65rem 1.15rem;">触发原生平滑弹窗</button>
+            </div>
+          </div>
+          <div class="bento-cell bento-span-4 spot-box ui-crosshair-box" data-spotlight data-tilt data-tilt-max="10">
+            <div class="tag-kicker">3D PARALLAX + CROSSHAIRS</div>
+            <h3 style="margin:0 0 0.5rem;">十字准星 + 立体倾斜卡片</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">角落精准对位十字准星，悬停时卡片随鼠标产生立体空间景深倾斜。</p>
+          </div>
+        </div>
 
         <div class="grid-3">
           <a href="./templates/01-industrial-swiss-b2b.html" class="spot-box fx-pressable" data-spotlight style="text-decoration:none;color:inherit;display:block;">
-            <div class="tag-kicker">TEMPLATE 01</div>
-            <h3 style="margin:0 0 0.5rem;">瑞士工业印刷与 B2B 装备官网</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">0px 直角网格、Sticky 参数规格书、跑马灯、倒角图框与询盘弹窗。</p>
+            <div class="tag-kicker">TEMPLATE 01 // SWISS INDUSTRIAL</div>
+            <h3 style="margin:0 0 0.45rem;">瑞士工业与商业装备官网样板</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.88rem;">零圆角暴露网格、粘性技术规格表、无线跑马灯与原生询盘对话框。</p>
           </a>
           <a href="./templates/02-dark-studio-saas.html" class="spot-box fx-pressable" data-spotlight style="text-decoration:none;color:inherit;display:block;">
-            <div class="tag-kicker">TEMPLATE 02</div>
-            <h3 style="margin:0 0 0.5rem;">暖黑工程豪华与 SaaS 旗舰页</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">WebGL2 流体首屏、Apple 悬浮磨砂导航、Bento 矩阵与旋转极光边框。</p>
+            <div class="tag-kicker">TEMPLATE 02 // DARK STUDIO SAAS</div>
+            <h3 style="margin:0 0 0.45rem;">暖黑豪华与软件产品旗舰样板</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.88rem;">流体着色器首屏、悬浮磨砂导航、Bento 矩阵与容器查询双栏结构。</p>
           </a>
           <a href="./templates/03-warm-editorial-story.html" class="spot-box fx-pressable" data-spotlight style="text-decoration:none;color:inherit;display:block;">
-            <div class="tag-kicker">TEMPLATE 03</div>
-            <h3 style="margin:0 0 0.5rem;">温润社论出版与工艺品牌长卷</h3>
-            <p style="margin:0;color:var(--fx-muted);font-size:0.9rem;">暖米纸底色、衬线排印、拱门流体画册与随滚裁剪揭示动画。</p>
+            <div class="tag-kicker">TEMPLATE 03 // WARM EDITORIAL</div>
+            <h3 style="margin:0 0 0.45rem;">温润社论与工艺品牌长卷样板</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.88rem;">米纸衬线排版、拱门实物画册、液体波动滤镜与随滚裁剪揭示。</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 5. Interactive Prompt Generator -->
+    <!-- Exhibition 05: Enhanced Prompt Composer -->
     <section class="sec" id="prompt-builder">
       <div class="container">
-        <div class="tag-kicker">EXHIBITION 05 // AI PROMPT COMPOSER</div>
-        <h2 class="sec-title">一键组装发给任意 AI 的精确施工提示词</h2>
-        <p class="sec-sub">选好风格编号与骨架样板，复制右侧生成话术发给任意对话大模型或编程助手即可直出网页。</p>
+        <div class="tag-kicker">EXHIBITION 05 // 8-ARCHETYPE AI PROMPT COMPOSER</div>
+        <h2 class="sec-title">一键组装发给任意大模型的精确设计施工指令</h2>
+        <p class="sec-sub">自由组合八套流派、十二款几何底纹、粒子/着色器画布与全套视觉积木，复制右侧文本发给大模型即可稳定出图。</p>
 
         <div class="builder-grid">
-          <div style="display:grid;gap:1rem;align-content:start;">
+          <div style="display:grid;gap:0.85rem;align-content:start;">
             <label>
-              <div class="tag-kicker">1. 美学流派（Archetype）</div>
+              <div class="tag-kicker">1. 选定唯一美学流派（8 选 1）</div>
               <select id="p-arch" class="builder-select">
-                <option value="01 瑞士工业印刷 (data-archetype='swiss-print')">01 瑞士工业印刷 (swiss-print)</option>
-                <option value="02 暖黑工程豪华 (data-archetype='dark-studio')" selected>02 暖黑工程豪华 (dark-studio)</option>
+                <option value="01 暖黑工程豪华 (data-archetype='dark-studio')" selected>01 暖黑工程豪华 (dark-studio)</option>
+                <option value="02 瑞士工业印刷 (data-archetype='swiss-print')">02 瑞士工业印刷 (swiss-print)</option>
                 <option value="03 温润社论出版 (data-archetype='warm-editorial')">03 温润社论出版 (warm-editorial)</option>
-                <option value="04 战术遥测终端 (data-archetype='crt-telemetry')">04 战术遥测终端 (crt-telemetry)</option>
+                <option value="04 深森林有机奢华 (data-archetype='forest-atelier')">04 深森林有机奢华 (forest-atelier)</option>
+                <option value="05 包豪斯原色撞击 (data-archetype='bauhaus-poster')">05 包豪斯原色撞击 (bauhaus-poster)</option>
+                <option value="06 深海极光架构 (data-archetype='ocean-glass')">06 深海极光架构 (ocean-glass)</option>
+                <option value="07 战术遥测终端 (data-archetype='crt-telemetry')">07 战术遥测终端 (crt-telemetry)</option>
+                <option value="08 液态铬银未来 (data-archetype='chrome-y2k')">08 液态铬银未来 (chrome-y2k)</option>
               </select>
             </label>
             <label>
-              <div class="tag-kicker">2. 成品骨架基准（Template）</div>
+              <div class="tag-kicker">2. 选择结构样板骨架</div>
               <select id="p-tpl" class="builder-select">
-                <option value="templates/01-industrial-swiss-b2b.html">01 工业制造 B2B 官网骨架</option>
-                <option value="templates/02-dark-studio-saas.html" selected>02 暖黑科技 SaaS 旗舰骨架</option>
-                <option value="templates/03-warm-editorial-story.html">03 高定工艺品牌叙事骨架</option>
+                <option value="templates/01-industrial-swiss-b2b.html">01 工业制造与商业装备官网骨架</option>
+                <option value="templates/02-dark-studio-saas.html" selected>02 暖黑科技与软件旗舰骨架</option>
+                <option value="templates/03-warm-editorial-story.html">03 高定工艺与品牌长卷骨架</option>
               </select>
             </label>
             <label>
-              <div class="tag-kicker">3. 三维着色器背景（Shader Preset）</div>
+              <div class="tag-kicker">3. 首屏背景与粒子引擎</div>
               <select id="p-shader" class="builder-select">
-                <option value="silk-mesh" selected>silk-mesh（柔和流体渐变网格）</option>
-                <option value="aurora-ribbon">aurora-ribbon（极光流体光幕）</option>
-                <option value="topo-contour">topo-contour（建筑地形等高线）</option>
-                <option value="none">不使用 WebGL 画布，保留纯背景纹理</option>
+                <option value="silk-mesh" selected>WebGL2 丝绸流体着色器 (silk-mesh)</option>
+                <option value="aurora-ribbon">WebGL2 极光丝带着色器 (aurora-ribbon)</option>
+                <option value="topo-contour">WebGL2 建筑等高线着色器 (topo-contour)</option>
+                <option value="particles">2D 交互粒子星云连线 (initParticleConstellation)</option>
+                <option value="none">使用纯几何底纹，不加载动态画布</option>
               </select>
             </label>
             <label>
-              <div class="tag-kicker">4. 你的行业与页面目标</div>
-              <input id="p-topic" class="builder-input" type="text" value="商用厨房冷链与智能热加工设备外贸官网（含型号规格表、认证标准、在线询盘）" />
+              <div class="tag-kicker">4. 几何底纹（可选）</div>
+              <select id="p-pat" class="builder-select">
+                <option value="bg-grid-dark-spotlight">暗黑网格径向聚光 (.bg-grid-dark-spotlight)</option>
+                <option value="bg-grid-light">工程极细亮色网格 (.bg-grid-light)</option>
+                <option value="pattern-crosshatch">建筑工程斜交网纹 (.pattern-crosshatch)</option>
+                <option value="pattern-checks-md">包豪斯几何棋盘格 (.pattern-checks-md)</option>
+                <option value="pattern-cross-dots-md">双层交叉测量点阵 (.pattern-cross-dots-md)</option>
+              </select>
+            </label>
+            <label>
+              <div class="tag-kicker">5. 行业目标与网页需求描述</div>
+              <input id="p-topic" class="builder-input" type="text" value="商用厨房冷链与智能热加工成套设备外贸独立站（包含型号规格对比表、认证壁垒、工程案例对比滑块与询盘弹窗）" />
             </label>
           </div>
 
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-              <span class="tag-kicker" style="margin:0;">生成提示词（点击按钮直接复制）</span>
-              <button class="btn-accent fx-pressable" id="copy-prompt" style="padding:0.45rem 1rem;font-size:0.8rem;">一键复制提示词</button>
+              <span class="tag-kicker" style="margin:0;">标准调用提示词（点击复制后发给任意大模型）</span>
+              <button type="button" class="btn-accent fx-pressable" id="copy-prompt" style="padding:0.45rem 1rem;font-size:0.8rem;">一键复制提示词</button>
             </div>
             <textarea id="p-out" class="builder-output" readonly></textarea>
           </div>
@@ -491,67 +683,130 @@
     </section>
   </main>
 
-  <footer style="padding:2.5rem 0;color:var(--fx-muted);font-size:0.85rem;">
+  <footer style="padding:2.5rem 0;color:var(--fx-muted);font-size:0.84rem;">
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <span>WEB DESIGN ASSETS SHOWCASE &middot; holz2022/web-design-sucaiku</span>
-      <span><a href="./PROMPTS_FOR_AI.md" style="color:inherit;">PROMPTS_FOR_AI.md</a> &middot; <a href="./llms.txt" style="color:inherit;">llms.txt</a></span>
+      <span>WEB DESIGN ASSETS SHOWCASE // holz2022/web-design-sucaiku</span>
+      <span><a href="./PROMPTS_FOR_AI.md" style="color:inherit;">PROMPTS_FOR_AI.md</a> &middot; <a href="./13_generative_graphics_patterns_and_blocks.md" style="color:inherit;">13_generative_graphics_patterns_and_blocks.md</a> &middot; <a href="./llms.txt" style="color:inherit;">llms.txt</a></span>
     </div>
   </footer>
 
   <dialog id="demo-dialog" class="fx-dialog">
     <div class="tag-kicker">@STARTING-STYLE NATIVE DIALOG</div>
-    <h3 style="margin:0 0 0.75rem;">零第三方库原生弹窗平滑进出</h3>
-    <p style="margin:0 0 1.25rem;color:var(--fx-muted);font-size:0.92rem;">基于现代 CSS @starting-style 与 allow-discrete 驱动淡入位移，起始缩放严格锁定在 0.96 避免从零突然放大带来的廉价弹跳感。</p>
-    <div style="text-align:right;">
-      <button class="btn-accent fx-pressable" id="close-modal-btn">关闭预览</button>
-    </div>
+    <h3 style="margin:0 0 0.7rem;">零第三方依赖原生对话框平滑进出</h3>
+    <p style="margin:0 0 1.25rem;color:var(--fx-muted);font-size:0.9rem;">起始缩放严格控制在 0.96 配合物理缓出曲线，提供如原生桌面应用的触控手感。</p>
+    <div style="text-align:right;"><button type="button" class="btn-accent fx-pressable" id="close-modal-btn">关闭弹窗</button></div>
   </dialog>
 
   <script type="module">
     import { initSpotlightCards, initTiltCards, initMagneticElements } from './snippets/motion-utils.js';
     import { initShaderCanvas } from './snippets/shader-canvas.js';
+    import {
+      renderBauhausArtSVG,
+      renderMarbleArtSVG,
+      initSplitWave,
+      initScrambleText,
+      initCountUp,
+      initHandDrawnHighlight,
+      initCompareSlider,
+      initParticleConstellation,
+    } from './snippets/creative-blocks.js';
 
     initSpotlightCards();
     initTiltCards();
     initMagneticElements();
+    const splitCtrl = initSplitWave('[data-split-wave]');
+    initScrambleText('[data-scramble]');
+    const countCtrl = initCountUp('[data-count-to]');
+    const roughCtrl = initHandDrawnHighlight('[data-rough]');
+    initCompareSlider('[data-compare]');
 
-    // WebGL2 Showcase controller
-    const shaderPalettes = {
-      'dark-studio': ['#08090a', '#232864', '#5e6ad2'],
-      'swiss-print': ['#1a1a1a', '#4b5563', '#e61919'],
-      'warm-editorial': ['#1f1c18', '#1b4b5a', '#a04a2a'],
-      'crt-telemetry': ['#050505', '#14532d', '#4af626'],
+    // Dual-Engine Hero Stage (WebGL2 Shaders + 2D Particle Constellation)
+    const themePalettes = {
+      'dark-studio':    { shader: ['#08090a', '#232864', '#5e6ad2'], dot: '#818cf8', art: ['#1e1b4b', '#5e6ad2', '#38bdf8', '#f8fafc'] },
+      'swiss-print':    { shader: ['#171717', '#3f3f46', '#e61919'], dot: '#e61919', art: ['#050505', '#e61919', '#f4f4f0', '#52525b'] },
+      'warm-editorial': { shader: ['#1f1c18', '#1b4b5a', '#a04a2a'], dot: '#a04a2a', art: ['#1b4b5a', '#a04a2a', '#f1ecde', '#736d5a'] },
+      'forest-atelier': { shader: ['#091510', '#132a22', '#d4af37'], dot: '#d4af37', art: ['#0c1d17', '#d4af37', '#2dd4bf', '#eae6da'] },
+      'bauhaus-poster': { shader: ['#111111', '#1b499f', '#d9381e'], dot: '#1b499f', art: ['#d9381e', '#1b499f', '#eab308', '#111111'] },
+      'ocean-glass':    { shader: ['#040a17', '#0c4a6e', '#38bdf8'], dot: '#38bdf8', art: ['#060e1f', '#0284c7', '#7dd3fc', '#e2e8f0'] },
+      'crt-telemetry':  { shader: ['#050505', '#064e3b', '#4af626'], dot: '#4af626', art: ['#0a0a0a', '#4af626', '#e61919', '#eaeaea'] },
+      'chrome-y2k':     { shader: ['#1e293b', '#4f46e5', '#a5b4fc'], dot: '#4f46e5', art: ['#0f172a', '#4f46e5', '#94a3b8', '#f8fafc'] },
     };
-    const shaderCtrl = initShaderCanvas('#showcase-shader', {
-      preset: 'silk-mesh',
-      colors: shaderPalettes['dark-studio'],
-      grain: 0.035,
+
+    const glCanvas = document.getElementById('hero-shader-canvas');
+    const ptCanvas = document.getElementById('hero-particle-canvas');
+    let currentTheme = 'dark-studio';
+    const shaderCtrl = initShaderCanvas(glCanvas, { preset: 'silk-mesh', colors: themePalettes[currentTheme].shader, grain: 0.035 });
+    const ptCtrl = initParticleConstellation(ptCanvas, { count: 60, color: themePalettes[currentTheme].dot });
+
+    // Procedural Artworks Injection
+    let artSeedBase = 100;
+    const renderAllArtworks = () => {
+      const pal = themePalettes[currentTheme].art;
+      const strip = document.getElementById('procedural-art-strip');
+      if (strip) {
+        strip.innerHTML = ['A1-KRONOS', 'B2-VERTEX', 'C3-ATELIER', 'D4-NEBULA'].map((name, idx) =>
+          `<div class="art-tile">${idx % 2 === 0 ? renderBauhausArtSVG(name + artSeedBase, pal, 74, true) : renderMarbleArtSVG(name + artSeedBase, pal, 74, true)}<div class="mono" style="font-size:0.66rem;color:var(--fx-muted);margin-top:0.25rem;">${name}</div></div>`
+        ).join('');
+      }
+      const warpSlot = document.getElementById('warp-art-slot');
+      const chromaSlot = document.getElementById('chroma-art-slot');
+      if (warpSlot) warpSlot.innerHTML = renderMarbleArtSVG('warp' + artSeedBase, pal, 420, true).replace('height="420"', 'height="140" style="width:100%;display:block;object-fit:cover;"');
+      if (chromaSlot) chromaSlot.innerHTML = renderBauhausArtSVG('chroma' + artSeedBase, pal, 420, true).replace('height="420"', 'height="140" style="width:100%;display:block;object-fit:cover;"');
+
+      const maskIds = [
+        ['mask-arch', 'arch'],
+        ['mask-blob', 'blob'],
+        ['mask-chamfer', 'chamfer'],
+        ['mask-blade', 'blade'],
+      ];
+      maskIds.forEach(([id, seed], i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = renderMarbleArtSVG(seed + (artSeedBase + i), pal, 300, true)
+            .replace('height="300"', 'height="132" style="width:100%;height:100%;display:block;"');
+        }
+      });
+    };
+    renderAllArtworks();
+    document.getElementById('regen-art-btn')?.addEventListener('click', () => {
+      artSeedBase += 7;
+      renderAllArtworks();
     });
 
-    // Live archetype switcher
-    const rootHtml = document.documentElement;
+    // Archetype Theme Switcher
     document.querySelectorAll('[data-set-theme]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const theme = btn.getAttribute('data-set-theme');
-        rootHtml.setAttribute('data-archetype', theme);
-        document.querySelectorAll('[data-set-theme]').forEach((b) =>
-          b.setAttribute('aria-pressed', String(b === btn))
-        );
-        shaderCtrl?.setColors(shaderPalettes[theme] || shaderPalettes['dark-studio']);
+        currentTheme = btn.getAttribute('data-set-theme');
+        document.documentElement.setAttribute('data-archetype', currentTheme);
+        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        shaderCtrl?.setColors(themePalettes[currentTheme].shader);
+        ptCtrl?.setColor(themePalettes[currentTheme].dot);
+        renderAllArtworks();
+        roughCtrl?.redrawAll();
       });
     });
 
-    // Shader preset switcher
-    const labelEl = document.getElementById('active-shader-label');
-    document.querySelectorAll('[data-shader]').forEach((btn) => {
+    // Hero Engine Switcher
+    document.querySelectorAll('[data-hero-bg]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const name = btn.getAttribute('data-shader');
-        shaderCtrl?.setPreset(name);
-        if (labelEl) labelEl.textContent = name;
-        document.querySelectorAll('[data-shader]').forEach((b) =>
-          b.setAttribute('aria-pressed', String(b === btn))
-        );
+        const mode = btn.getAttribute('data-hero-bg');
+        document.querySelectorAll('[data-hero-bg]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        if (mode === 'particles') {
+          glCanvas.style.display = 'none';
+          ptCanvas.style.display = 'block';
+        } else {
+          ptCanvas.style.display = 'none';
+          glCanvas.style.display = 'block';
+          shaderCtrl?.setPreset(mode);
+        }
       });
+    });
+
+    // Replay kinetic demo button
+    document.getElementById('replay-kinetics')?.addEventListener('click', () => {
+      splitCtrl?.replay(document.querySelector('[data-split-wave]'));
+      countCtrl?.replayAll();
+      roughCtrl?.redrawAll();
     });
 
     // Film grain toggle
@@ -562,7 +817,21 @@
       e.currentTarget.setAttribute('aria-pressed', String(!active));
     });
 
-    // SVG Turbulence displacement hover driver
+    // Copy pattern class name
+    document.querySelectorAll('[data-copy-cls]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cls = btn.getAttribute('data-copy-cls');
+        try { await navigator.clipboard.writeText(cls); } catch {}
+        const label = btn.querySelector('.swatch-meta span:last-child');
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = '已复制';
+          setTimeout(() => { label.textContent = prev; }, 1200);
+        }
+      });
+    });
+
+    // SVG Turbulence displacement hover
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       const disp = document.querySelector('#fx-liquid-turbulence feDisplacementMap');
       const warpEl = document.querySelector('[data-svg-warp]');
@@ -586,37 +855,42 @@
       }
     }
 
-    // Native Dialog preview
+    // Native Dialog
     const dlg = document.getElementById('demo-dialog');
     document.getElementById('open-modal-btn')?.addEventListener('click', () => dlg.showModal());
     document.getElementById('close-modal-btn')?.addEventListener('click', () => dlg.close());
 
-    // Prompt generator
+    // Prompt Builder
     const archSel = document.getElementById('p-arch');
     const tplSel = document.getElementById('p-tpl');
     const shSel = document.getElementById('p-shader');
+    const patSel = document.getElementById('p-pat');
     const topicInp = document.getElementById('p-topic');
     const outArea = document.getElementById('p-out');
-    const updatePrompt = () => {
-      const shaderLine = shSel.value === 'none'
-        ? '背景保持克制网格或底纹，不加载三维着色器画布。'
-        : `首屏叠加零依赖三维着色器背景：从 shader-canvas.js 调用 initShaderCanvas(..., { preset: '${shSel.value}' })。`;
+    const buildPrompt = () => {
+      const bgCmd = shSel.value === 'none'
+        ? `不启用实时画布，使用底纹类 ${patSel.value}`
+        : shSel.value === 'particles'
+          ? `启用 creative-blocks.js 的交互粒子星云连线 initParticleConstellation() 叠底纹 ${patSel.value}`
+          : `首屏启用 shader-canvas.js 的三维着色器 ${shSel.value} 叠底纹 ${patSel.value}`;
       outArea.value =
-`请联网读取我的公开网页设计素材库后进行页面开发：
+`请先联网读取我的公开网页设计素材库后严格施工：
 1. 资源地图：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt
 2. 审美红线：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/08_art_direction_and_anti_slop.md
-3. 结构参考样本：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/${tplSel.value}
+3. 视觉积木：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/13_generative_graphics_patterns_and_blocks.md
+4. 骨架基准：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/${tplSel.value}
 
-本页视觉与技术选型锁定：
+本页面定稿参数：
 - 唯一美学流派：${archSel.value}
-- ${shaderLine}
-- 直接挂载 CDN 底座：design-tokens.css、backgrounds.css、bento-layouts.css、modern-css-fx.css、motion-utils.js（及 shader-canvas.js），严禁出现默认 AI 紫粉光晕、无意义外发光与 scale(0) 弹窗。
+- 背景引擎与纹理：${bgCmd}
+- 直接挂载 CDN 底座：design-tokens.css、backgrounds.css、bento-layouts.css、modern-css-fx.css、ui-components.css、motion-utils.js、shader-canvas.js、creative-blocks.js
+- 视觉要求：禁止空白素色卡片堆砌，务必使用硬件框、等宽参数表、程序化矢量插画或数据走势曲线丰富画面。
 
-请围绕以下业务需求生成完整可直接运行的网页：
+目标行业与具体内容需求：
 ${topicInp.value.trim()}`;
     };
-    [archSel, tplSel, shSel, topicInp].forEach((el) => el?.addEventListener('input', updatePrompt));
-    updatePrompt();
+    [archSel, tplSel, shSel, patSel, topicInp].forEach((el) => el?.addEventListener('input', buildPrompt));
+    buildPrompt();
 
     document.getElementById('copy-prompt')?.addEventListener('click', async (e) => {
       try {

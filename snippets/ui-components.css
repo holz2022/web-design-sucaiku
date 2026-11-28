@@ -1,0 +1,215 @@
+/* ==========================================================================
+   High-Craft Interactive UI Building Blocks (Zero-Dependency CSS)
+   Hardware Mockup Frames, Compare Slider, Kinetic Text, Segmented Tabs,
+   Crosshair Corners, and Card Stack.
+   ========================================================================== */
+
+/* ── 1. Browser / Hardware Mockup Window (MagicUI Safari / Cult UI style) ── */
+.ui-browser-frame {
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.25));
+  border-radius: var(--fx-radius, 12px);
+  background: var(--fx-surface, #16171c);
+  overflow: hidden;
+  box-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.28);
+}
+
+.ui-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.2));
+  background: color-mix(in srgb, var(--fx-bg, #08090a) 55%, var(--fx-surface, #16171c));
+}
+
+.ui-browser-dots {
+  display: flex;
+  gap: 0.42rem;
+}
+.ui-browser-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fx-hairline, rgba(128, 128, 128, 0.45));
+}
+
+.ui-browser-url {
+  flex: 1;
+  max-width: 340px;
+  text-align: center;
+  font-family: var(--font-mono-tech, monospace);
+  font-size: 0.72rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.2));
+  color: var(--fx-muted, #9ca3af);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 2. Architectural Crosshair Corner Box (Industrial / Swiss Signature) ── */
+.ui-crosshair-box {
+  position: relative;
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.28));
+}
+.ui-crosshair-box::before,
+.ui-crosshair-box::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono-tech, monospace);
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--fx-accent, #e61919);
+  pointer-events: none;
+}
+.ui-crosshair-box::before { top: -0.48rem; left: -0.32rem; }
+.ui-crosshair-box::after { bottom: -0.45rem; right: -0.32rem; }
+
+/* ── 3. Before / After Interactive Drag Comparison Slider ── */
+.ui-compare {
+  --compare-pos: 52%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.25));
+  border-radius: var(--fx-radius, 12px);
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.ui-compare-before,
+.ui-compare-after {
+  width: 100%;
+  height: 100%;
+}
+
+.ui-compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--compare-pos)) 0 0);
+}
+
+.ui-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-pos);
+  width: 2px;
+  background: var(--fx-accent, #5e6ad2);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.ui-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fx-accent, #5e6ad2);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono-tech, monospace);
+  font-size: 0.72rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ── 4. Kinetic Character Split & Highlight Containers ── */
+.fx-split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em) rotateX(-35deg);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-i, 0) * 24ms);
+}
+
+.is-split-visible .fx-split-char {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+.ui-rough-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.ui-rough-svg {
+  position: absolute;
+  inset: -6px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 12px);
+  pointer-events: none;
+  overflow: visible;
+  z-index: -1;
+}
+
+/* ── 5. Segmented Switch & Stacked Cards ── */
+.ui-segmented {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: var(--fx-radius, 10px);
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.25));
+  background: color-mix(in srgb, var(--fx-bg, #08090a) 60%, var(--fx-surface, #16171c));
+  gap: 0.2rem;
+}
+
+.ui-segmented > button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fx-muted, #888);
+  padding: 0.38rem 0.85rem;
+  border-radius: calc(var(--fx-radius, 10px) - 3px);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.ui-segmented > button[aria-selected="true"] {
+  background: var(--fx-accent, #5e6ad2);
+  color: #ffffff;
+}
+
+/* Hover Interactive Card Stack */
+.ui-card-stack {
+  position: relative;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+.ui-card-stack > .stack-layer {
+  position: absolute;
+  width: min(320px, 88%);
+  padding: 1.25rem;
+  border-radius: var(--fx-radius, 12px);
+  border: 1px solid var(--fx-hairline, rgba(128, 128, 128, 0.25));
+  background: var(--fx-surface, #16171c);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+.ui-card-stack > .stack-layer:nth-child(1) { transform: translateY(-18px) scale(0.9) rotate(-3deg); opacity: 0.6; z-index: 1; }
+.ui-card-stack > .stack-layer:nth-child(2) { transform: translateY(-8px) scale(0.95) rotate(2deg); opacity: 0.85; z-index: 2; }
+.ui-card-stack > .stack-layer:nth-child(3) { transform: translateY(4px) scale(1); z-index: 3; }
+.ui-card-stack:hover > .stack-layer:nth-child(1) { transform: translate(-38px, -26px) scale(0.93) rotate(-6deg); opacity: 0.9; }
+.ui-card-stack:hover > .stack-layer:nth-child(2) { transform: translate(34px, -12px) scale(0.97) rotate(5deg); opacity: 1; }
+.ui-card-stack:hover > .stack-layer:nth-child(3) { transform: translateY(10px) scale(1.02); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-split-char {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ui-card-stack > .stack-layer { transition: none !important; }
+}

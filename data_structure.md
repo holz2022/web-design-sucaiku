@@ -30,15 +30,18 @@
 | [`10_modern_react_motion_ecosystems.md`](./10_modern_react_motion_ecosystems.md) | `magicui`、`cosscom/ui`、`smoothui`、`kokonutui`、`awesome-design-systems` | 现代 React 动效组件图谱、大厂设计系统（IBM Carbon/Primer/Polaris/Geist）与原生 CSS 平替映射 |
 | [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) | `awesome-webgl`、`awesome-creative-coding`、`lusionltd/WebGL-Scroll-Sync`、`basementstudio/scrollytelling` | 零依赖 WebGL2 着色器背景集成、Lusion DOM-WebGL 滚动像素同步公式与长篇 Scrollytelling 编排 |
 | [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) | `GoogleChromeLabs/view-transitions-toolkit`、W3C CSS Scroll-Driven / `@starting-style` | 纯 CSS 滚动驱动动画、MPA 跨页共享元素转场、`@starting-style`、`@container`、`:has()` 与 `oklch()` |
+| [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) | `pattern.css`、`rough-notation`、`boring-avatars`、`SplitType`、`tsparticles`、`21st-dev` | 程序化包豪斯/大理石矢量插画、12 款纯 CSS 几何底纹、硬件外框、对比拖拽滑块、数字滚动与手绘重点标注 |
 
 ## 即插即用代码资产 (`snippets/`)
 
 | 文件 | 用途 | 技术依赖 |
 | :--- | :--- | :--- |
 | [`snippets/design-tokens.css`](./snippets/design-tokens.css) | 流体字号、弹簧 `linear()` 缓动、多层真实阴影、Radix 色阶、切角遮罩与减弱动效兜底 | 纯 CSS |
-| [`snippets/backgrounds.css`](./snippets/backgrounds.css) | 亮/暗工业网格、光斑、点阵、SVG 斜纹与噪点叠层 | 纯 CSS |
+| [`snippets/backgrounds.css`](./snippets/backgrounds.css) | 亮/暗工业网格、光斑、点阵、SVG 斜纹、噪点叠层与 `pattern.css` 几何棋盘/锯齿/三角纹理 | 纯 CSS |
 | [`snippets/bento-layouts.css`](./snippets/bento-layouts.css) | 12 列不对称 Bento 网格、1px 精细矩阵、Sticky 分栏与技术规格表 | 纯 CSS |
-| [`snippets/modern-css-fx.css`](./snippets/modern-css-fx.css) | 4 套美学流派主题 (`data-archetype`)、`animation-timeline: view()`、View Transitions、`@starting-style`、BorderBeam、Marquee | 纯 CSS |
+| [`snippets/modern-css-fx.css`](./snippets/modern-css-fx.css) | 8 套美学流派主题 (`data-archetype`)、`animation-timeline: view()`、View Transitions、`@starting-style`、BorderBeam、Marquee | 纯 CSS |
+| [`snippets/ui-components.css`](./snippets/ui-components.css) | 硬件浏览器样机框、前后对比拖拽滑块、手绘高亮包裹、分段胶囊切换器、叠层卡片与十字准星角标 | 纯 CSS |
 | [`snippets/motion-utils.js`](./snippets/motion-utils.js) | 聚光灯跟踪、3D 悬停倾斜、磁性 CTA、滚动进场与进度条 | 原生 ES Module（零依赖） |
 | [`snippets/shader-canvas.js`](./snippets/shader-canvas.js) | 零依赖 WebGL2 流体网格/极光/等高线着色器画布（含懒渲染与 `reduced-motion` 兜底） | 原生 ES Module（零依赖 WebGL2） |
+| [`snippets/creative-blocks.js`](./snippets/creative-blocks.js) | 包豪斯/大理石程序化 SVG 图形生成、字符波浪拆解、乱码解码、数字滚动、手绘标注、对比滑块与交互粒子星云 | 原生 ES Module（零依赖） |
 | [`snippets/svg-filters.html`](./snippets/svg-filters.html) | 6 组可复用 SVG 滤镜（液态粘连/流体波纹/折射玻璃/RGB 色散/胶片噪点）+ 4 组归一化遮罩 + 原生悬停驱动器 | 纯 HTML SVG + CSS + 原生 JS |
