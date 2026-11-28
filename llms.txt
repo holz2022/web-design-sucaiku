@@ -2,23 +2,31 @@
 > Repo: https://github.com/holz2022/web-design-sucaiku
 > Raw Base: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/
 > CDN Base: https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/
-> Curated GitHub-sourced design system, CSS tokens, backgrounds, Bento layouts, vanilla JS motion utilities, HTML/Tailwind blocks, typography pairings, Radix color scales, and Lucide SVGs.
+> Curated GitHub-sourced design system, anti-slop art direction, 10 aesthetic archetypes, CSS tokens, scroll-driven & view-transition rules, SVG filters, WebGL2 shaders, Bento layouts, vanilla JS motion utilities, HTML/Tailwind blocks, typography pairings, Radix/OKLCH palettes, modern React UI registries, and Lucide SVGs.
 
 ## Entrypoints
 - [README.md](./README.md): Setup, jsDelivr CDN URLs, and overview.
 - [data_structure.md](./data_structure.md): Detailed layered table of all documents and snippets.
 
 ## Reference Guides
-- [01_repo_catalog.md](./01_repo_catalog.md): Curated catalog of 15 verified open-source web design GitHub repositories.
+- [01_repo_catalog.md](./01_repo_catalog.md): Curated catalog of 30+ verified open-source web design, React UI, SVG, and WebGL GitHub repositories.
 - [02_stock_media_sources.md](./02_stock_media_sources.md): Free commercial photography, video loops, SVG generators, mockups, and WebP/AVIF compressors.
 - [03_typography_and_colors.md](./03_typography_and_colors.md): Designer-vetted free commercial fonts, pairings, and Radix Light/Dark color palettes.
 - [04_backgrounds_and_patterns.md](./04_backgrounds_and_patterns.md): Copy-paste Tailwind/CSS grids, spotlights, SVG tileable patterns, noise grain, and corner-cut masks.
 - [05_html_tailwind_blocks.md](./05_html_tailwind_blocks.md): Pure HTML/Tailwind section blueprints (stats, split sections, product cards, spec lists, logo clouds) and Bento layouts.
 - [06_motion_and_3d_recipes.md](./06_motion_and_3d_recipes.md): Lenis + GSAP ScrollTrigger, Atropos 3D tilt, Splitting.js, Motion Primitives, and React Bits patterns.
 - [07_svg_icons_and_badges.md](./07_svg_icons_and_badges.md): Unified vector icon conventions and 20 ready-to-paste Lucide inline SVGs.
+- [08_art_direction_and_anti_slop.md](./08_art_direction_and_anti_slop.md): Anti-slop redlines, 10 distinct high-craft aesthetic archetypes with exact palettes/typography, and Apple/Emil physical motion rules.
+- [09_svg_filters_and_clip_masks.md](./09_svg_filters_and_clip_masks.md): Codrops SVG gooey/turbulence displacement filters, film grain, RGB split, and normalized objectBoundingBox clip masks.
+- [10_modern_react_motion_ecosystems.md](./10_modern_react_motion_ecosystems.md): Verified component index for Magic UI, cosscom/ui, SmoothUI, KokonutUI, enterprise design systems, and native CSS equivalents.
+- [11_webgl_shaders_and_scrollytelling.md](./11_webgl_shaders_and_scrollytelling.md): Zero-dependency WebGL2 FBM/aurora/contour shaders, Lusion DOM-to-WebGL scroll sync math, and Scrollytelling architecture.
+- [12_modern_css_scroll_and_view_transitions.md](./12_modern_css_scroll_and_view_transitions.md): Native CSS Scroll-Driven Animations, MPA/SPA View Transitions, `@starting-style`, `@container`, `:has()`, and `oklch()`.
 
 ## Zero-Dependency Code Snippets
 - [snippets/design-tokens.css](./snippets/design-tokens.css): Fluid sizes, CSS `linear()` springs, multi-layer shadows, Radix hex tokens, corner-cut masks, reduced-motion guard.
 - [snippets/backgrounds.css](./snippets/backgrounds.css): Light/dark grids, spotlights, dot matrices, SVG crosshatch/stripes, fractalNoise grain overlay.
 - [snippets/bento-layouts.css](./snippets/bento-layouts.css): 12-col asymmetric Bento grid, 1px hairline matrix, sticky split, spec `<dl>` rows.
+- [snippets/modern-css-fx.css](./snippets/modern-css-fx.css): 4 aesthetic `data-archetype` presets, `animation-timeline: view()/scroll()`, `@view-transition`, `@starting-style`, CSS BorderBeam & Marquee.
 - [snippets/motion-utils.js](./snippets/motion-utils.js): Vanilla ES module for cursor spotlight, 3D tilt, magnetic CTAs, IntersectionObserver reveal, and scroll progress.
+- [snippets/shader-canvas.js](./snippets/shader-canvas.js): Vanilla WebGL2 shader canvas (`silk-mesh`, `aurora-ribbon`, `topo-contour`) with DPR cap, IntersectionObserver pause, and reduced-motion static fallback.
+- [snippets/svg-filters.html](./snippets/svg-filters.html): 6 reusable SVG `<filter>` presets (gooey, liquid turbulence, liquid glass, RGB split, film grain, scroll blur) + 4 `clipPath` masks + vanilla hover controller.

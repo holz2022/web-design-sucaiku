@@ -8,13 +8,18 @@
 
 | 文件 | 来源 GitHub 仓库 | 核心内容与使用场景 |
 | :--- | :--- | :--- |
-| [`01_repo_catalog.md`](./01_repo_catalog.md) | 15 个已核验 GitHub 仓库 | 开源设计工具链总目：仓库定位、协议、适用技术栈与 CDN/CLI 接入方式 |
+| [`01_repo_catalog.md`](./01_repo_catalog.md) | 30+ 个已核验 GitHub 仓库 | 开源设计工具链总目：基础底座 + 企业设计系统 + React 动效生态 + Codrops SVG / WebGL / CSS 规范 |
 | [`02_stock_media_sources.md`](./02_stock_media_sources.md) | `bradtraversy/design-resources-for-developers`、`neutraltone/awesome-stock-resources` | 免费商用实拍图库、循环背景视频、SVG 波浪/纹理生成器、Mockup 与 WebP/AVIF 压缩工具 |
 | [`03_typography_and_colors.md`](./03_typography_and_colors.md) | `choucisan/awesome-designer-fonts`、`argyleink/open-props`、`radix-ui/colors` | 33 款设计师字体与免费商配对方案、Radix Light/Dark/P3 无障碍色阶、4 套高质感 B2B/品牌配色预设 |
 | [`04_backgrounds_and_patterns.md`](./04_backgrounds_and_patterns.md) | `ibelick/background-snippets`、`iros/patternfills`、`argyleink/open-props` | 22 款现成网格/点阵/光晕背景、SVG 平铺工业纹理、SVG 胶片噪点与切角遮罩 |
 | [`05_html_tailwind_blocks.md`](./05_html_tailwind_blocks.md) | `markmead/hyperui` | 纯 HTML+Tailwind 区块蓝本（Hero、Logo 墙、数据看板、产品卡、规格表、CTA）与 Bento 网格架构 |
 | [`06_motion_and_3d_recipes.md`](./06_motion_and_3d_recipes.md) | `darkroomengineering/lenis`、`nolimits4web/atropos`、`shshaw/Splitting`、`ibelick/motion-primitives`、`DavidHDev/react-bits` | Lenis 平滑滚动 + GSAP 同步、3D 视差卡片、文字拆分、磁性按钮、聚光卡片、WebGL Aurora 背景源码范式 |
 | [`07_svg_icons_and_badges.md`](./07_svg_icons_and_badges.md) | `lucide-icons/lucide`、`tabler/tabler-icons`、`phosphor-icons/core`、`tailwindlabs/heroicons`、`simple-icons/simple-icons` | 统一图标选型规范 + 20 个已提取的即拷即用 Lucide SVG 图标（B2B 制造/认证/UI 常用） |
+| [`08_art_direction_and_anti_slop.md`](./08_art_direction_and_anti_slop.md) | `anti-slop` / `industrial-brutalist` / `apple-design` / `emil-design-eng` / 25 个流派配方 | 拒绝千篇一律 AI 廉价感的红线清单、10 大高阶美学流派色板/字体规范与 Apple/Emil 物理动效法则 |
+| [`09_svg_filters_and_clip_masks.md`](./09_svg_filters_and_clip_masks.md) | `codrops/OnScrollSVGFilterText`、`codrops/SVGImageHover`、`codrops/TextClipScroll`、`awesome-svg`、`kokonutui`、`smoothui` | SVG 液态粘连、Turbulence 液体形变、RGB 色散、胶片噪点与 `objectBoundingBox` 归一化动态遮罩 |
+| [`10_modern_react_motion_ecosystems.md`](./10_modern_react_motion_ecosystems.md) | `magicui`、`cosscom/ui`、`smoothui`、`kokonutui`、`awesome-design-systems` | 现代 React 动效组件图谱、大厂设计系统（IBM Carbon/Primer/Polaris/Geist）与原生 CSS 平替映射 |
+| [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) | `awesome-webgl`、`awesome-creative-coding`、`lusionltd/WebGL-Scroll-Sync`、`basementstudio/scrollytelling` | 零依赖 WebGL2 着色器背景集成、Lusion DOM-WebGL 滚动像素同步公式与长篇 Scrollytelling 编排 |
+| [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) | `GoogleChromeLabs/view-transitions-toolkit`、W3C CSS Scroll-Driven / `@starting-style` | 纯 CSS 滚动驱动动画、MPA 跨页共享元素转场、`@starting-style`、`@container`、`:has()` 与 `oklch()` |
 
 ## 即插即用代码资产 (`snippets/`)
 
@@ -23,4 +28,7 @@
 | [`snippets/design-tokens.css`](./snippets/design-tokens.css) | 流体字号、弹簧 `linear()` 缓动、多层真实阴影、Radix 色阶、切角遮罩与减弱动效兜底 | 纯 CSS |
 | [`snippets/backgrounds.css`](./snippets/backgrounds.css) | 亮/暗工业网格、光斑、点阵、SVG 斜纹与噪点叠层 | 纯 CSS |
 | [`snippets/bento-layouts.css`](./snippets/bento-layouts.css) | 12 列不对称 Bento 网格、1px 精细矩阵、Sticky 分栏与技术规格表 | 纯 CSS |
+| [`snippets/modern-css-fx.css`](./snippets/modern-css-fx.css) | 4 套美学流派主题 (`data-archetype`)、`animation-timeline: view()`、View Transitions、`@starting-style`、BorderBeam、Marquee | 纯 CSS |
 | [`snippets/motion-utils.js`](./snippets/motion-utils.js) | 聚光灯跟踪、3D 悬停倾斜、磁性 CTA、滚动进场与进度条 | 原生 ES Module（零依赖） |
+| [`snippets/shader-canvas.js`](./snippets/shader-canvas.js) | 零依赖 WebGL2 流体网格/极光/等高线着色器画布（含懒渲染与 `reduced-motion` 兜底） | 原生 ES Module（零依赖 WebGL2） |
+| [`snippets/svg-filters.html`](./snippets/svg-filters.html) | 6 组可复用 SVG 滤镜（液态粘连/流体波纹/折射玻璃/RGB 色散/胶片噪点）+ 4 组归一化遮罩 + 原生悬停驱动器 | 纯 HTML SVG + CSS + 原生 JS |

@@ -1,0 +1,314 @@
+/**
+ * Modern CSS Visual, Layout & Scroll-Driven Effects (Zero JS Runtime)
+ * Sources distilled: anti-slop-web-design, industrial-brutalist-ui, apple-design,
+ * emil-design-eng, magicui (Marquee / BorderBeam), W3C Scroll-Driven & View Transitions.
+ */
+
+@layer tokens, archetypes, surfaces, motion;
+
+@layer tokens {
+  :root {
+    /* Tactile & Physical Easing Curves */
+    --ease-apple-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-emil-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-emil-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* OKLCH Perceptual Color System (Warm Ink & Paper Defaults) */
+    --fx-bg: oklch(0.968 0.008 85);
+    --fx-surface: oklch(0.985 0.005 85);
+    --fx-ink: oklch(0.16 0.01 80);
+    --fx-muted: oklch(0.46 0.015 80);
+    --fx-hairline: oklch(0.86 0.012 85);
+    --fx-accent: oklch(0.48 0.21 262); /* Klein Blue */
+    --fx-accent-ink: oklch(0.99 0 0);
+    --fx-radius: 8px;
+  }
+}
+
+/* ==========================================================================
+   1. Multi-Aesthetic Archetype Presets (apply data-archetype="..." on <html> or <section>)
+   ========================================================================== */
+@layer archetypes {
+  /* Archetype A: Swiss Industrial Print (Vignelli / Dieter Rams / Exposed Grid) */
+  [data-archetype="swiss-print"] {
+    --fx-bg: #f4f4f0;
+    --fx-surface: #eae8e3;
+    --fx-ink: #050505;
+    --fx-muted: #52524e;
+    --fx-hairline: #111111;
+    --fx-accent: #e61919;
+    --fx-radius: 0px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype B: Tactical Telemetry CRT (0px radius, high-density monospace) */
+  [data-archetype="crt-telemetry"] {
+    --fx-bg: #0a0a0a;
+    --fx-surface: #121212;
+    --fx-ink: #eaeaea;
+    --fx-muted: #8a8a8e;
+    --fx-hairline: #27272a;
+    --fx-accent: #e61919;
+    --fx-signal: #4af626;
+    --fx-radius: 0px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype C: Warm Editorial Publishing (Stripe Press / Aesop bone & serif) */
+  [data-archetype="warm-editorial"] {
+    --fx-bg: #f1ecde;
+    --fx-surface: #e6dcc4;
+    --fx-ink: #1a1a18;
+    --fx-muted: #736d5a;
+    --fx-hairline: #c8bea4;
+    --fx-accent: #a04a2a;
+    --fx-radius: 0px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+
+  /* Archetype D: Quiet Luxury Studio (Linear / Vercel warm dark precision) */
+  [data-archetype="dark-studio"] {
+    --fx-bg: #08090a;
+    --fx-surface: #16171c;
+    --fx-ink: #f7f8f8;
+    --fx-muted: #9ca3af;
+    --fx-hairline: rgba(255, 255, 255, 0.08);
+    --fx-accent: #5e6ad2;
+    --fx-radius: 12px;
+    background-color: var(--fx-bg);
+    color: var(--fx-ink);
+  }
+}
+
+/* ==========================================================================
+   2. Tactical Materials, Exposed Grids & Optical Polish
+   ========================================================================== */
+@layer surfaces {
+  /* Brutalist / Swiss Exposed 1px Grid Container */
+  .fx-grid-exposed {
+    display: grid;
+    gap: 1px;
+    background-color: var(--fx-hairline);
+    border: 1px solid var(--fx-hairline);
+  }
+  .fx-grid-exposed > * {
+    background-color: var(--fx-bg);
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* Analog CRT Scanlines overlay */
+  .fx-crt-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(0, 0, 0, 0.14) 4px
+    );
+  }
+
+  /* Apple-style Translucent Material with Top Specular Edge */
+  .fx-glass-material {
+    background: color-mix(in srgb, var(--fx-surface) 72%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid color-mix(in srgb, #ffffff 18%, var(--fx-hairline));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 12px 32px rgba(0, 0, 0, 0.12);
+    border-radius: var(--fx-radius);
+  }
+
+  /* Pure-CSS Rotating Border Beam (MagicUI / Linear inspired, zero Framer Motion needed) */
+  @property --fx-beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .fx-border-beam {
+    position: relative;
+    border-radius: var(--fx-radius);
+    isolation: isolate;
+  }
+  .fx-border-beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--fx-beam-angle),
+      transparent 0deg 280deg,
+      var(--fx-accent) 330deg,
+      transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: fx-beam-spin 5.5s linear infinite;
+  }
+
+  @keyframes fx-beam-spin {
+    to { --fx-beam-angle: 360deg; }
+  }
+
+  /* Container Query Adaptive Split Card (adapts inside narrow or wide slots) */
+  .fx-cq-container {
+    container-type: inline-size;
+  }
+  .fx-cq-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  @container (min-width: 38rem) {
+    .fx-cq-split {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+    }
+  }
+
+  /* Pure-CSS Sibling Dimming via :has() (focus highlight without JS) */
+  .fx-dim-siblings:has(> *:hover) > *:not(:hover) {
+    opacity: 0.48;
+    filter: saturate(0.75);
+  }
+  .fx-dim-siblings > * {
+    transition: opacity 220ms var(--ease-emil-out), filter 220ms var(--ease-emil-out);
+  }
+}
+
+/* ==========================================================================
+   3. Physical Press Feedback, Scroll-Driven Timelines, Marquee & View Transitions
+   ========================================================================== */
+@layer motion {
+  /* Tactile Apple Pointer-Down Press (exact transform transition, never "all") */
+  .fx-pressable {
+    transition:
+      transform 140ms var(--ease-apple-out),
+      background-color 150ms var(--ease-emil-out);
+  }
+  .fx-pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* @starting-style Smooth Entry/Exit for Native <dialog> and [popover] */
+  .fx-popover,
+  dialog.fx-dialog {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 220ms var(--ease-emil-out),
+      transform 260ms var(--ease-drawer),
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+  }
+  .fx-popover:not(:popover-open),
+  dialog.fx-dialog:not([open]) {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  @starting-style {
+    .fx-popover:popover-open,
+    dialog.fx-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+    }
+  }
+
+  /* Kinetic Infinite Marquee (MagicUI Marquee distilled into pure CSS) */
+  .fx-marquee {
+    --marquee-gap: 1.5rem;
+    --marquee-duration: 32s;
+    display: flex;
+    overflow: hidden;
+    gap: var(--marquee-gap);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .fx-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--marquee-gap);
+    min-width: 100%;
+    animation: fx-marquee-scroll var(--marquee-duration) linear infinite;
+  }
+  .fx-marquee:hover .fx-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes fx-marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--marquee-gap))); }
+  }
+
+  /* Native CSS Scroll-Driven Animations (Chrome 115+, Edge 115+, Safari 18+) */
+  @keyframes fx-scroll-reveal-up {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fx-scroll-clip-unveil {
+    from { clip-path: inset(14% 4% 14% 4%); transform: scale(1.06); }
+    to { clip-path: inset(0% 0% 0% 0%); transform: scale(1); }
+  }
+  @keyframes fx-scroll-bar-scale {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @supports (animation-timeline: view()) {
+    .fx-scroll-reveal {
+      animation: fx-scroll-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    .fx-scroll-clip-unveil {
+      animation: fx-scroll-clip-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    .fx-scroll-progress-native {
+      transform-origin: left center;
+      animation: fx-scroll-bar-scale linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Cross-Document MPA View Transitions Opt-In + Helper Names */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-apple-out);
+  }
+  .vt-hero-title { view-transition-name: vt-hero-title; }
+  .vt-hero-media { view-transition-name: vt-hero-media; }
+
+  /* Strict Reduced Motion Safeguard */
+  @media (prefers-reduced-motion: reduce) {
+    .fx-border-beam::before,
+    .fx-marquee-track,
+    .fx-scroll-reveal,
+    .fx-scroll-clip-unveil,
+    .fx-scroll-progress-native {
+      animation: none !important;
+      transform: none !important;
+      clip-path: none !important;
+      opacity: 1 !important;
+    }
+    .fx-pressable,
+    .fx-dim-siblings > * {
+      transition: none !important;
+    }
+  }
+}

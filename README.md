@@ -22,7 +22,10 @@
 <!-- 3. 不对称 Bento 网格、1px 矩阵与 Sticky 分栏布局 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/bento-layouts.css">
 
-<!-- 4. 零依赖交互动效：聚光卡片、3D 倾斜、磁性 CTA、滚动进度条 -->
+<!-- 4. 现代 CSS 视觉流派与原生滚动/转场（Scroll-Driven、View Transitions、BorderBeam、Marquee） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/modern-css-fx.css">
+
+<!-- 5. 零依赖交互动效 + WebGL2 流体/极光/等高线着色器背景 -->
 <script type="module">
   import {
     initSpotlightCards,
@@ -31,14 +34,17 @@
     initScrollReveal,
     initScrollProgress
   } from 'https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/motion-utils.js';
+  import { initShaderCanvas } from 'https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/shader-canvas.js';
 
   initSpotlightCards();
   initTiltCards();
   initMagneticElements();
   initScrollReveal();
   initScrollProgress();
+  // initShaderCanvas('#hero-canvas', { preset: 'silk-mesh' });
 </script>
 ```
+> 注：如需液态形变、粘连合并、RGB 色散、胶片噪点与归一化矢量遮罩，可直接拉取 [`snippets/svg-filters.html`](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/snippets/svg-filters.html) 内联至 `<body>`。
 
 ---
 
@@ -46,17 +52,22 @@
 
 - [`llms.txt`](./llms.txt) — 面向大模型与 Agent 的纯文本资源导览
 - [`data_structure.md`](./data_structure.md) — 详细结构索引表
-- [`01_repo_catalog.md`](./01_repo_catalog.md) — 15 个已核验 GitHub 开源设计仓库总目
+- [`01_repo_catalog.md`](./01_repo_catalog.md) — 30+ 个已核验 GitHub 开源设计仓库总目
 - [`02_stock_media_sources.md`](./02_stock_media_sources.md) — 免费商用高清摄影、视频循环、SVG 工具、Mockup 与压缩站
 - [`03_typography_and_colors.md`](./03_typography_and_colors.md) — 免费商用字体与三元配对 + Radix Colors 配色方案
 - [`04_backgrounds_and_patterns.md`](./04_backgrounds_and_patterns.md) — Tailwind / 纯 CSS 背景网格、光晕、SVG 底纹与切角遮罩
 - [`05_html_tailwind_blocks.md`](./05_html_tailwind_blocks.md) — 纯 HTML/Tailwind 营销与规格区块蓝本 + Bento 布局
 - [`06_motion_and_3d_recipes.md`](./06_motion_and_3d_recipes.md) — Lenis + GSAP、Atropos、Splitting、Motion Primitives、React Bits 动效配方
 - [`07_svg_icons_and_badges.md`](./07_svg_icons_and_badges.md) — 统一矢量图标体系与 20 枚即拷即用 Lucide 内联 SVG
-- [`snippets/`](./snippets) — 4 个零依赖可直接引入的 CSS / ES Module 源码文件
+- [`08_art_direction_and_anti_slop.md`](./08_art_direction_and_anti_slop.md) — AI 防廉价感红线、10 大工业级美学流派矩阵与 Apple/Emil 物理动效原则
+- [`09_svg_filters_and_clip_masks.md`](./09_svg_filters_and_clip_masks.md) — Codrops SVG 液态滤镜、胶片噪点、RGB 色散与 `objectBoundingBox` 动态遮罩
+- [`10_modern_react_motion_ecosystems.md`](./10_modern_react_motion_ecosystems.md) — MagicUI、cosscom/ui、SmoothUI、KokonutUI 与企业级设计系统及原生平替指南
+- [`11_webgl_shaders_and_scrollytelling.md`](./11_webgl_shaders_and_scrollytelling.md) — WebGL2 着色器画布、Lusion DOM-WebGL 滚动像素同步与 Scrollytelling 编排
+- [`12_modern_css_scroll_and_view_transitions.md`](./12_modern_css_scroll_and_view_transitions.md) — 原生 CSS Scroll-Driven 滚动动画、View Transitions、`@starting-style`、`@container` 与 `oklch()`
+- [`snippets/`](./snippets) — 7 个零依赖可直接引入的 CSS / ES Module / SVG 源码文件
 
 ---
 
 ## 三、开源来源致谢
 本库素材与代码片段提取并致谢以下开源项目（各自遵循原仓库 MIT / CC0 / OFL-1.1 协议）：
-`bradtraversy/design-resources-for-developers` · `neutraltone/awesome-stock-resources` · `choucisan/awesome-designer-fonts` · `argyleink/open-props` · `radix-ui/colors` · `ibelick/background-snippets` · `iros/patternfills` · `markmead/hyperui` · `ibelick/motion-primitives` · `DavidHDev/react-bits` · `nolly-studio/cult-ui` · `darkroomengineering/lenis` · `nolimits4web/atropos` · `shshaw/Splitting` · `lucide-icons/lucide`
+`bradtraversy/design-resources-for-developers` · `neutraltone/awesome-stock-resources` · `choucisan/awesome-designer-fonts` · `argyleink/open-props` · `radix-ui/colors` · `ibelick/background-snippets` · `iros/patternfills` · `markmead/hyperui` · `ibelick/motion-primitives` · `DavidHDev/react-bits` · `nolly-studio/cult-ui` · `magicuidesign/magicui` · `cosscom/ui` · `educlopez/smoothui` · `kokonut-labs/kokonutui` · `codrops/*` (`OnScrollSVGFilterText` / `SVGImageHover` / `TextClipScroll`) · `lusionltd/WebGL-Scroll-Sync` · `basementstudio/scrollytelling` · `alexpate/awesome-design-systems` · `terkelg/awesome-creative-coding` · `sjfricke/awesome-webgl` · `willianjusten/awesome-svg` · `darkroomengineering/lenis` · `nolimits4web/atropos` · `shshaw/Splitting` · `lucide-icons/lucide`

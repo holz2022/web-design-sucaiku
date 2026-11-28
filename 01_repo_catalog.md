@@ -65,3 +65,42 @@
 | `phosphor-icons/core` | https://github.com/phosphor-icons/core | 支持 Thin / Light / Regular / Bold / Fill / Duotone 六种字重，适合数据图表与技术示意 |
 | `tailwindlabs/heroicons` | https://github.com/tailwindlabs/heroicons | Tailwind 官方 Outline / Solid / Mini 图标套件 |
 | `simple-icons/simple-icons` | https://github.com/simple-icons/simple-icons | 品牌官方矢量 Logo（支付、社媒、云服务、技术栈徽标） |
+
+---
+
+## 七、企业级设计系统与无样式无障碍原语
+
+| 仓库 | 地址 | 适用栈 | 核心资产 |
+| :--- | :--- | :--- | :--- |
+| `alexpate/awesome-design-systems` | https://github.com/alexpate/awesome-design-systems | 全平台参考 | 150+ 顶级企业设计系统总目（Shopify Polaris、IBM Carbon、GitHub Primer、Porsche、Siemens iX、Vercel Geist） |
+| `shadcn-ui/ui` | https://github.com/shadcn-ui/ui | React + Tailwind | 开源可拷贝 UI 组件工程标准与注册表生态（Blocks / Themes / CLI） |
+| `radix-ui/primitives` & `mui/base-ui` | https://github.com/mui/base-ui | React | 零样式高可访问性底层原语（Dialog/Combobox/Popover/Select 状态机与键盘焦点标准） |
+| `saadeghi/daisyui` | https://github.com/saadeghi/daisyui | 纯 CSS / Tailwind | 语义化主题变量切换与轻量无 JS 样式插件体系 |
+| `cosscom/ui` | https://github.com/cosscom/ui | React + Base UI + Tailwind | Origin UI / Coss UI：工程极净的 Autocomplete、Composer、OTP、PreviewCard 与 Chat 流式组件 |
+
+---
+
+## 八、现代 React 动效生态（AI 时代交互组件）
+
+| 仓库 | 地址 | 适用栈 | 核心资产 |
+| :--- | :--- | :--- | :--- |
+| `magicuidesign/magicui` | https://github.com/magicuidesign/magicui | React + Tailwind + Motion | 60+ 营销页动效原语：`marquee`、`border-beam`、`animated-beam`、`dither`、`blur-fade`、`orbiting-circles`、`globe` |
+| `educlopez/smoothui` | https://github.com/educlopez/smoothui | React + Motion + Tailwind | AI 对话流组件（`ai-reasoning`、`ai-tool-call`、`ai-diff`）+ `svg-clip-mask`、`svg-draw-on-scroll`、`card-swipe-deck` |
+| `kokonut-labs/kokonutui` | https://github.com/kokonut-labs/kokonutui | React + Tailwind + Motion | `liquid-glass-card`、`halftone-background`、`flow-field`、`caustics-background`、`detent-dial`、`split-flap-text` |
+| `motiondivision/motion` | https://github.com/motiondivision/motion | React / 原生 JS / Vue | 声明式弹簧物理动画引擎，兼容原版 `motion`（3KB 原生 `animate`）与 React `<motion>` |
+
+---
+
+## 九、SVG 滤镜、WebGL 着色器与 Scrollytelling 创意编码
+
+| 仓库 | 地址 | 适用栈 | 核心资产 |
+| :--- | :--- | :--- | :--- |
+| `codrops/OnScrollSVGFilterText` | https://github.com/codrops/OnScrollSVGFilterText | 原生 HTML / SVG / GSAP | 7 组 `feGaussianBlur` + `feColorMatrix` + `feTurbulence` + `feDisplacementMap` 随滚粘连字体特效 |
+| `codrops/SVGImageHover` | https://github.com/codrops/SVGImageHover | 原生 HTML / SVG | 基于鼠标准距与速度驱动 `feDisplacementMap scale` 的液体画像悬停畸变 |
+| `codrops/TextClipScroll` | https://github.com/codrops/TextClipScroll | 原生 HTML / SVG / Lenis | SVG `<clipPath>` 巨型文字与图片/视频视差滚动同步裁剪 |
+| `lusionltd/WebGL-Scroll-Sync` | https://github.com/lusionltd/WebGL-Scroll-Sync | 原生 Three.js / GLSL | 顶流创意工作室 Lusion 开源的 DOM 图片位置与 WebGL 网格无缝像素同步与滚动速度色散算法 |
+| `basementstudio/scrollytelling` | https://github.com/basementstudio/scrollytelling | React + GSAP | `<Root><Pin><Parallax><Animation>` 声明式长篇滚动叙事与可视化时间轴调试器 |
+| `sjfricke/awesome-webgl` | https://github.com/sjfricke/awesome-webgl | WebGL2 / GLSL | 精选 `OGL.js`、`TWGL`、`Three.js`、`Shadertoy` 与 WebGL2 优化实践大全 |
+| `terkelg/awesome-creative-coding` | https://github.com/terkelg/awesome-creative-coding | GLSL / Canvas / WebGL | 《The Book of Shaders》、`Lygia` 着色器库、`Theatre.js`、噪声算法与生成艺术大全 |
+| `willianjusten/awesome-svg` | https://github.com/willianjusten/awesome-svg | SVG / CSS / SMIL | 完整 SVG 滤镜、遮罩、SMIL 与矢量动画专题知识索引 |
+| `GoogleChromeLabs/view-transitions-toolkit` | https://github.com/GoogleChromeLabs/view-transitions-toolkit | 原生 CSS / JS | 原生多页（MPA）与单页（SPA）共享元素跨视图过渡工具包 |
