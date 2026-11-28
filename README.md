@@ -7,6 +7,8 @@
 将本仓库设为 **Public** 后，任意 AI Agent、网页项目或构建脚本可直接通过以下地址读取文档或引入静态样式脚本：
 
 ### 1. AI 跨平台入口（给 Claude / ChatGPT / Cursor / Antigravity 读取）
+- **在线可视化展厅**：`https://holz2022.github.io/web-design-sucaiku/`（可直接在浏览器预览流派换肤、着色器、SVG 滤镜与生成提示词）
+- **提示词手册**：[`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) — 直接复制给外部大模型的话术模板
 - **GitHub 仓库主页**：`https://github.com/holz2022/web-design-sucaiku`
 - **AI 总索引文件**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt`
 - **分层目录**：`https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/data_structure.md`
@@ -50,8 +52,11 @@
 
 ## 二、目录结构
 
+- [`index.html`](./index.html) — 在线可视化素材展厅首页（实时换肤、着色器与滤镜预览、提示词生成器）
+- [`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) — 跨平台 AI 大模型复制即用提示词模板与防廉价感自检清单
 - [`llms.txt`](./llms.txt) — 面向大模型与 Agent 的纯文本资源导览
 - [`data_structure.md`](./data_structure.md) — 详细结构索引表
+- [`templates/`](./templates) — 3 套可直接打开或改写的完整单页成品骨架（瑞士工业风 / 暖黑 SaaS / 温润社论）
 - [`01_repo_catalog.md`](./01_repo_catalog.md) — 30+ 个已核验 GitHub 开源设计仓库总目
 - [`02_stock_media_sources.md`](./02_stock_media_sources.md) — 免费商用高清摄影、视频循环、SVG 工具、Mockup 与压缩站
 - [`03_typography_and_colors.md`](./03_typography_and_colors.md) — 免费商用字体与三元配对 + Radix Colors 配色方案

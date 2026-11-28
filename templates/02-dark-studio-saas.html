@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-archetype="dark-studio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模板 02 · 暖黑工程豪华与 SaaS 旗舰骨架 | Web Design Assets</title>
+  <link rel="stylesheet" href="../snippets/design-tokens.css" />
+  <link rel="stylesheet" href="../snippets/backgrounds.css" />
+  <link rel="stylesheet" href="../snippets/bento-layouts.css" />
+  <link rel="stylesheet" href="../snippets/modern-css-fx.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-humanist);
+      background-color: var(--fx-bg);
+      color: var(--fx-ink);
+      line-height: 1.6;
+    }
+    .container { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+    .floating-nav {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, calc(100% - 2rem));
+      z-index: 50;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 999px;
+    }
+    .hero-stage {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--fx-hairline);
+      padding: 7rem 0 4.5rem;
+    }
+    #hero-shader {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      opacity: 0.72;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, transparent 15%, #08090a 92%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .mono-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono-tech);
+      font-size: 0.76rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #c7d2fe;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 {
+      font-size: var(--size-fluid-hero);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+    }
+    .btn-primary-solid {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #08090a;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.78rem 1.45rem;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--fx-ink);
+      font: inherit;
+      font-size: 0.92rem;
+      padding: 0.78rem 1.35rem;
+      cursor: pointer;
+    }
+    /* Spotlight tracking overlay */
+    .spotlight-card {
+      background: var(--fx-surface);
+      position: relative;
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 250ms ease;
+      background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(94, 106, 210, 0.18),
+        transparent 75%
+      );
+    }
+    .kbd {
+      font-family: var(--font-mono-tech);
+      font-size: 0.74rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: #1e1f25;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body>
+  <!-- Apple-style translucent top bar with bright top bevel -->
+  <header class="floating-nav fx-glass-material">
+    <div style="display:flex;align-items:center;gap:0.65rem;font-weight:600;font-size:0.92rem;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+      <span>VERTEX ENGINE</span>
+    </div>
+    <nav style="display:flex;gap:1.5rem;font-size:0.86rem;color:var(--fx-muted);" aria-label="Primary">
+      <a href="#bento" style="color:inherit;text-decoration:none;">架构能力</a>
+      <a href="#workflow" style="color:inherit;text-decoration:none;">容器排版</a>
+    </nav>
+    <button class="btn-primary-solid fx-pressable" data-magnetic data-magnetic-strength="0.25" style="padding:0.48rem 1rem;font-size:0.82rem;">
+      部署环境 <span class="kbd" style="background:rgba(0,0,0,0.08);color:#111;border:0;margin-left:0.25rem;">G</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Single High-Impact WebGL2 Shader Hero -->
+    <section class="hero-stage">
+      <canvas id="hero-shader"></canvas>
+      <div class="hero-scrim"></div>
+      <div class="container hero-content">
+        <div class="mono-chip">
+          <span>ARCHETYPE 02 · DARK STUDIO PRECISION</span>
+          <span class="kbd">⌘ K</span>
+        </div>
+        <h1 class="hero-h1">面向工程团队的下一代零延迟构建底座</h1>
+        <p style="font-size:1.12rem;color:var(--fx-muted);max-width:54ch;margin:0 0 2rem;">
+          整站以暖黑低对比细线构筑静谧质感，仅用单一工程紫与单一实时 WebGL2 流体网格点亮首屏舞台，拒绝廉价赛博霓虹堆砌。
+        </p>
+        <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+          <button class="btn-primary-solid fx-pressable" data-magnetic data-magnetic-strength="0.32">立即开始构建</button>
+          <a href="#bento" class="btn-ghost fx-pressable" style="text-decoration:none;">浏览能力矩阵</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric 12-Col Bento Showcase with Spotlight + BorderBeam + 3D Tilt -->
+    <section id="bento" style="padding:5rem 0;" class="bg-grid-dark">
+      <div class="container">
+        <div style="margin-bottom:2.5rem;">
+          <span class="kbd">BENTO ARCHITECTURE</span>
+          <h2 style="font-size:var(--size-fluid-3);margin:0.75rem 0 0;letter-spacing:-0.02em;">高密度能力矩阵</h2>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-cell bento-span-8 spotlight-card fx-border-beam" data-spotlight>
+            <div>
+              <span class="kbd">PRIMARY HIGHLIGHT · CSS CONIC BEAM</span>
+              <h3 style="font-size:1.5rem;margin:1rem 0 0.5rem;">纯样式极光旋转边框 + 指针聚光追踪</h3>
+              <p style="color:var(--fx-muted);max-width:54ch;margin:0;">
+                移动鼠标体验卡片内实时聚光光晕；边缘一像素流动光束完全由 CSS 自定义属性角度插值驱动，不占用主线程脚本算力。
+              </p>
+            </div>
+            <div style="margin-top:2rem;font-family:var(--font-mono-tech);font-size:0.8rem;color:#9ca3af;">
+              LATENCY &lt; 1.8 MS · EDGE NODE READY
+            </div>
+          </div>
+
+          <div class="bento-cell bento-span-4 spotlight-card" data-spotlight data-tilt data-tilt-max="8">
+            <div>
+              <span class="kbd">3D PARALLAX</span>
+              <h3 style="font-size:1.25rem;margin:1rem 0 0.5rem;">触控级三维悬停倾斜</h3>
+              <p style="color:var(--fx-muted);font-size:0.92rem;margin:0;">带线性跟手响应与五次方回弹曲线的展示卡。</p>
+            </div>
+            <div style="margin-top:1.75rem;padding:0.9rem;border-radius:8px;background:#0e0f13;border:1px solid var(--fx-hairline);font-family:var(--font-mono-tech);font-size:0.78rem;">
+              $ deploy --prod --edge
+            </div>
+          </div>
+
+          <div class="bento-cell bento-span-4 spotlight-card" data-spotlight>
+            <span class="kbd">KEYBOARD FIRST</span>
+            <h3 style="font-size:1.2rem;margin:1rem 0 0.5rem;">命令面板零延迟切换</h3>
+            <p style="color:var(--fx-muted);font-size:0.92rem;margin:0;">高频快捷键路径屏蔽冗余入场动画，让专家用户指哪打哪。</p>
+          </div>
+
+          <div class="bento-cell bento-span-8 spotlight-card fx-cq-container" id="workflow" data-spotlight>
+            <div class="fx-cq-split">
+              <div>
+                <span class="kbd">@CONTAINER QUERY</span>
+                <h3 style="font-size:1.25rem;margin:1rem 0 0.5rem;">容器查询自适应双栏排版</h3>
+                <p style="color:var(--fx-muted);font-size:0.92rem;margin:0;">无论卡片被放入宽主区还是窄侧边栏，均依据自身容器宽度优雅重排，永不挤压变形。</p>
+              </div>
+              <div style="padding:1.25rem;border-radius:10px;background:#0b0c10;border:1px solid var(--fx-hairline);font-family:var(--font-mono-tech);font-size:0.8rem;line-height:1.8;">
+                <div>status: <span style="color:#4ade80;">healthy</span></div>
+                <div>fps_budget: 120hz</div>
+                <div>radius_max: 12px</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--fx-hairline);padding:2.5rem 0;color:var(--fx-muted);font-size:0.85rem;">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <span>VERTEX ENGINE STUDIO &copy; 2026</span>
+      <span class="kbd">TEMPLATE: 02-DARK-STUDIO-SAAS</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initSpotlightCards, initTiltCards, initMagneticElements } from '../snippets/motion-utils.js';
+    import { initShaderCanvas } from '../snippets/shader-canvas.js';
+
+    initSpotlightCards();
+    initTiltCards();
+    initMagneticElements();
+    initShaderCanvas('#hero-shader', {
+      preset: 'silk-mesh',
+      colors: ['#08090a', '#232864', '#5e6ad2'],
+      grain: 0.03,
+      speed: 0.85,
+    });
+  </script>
+</body>
+</html>

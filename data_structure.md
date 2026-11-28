@@ -4,6 +4,16 @@
 
 > **检索约定**：设计新网页或改版时，按任务层精准读取下方单个子文件（不要一次性全量加载）；若需品牌/流派级美学配方（如 Dieter Rams、Linear、Aesop），可配合已安装的 `web-design-engineer` 与 `design-taste-frontend` 技能使用。
 
+## 交互入口、提示词手册与整页成品骨架
+
+| 文件 | 用途与定位 | 适用场景 |
+| :--- | :--- | :--- |
+| [`index.html`](./index.html) | 在线可视化素材展厅首页（支持 4 套流派一键换肤、WebGL2 着色器/SVG 滤镜实时试玩与提示词生成） | 浏览器挑款预览 / GitHub Pages 展示站点 |
+| [`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) | 给普通网页版 AI、编程 Agent 与“看展厅点菜”的标准复制即用提示词模板 | 跨平台喂给外部大模型快速出高质量页面 |
+| [`templates/01-industrial-swiss-b2b.html`](./templates/01-industrial-swiss-b2b.html) | 完整单页骨架 01：瑞士工业印刷 + B2B 装备官网（暴露网格 + Sticky 规格书 + 原生询盘弹窗） | 工业设备、外贸建站、机械制造 |
+| [`templates/02-dark-studio-saas.html`](./templates/02-dark-studio-saas.html) | 完整单页骨架 02：暖黑工程豪华 + SaaS 旗舰页（WebGL2 首屏 + Bento + BorderBeam + 3D 倾斜） | AI 工具、研发平台、现代软件官网 |
+| [`templates/03-warm-editorial-story.html`](./templates/03-warm-editorial-story.html) | 完整单页骨架 03：温润社论出版 + 高定品牌叙事页（米纸衬线 + 拱门遮罩 + 液体波纹 + 裁剪揭幕） | 消费品品牌、出版专刊、工作室故事 |
+
 ## 知识与代码索引
 
 | 文件 | 来源 GitHub 仓库 | 核心内容与使用场景 |

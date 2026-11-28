@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN" data-archetype="warm-editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模板 03 · 温润社论出版与工艺叙事骨架 | Web Design Assets</title>
+  <link rel="stylesheet" href="../snippets/design-tokens.css" />
+  <link rel="stylesheet" href="../snippets/backgrounds.css" />
+  <link rel="stylesheet" href="../snippets/bento-layouts.css" />
+  <link rel="stylesheet" href="../snippets/modern-css-fx.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-editorial);
+      background-color: var(--fx-bg);
+      color: var(--fx-ink);
+      line-height: 1.72;
+    }
+    .container { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+    .sans-ui {
+      font-family: var(--font-humanist);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fx-muted);
+    }
+    .masthead {
+      border-bottom: 1px solid var(--fx-hairline);
+      padding: 1.35rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .edition-hero {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      border-bottom: 1px solid var(--fx-hairline);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .editorial-h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      font-weight: 400;
+      margin: 0.8rem 0 1.5rem;
+    }
+    .editorial-h1 em {
+      font-style: italic;
+      color: var(--fx-accent);
+    }
+    /* Physical object card shadow reserved exclusively for print/book showcase */
+    .arch-showcase {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(155deg, #2d5a62 0%, #17343b 62%, #0e2024 100%);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+      display: grid;
+      place-items: center;
+      color: #f1ecde;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .chapter-grid {
+      padding: clamp(3.5rem, 7vw, 6rem) 0;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 3rem;
+      border-bottom: 1px solid var(--fx-hairline);
+    }
+    .quote-pull {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-style: italic;
+      line-height: 1.4;
+      border-left: 2px solid var(--fx-accent);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: var(--fx-ink);
+    }
+    @media (max-width: 860px) {
+      .edition-hero, .chapter-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="noise-overlay">
+  <!-- Inline Reusable SVG Filter & Clip Mask Bank -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <filter id="fx-liquid-turbulence" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="turbulence" baseFrequency="0.014 0.026" numOctaves="2" seed="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="B" />
+      </filter>
+      <clipPath id="clip-editorial-arch" clipPathUnits="objectBoundingBox">
+        <path d="M0,1 L0,0.38 C0,0.16 0.18,0 0.5,0 C0.82,0 1,0.16 1,0.38 L1,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <header class="container masthead">
+    <div style="font-size:1.15rem;letter-spacing:0.04em;">ATELIER PRESS &middot; 工艺出版季刊</div>
+    <nav class="sans-ui" style="display:flex;gap:1.8rem;">
+      <a href="#essay" style="color:inherit;text-decoration:none;">工艺长卷</a>
+      <a href="#monograph" style="color:inherit;text-decoration:none;">实体专著</a>
+    </nav>
+    <div class="sans-ui">ISSUE NO. 04 // AUTUMN</div>
+  </header>
+
+  <main class="container">
+    <section class="edition-hero">
+      <div>
+        <div class="sans-ui">ARCHETYPE 03 · WARM EDITORIAL &amp; AESOP</div>
+        <h1 class="editorial-h1">把页面当成<em>精装书页</em>，而非冰冷的卡片容器</h1>
+        <p style="font-size:1.12rem;color:var(--fx-muted);max-width:46ch;margin:0 0 2rem;">
+          暖米纸底色与精细烫金深青形成呼吸留白，拒绝纯白与冷灰；把光影克制地保留给右方的拱门实物样册，悬停触发微弱流体墨迹波动。
+        </p>
+        <div class="sans-ui" style="color:var(--fx-accent);">HOVER ARCH OBJECT FOR SVG TURBULENCE WARP &rarr;</div>
+      </div>
+
+      <div class="fx-scroll-clip-unveil">
+        <div class="arch-showcase fx-clip-arch" data-svg-warp style="clip-path:url(#clip-editorial-arch);">
+          <div>
+            <div class="sans-ui" style="color:#d6cbb1;margin-bottom:0.8rem;">CLOTH-BOUND EDITION</div>
+            <div style="font-size:1.75rem;line-height:1.2;">The Craft of<br /><em>Tactile Mechanics</em></div>
+            <div style="width:36px;height:1px;background:#a04a2a;margin:1.25rem auto;"></div>
+            <div class="sans-ui" style="color:#c8bea4;">340 PAGES · LETTERPRESS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-grid" id="essay">
+      <div class="sans-ui">CHAPTER I · SILENT AUTHORITY<br /><span style="color:var(--fx-ink);margin-top:0.5rem;display:inline-block;">慢节奏阅读体验</span></div>
+      <div>
+        <p style="margin-top:0;font-size:1.1rem;">
+          在充满弹跳弹窗和霓虹流光的互联网里，温润社论流派反其道而行：全程零圆角输入框与零生硬黑框，以衬线斜体和宽松页边距营造堪比独立书店刊物的可信度。
+        </p>
+        <blockquote class="quote-pull">
+          “高级的奢侈品、餐饮空间与精密制造品牌官网，从不靠大喊大叫式的促销按钮取胜，而是让读者像翻开精装目录册一样自然停留。”
+        </blockquote>
+        <div id="monograph" class="hairline-matrix" style="margin-top:2.5rem;--matrix-surface:var(--fx-bg);--matrix-line:var(--fx-hairline);">
+          <div class="fx-scroll-reveal">
+            <div class="sans-ui">PALETTE PRINCIPLE</div>
+            <p style="margin:0.5rem 0 0;">米白纸底 #F1ECDE 搭配单一烫金深青或赭石红，杜绝冷蓝与高饱和纯色干扰。</p>
+          </div>
+          <div class="fx-scroll-reveal">
+            <div class="sans-ui">PACING RULE</div>
+            <p style="margin:0.5rem 0 0;">使用柔和缓出或随滚裁剪渐显（Scroll-Driven Clip Unveil），禁止橡皮糖式弹性回弹。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="padding:2.5rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <span class="sans-ui">ATELIER PRESS EDITION &copy; 2026</span>
+    <span class="sans-ui">TEMPLATE: 03-WARM-EDITORIAL-STORY</span>
+  </footer>
+
+  <script>
+    // Minimal inline turbulence displacement driver matched to #fx-liquid-turbulence
+    (function () {
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      const disp = document.querySelector('#fx-liquid-turbulence feDisplacementMap');
+      const el = document.querySelector('[data-svg-warp]');
+      if (!disp || !el) return;
+      let target = 0, curr = 0, raf = 0;
+      const step = () => {
+        curr += (target - curr) * 0.12;
+        disp.setAttribute('scale', curr.toFixed(2));
+        if (Math.abs(target - curr) > 0.08) raf = requestAnimationFrame(step);
+        else { disp.setAttribute('scale', target.toFixed(2)); raf = 0; }
+      };
+      el.addEventListener('pointerenter', () => {
+        el.style.filter = 'url(#fx-liquid-turbulence)';
+        target = 18;
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+      el.addEventListener('pointerleave', () => {
+        target = 0;
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+    })();
+  </script>
+</body>
+</html>

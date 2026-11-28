@@ -6,7 +6,14 @@
 
 ## Entrypoints
 - [README.md](./README.md): Setup, jsDelivr CDN URLs, and overview.
-- [data_structure.md](./data_structure.md): Detailed layered table of all documents and snippets.
+- [data_structure.md](./data_structure.md): Detailed layered table of all documents, templates, and snippets.
+- [PROMPTS_FOR_AI.md](./PROMPTS_FOR_AI.md): Ready-to-copy strict workflow prompts for web chat AI, coding agents, and visual showcase picking.
+- [index.html](./index.html): Live interactive visual showcase gallery (hosted on GitHub Pages) to preview archetypes, shaders, SVG filters, and generate prompts.
+
+## Full-Page Starter Templates (`templates/`)
+- [templates/01-industrial-swiss-b2b.html](./templates/01-industrial-swiss-b2b.html): Zero-radius Swiss industrial B2B site with exposed 1px grids, sticky spec sheet, marquee, chamfer masks, and `@starting-style` modal.
+- [templates/02-dark-studio-saas.html](./templates/02-dark-studio-saas.html): Warm-dark Linear/Vercel style SaaS flagship with WebGL2 `silk-mesh` hero, glass header, Bento grid, BorderBeam, 3D tilt, and spotlight cards.
+- [templates/03-warm-editorial-story.html](./templates/03-warm-editorial-story.html): Stripe Press / Aesop editorial storytelling page with warm cream palette, serif typography, SVG turbulence hover, and scroll clip unveil.
 
 ## Reference Guides
 - [01_repo_catalog.md](./01_repo_catalog.md): Curated catalog of 30+ verified open-source web design, React UI, SVG, and WebGL GitHub repositories.

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN" data-archetype="swiss-print">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模板 01 · 瑞士工业印刷与 B2B 装备官网骨架 | Web Design Assets</title>
+  <!-- 生产环境可直接替换为 jsDelivr CDN:
+       https://cdn.jsdelivr.net/gh/holz2022/web-design-sucaiku@main/snippets/design-tokens.css -->
+  <link rel="stylesheet" href="../snippets/design-tokens.css" />
+  <link rel="stylesheet" href="../snippets/backgrounds.css" />
+  <link rel="stylesheet" href="../snippets/bento-layouts.css" />
+  <link rel="stylesheet" href="../snippets/modern-css-fx.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-industrial);
+      background-color: var(--fx-bg);
+      color: var(--fx-ink);
+      line-height: var(--leading-body);
+    }
+    .container {
+      width: min(1280px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+    .progress-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--fx-accent);
+      z-index: 90;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--fx-bg);
+      border-bottom: 1px solid var(--fx-hairline);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .signal-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--fx-accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--fx-accent); }
+
+    .btn-swiss {
+      appearance: none;
+      border: 1px solid var(--fx-ink);
+      background: var(--fx-ink);
+      color: var(--fx-bg);
+      padding: 0.72rem 1.35rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-swiss-outline {
+      background: transparent;
+      color: var(--fx-ink);
+    }
+    .hero-block {
+      border-bottom: 1px solid var(--fx-hairline);
+      padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+    }
+    .kicker {
+      font-family: var(--font-mono-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fx-muted);
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: var(--size-fluid-hero);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.5rem;
+      max-width: 15ch;
+      font-weight: 700;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: end;
+      margin-top: 2.5rem;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .kpi-num {
+      font-family: var(--font-mono-tech);
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-pad { padding: clamp(3rem, 6vw, 5.5rem) 0; }
+    .spec-media-frame {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-hairline);
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .spec-visual-card {
+      width: 82%;
+      height: 76%;
+      border: 1px solid var(--fx-ink);
+      background: linear-gradient(135deg, #ffffff 0%, #dcd9d0 100%);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono-tech);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+    .marquee-strip {
+      border-top: 1px solid var(--fx-hairline);
+      border-bottom: 1px solid var(--fx-hairline);
+      padding: 1.1rem 0;
+      background: var(--fx-surface);
+      font-family: var(--font-mono-tech);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    dialog.fx-dialog {
+      border: 1px solid var(--fx-ink);
+      background: var(--fx-bg);
+      color: var(--fx-ink);
+      padding: 2rem;
+      max-width: 480px;
+      width: calc(100% - 2rem);
+      border-radius: 0;
+    }
+    dialog.fx-dialog::backdrop { background: rgba(5, 5, 5, 0.55); }
+    .form-field {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--fx-hairline);
+      background: #fff;
+      font: inherit;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 860px) {
+      .hero-meta-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-top fx-scroll-progress-native" data-scroll-progress></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>KRONOS PRECISION // 精密装备</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#specs">工程参数</a>
+        <a href="#modules">核心矩阵</a>
+        <a href="#architecture">结构工艺</a>
+      </nav>
+      <button class="btn-swiss fx-pressable" id="open-rfq">索取技术手册</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Strict Left-Aligned Editorial Grid + Technical Sub-grid -->
+    <section class="hero-block bg-grid-light">
+      <div class="container">
+        <div class="kicker">[ ARCHETYPE 01 / SWISS INDUSTRIAL PRINT ] · ISO 9001 &amp; CE CERTIFIED</div>
+        <h1 class="hero-title">全自动温控热处理产线，重塑 24 小时工业产能基线</h1>
+        <div class="hero-meta-grid">
+          <p style="margin:0;max-width:52ch;font-size:1.1rem;color:var(--fx-muted);">
+            遵循功能主义工业设计语言，取消一切装饰性圆角与冗余渐变，用毫米级公差与直接前置的技术规格书向采购工程师交付信任。
+          </p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:flex-start;">
+            <a href="#specs" class="btn-swiss fx-pressable" style="text-decoration:none;">查看完整规格表</a>
+            <button class="btn-swiss btn-swiss-outline fx-pressable" id="open-rfq-2">预约工厂测试</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exposed 1px Grid KPI Matrix -->
+    <section>
+      <div class="fx-grid-exposed kpi-grid">
+        <div>
+          <div class="kicker">01 / REPEATABILITY</div>
+          <div class="kpi-num">&plusmn;0.2&deg;C</div>
+          <p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--fx-muted);">PID 闭环多点热场均匀度控制精度</p>
+        </div>
+        <div>
+          <div class="kicker">02 / THERMAL SAVING</div>
+          <div class="kpi-num">34.8%</div>
+          <p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--fx-muted);">高密度陶瓷纤维保温结构综合节电率</p>
+        </div>
+        <div>
+          <div class="kicker">03 / STEEL GRADE</div>
+          <div class="kpi-num">SUS316L</div>
+          <p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--fx-muted);">接触腔体采用耐腐蚀食品级重型不锈钢</p>
+        </div>
+        <div>
+          <div class="kicker">04 / CONTINUOUS DUTY</div>
+          <div class="kpi-num">720 H</div>
+          <p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--fx-muted);">连续无故障满载交付实测稳定周期</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Spec Ticker -->
+    <div class="marquee-strip">
+      <div class="fx-marquee">
+        <div class="fx-marquee-track">
+          <span>CE EN-60204 COMPLIANT</span><span>///</span>
+          <span>SUS304 / 316L LASER WELDED</span><span>///</span>
+          <span>SIEMENS S7-1500 PLC</span><span>///</span>
+          <span>IP65 WASH-DOWN CABINET</span><span>///</span>
+          <span>48H SPARE PARTS DISPATCH</span><span>///</span>
+        </div>
+        <div class="fx-marquee-track" aria-hidden="true">
+          <span>CE EN-60204 COMPLIANT</span><span>///</span>
+          <span>SUS304 / 316L LASER WELDED</span><span>///</span>
+          <span>SIEMENS S7-1500 PLC</span><span>///</span>
+          <span>IP65 WASH-DOWN CABINET</span><span>///</span>
+          <span>48H SPARE PARTS DISPATCH</span><span>///</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Editorial Split + Tabular Spec Sheet -->
+    <section class="section-pad" id="specs">
+      <div class="container editorial-sticky-split">
+        <div>
+          <div class="kicker">[ SECTION 02 // ENGINEERING SPECIFICATIONS ]</div>
+          <h2 style="font-size:var(--size-fluid-3);line-height:1.1;margin:0 0 1rem;letter-spacing:-0.02em;">参数直接前置，拒绝对采购方隐藏关键指标</h2>
+          <p style="color:var(--fx-muted);margin:0 0 2rem;">采用等宽对齐数字（tabular-nums）与零多余饰线的规格行结构，兼顾移动端可读性与打印存档质感。</p>
+
+          <dl class="spec-dl">
+            <div><dt>型号代码 Model</dt><dd>KR-9400-S / 模块化连续式主机</dd></div>
+            <div><dt>额定功率 Power</dt><dd>42.5 kW (380V / 50Hz / 3P+N+PE)</dd></div>
+            <div><dt>控温区间 Temp</dt><dd>40&deg;C &ndash; 320&deg;C 无级变频设定</dd></div>
+            <div><dt>有效通道 Width</dt><dd>1,200 mm &times; 8,500 mm 不锈钢网带</dd></div>
+            <div><dt>通讯接口 Bus</dt><dd>PROFINET / Modbus-TCP / OPC-UA 工厂联网</dd></div>
+            <div><dt>安全防护 Guard</dt><dd>双回路急停光栅 + 独立超温硬件断路器</dd></div>
+          </dl>
+        </div>
+
+        <aside class="editorial-sticky-panel">
+          <div class="spec-media-frame pattern-crosshatch">
+            <div class="spec-visual-card" style="-webkit-mask:var(--mask-chamfer-sm);mask:var(--mask-chamfer-sm);">
+              [ ORTHOGRAPHIC CAD VIEW ]
+            </div>
+          </div>
+          <div style="margin-top:0.75rem;display:flex;justify-content:space-between;font-family:var(--font-mono-tech);font-size:0.76rem;color:var(--fx-muted);">
+            <span>FIG 2.1 — THERMAL CHAMBER</span>
+            <span>SCALE 1:25</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3-Col Hairline Matrix with CSS :has() Focus Dimming -->
+    <section class="section-pad" id="modules" style="border-top:1px solid var(--fx-hairline);">
+      <div class="container">
+        <div class="kicker">[ SECTION 03 // SUB-ASSEMBLIES ]</div>
+        <h2 style="font-size:var(--size-fluid-3);margin:0 0 2rem;letter-spacing:-0.02em;">悬停聚焦任一单元，周围模块自动退隐</h2>
+        <div class="hairline-matrix fx-dim-siblings" style="--matrix-surface:var(--fx-bg);--matrix-line:var(--fx-hairline);">
+          <article class="fx-scroll-reveal">
+            <div class="kicker">UNIT A-01</div>
+            <h3 style="margin:0 0 0.6rem;">双层气幕热风循环模组</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.95rem;">出入口高速风刀锁热设计，减少冷热空气交换损耗，保障首尾温差恒定。</p>
+          </article>
+          <article class="fx-scroll-reveal">
+            <div class="kicker">UNIT B-02</div>
+            <h3 style="margin:0 0 0.6rem;">快拆式卫生级输送导轨</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.95rem;">单人 8 分钟免工具提拉清理底部集屑槽，全面符合食品车间审计规范。</p>
+          </article>
+          <article class="fx-scroll-reveal">
+            <div class="kicker">UNIT C-03</div>
+            <h3 style="margin:0 0 0.6rem;">远程能耗遥测与故障预警</h3>
+            <p style="margin:0;color:var(--fx-muted);font-size:0.95rem;">实时监测每组固态继电器电流曲线，提前 72 小时提示加热管衰减风险。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--fx-hairline);padding:2.5rem 0;background:var(--fx-surface);font-size:0.86rem;">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <span>KRONOS PRECISION SYSTEMS &copy; 2026</span>
+      <span style="font-family:var(--font-mono-tech);color:var(--fx-muted);">TEMPLATE: 01-INDUSTRIAL-SWISS-B2B</span>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> with @starting-style animation -->
+  <dialog id="rfq-dialog" class="fx-dialog">
+    <div class="kicker">[ DIRECT ENGINEERING INQUIRY ]</div>
+    <h3 style="margin:0 0 1rem;">申请设备三维图档与报价单</h3>
+    <form method="dialog">
+      <input class="form-field" type="text" placeholder="公司名称 / 联系人" required />
+      <input class="form-field" type="email" placeholder="企业邮箱（接收 PDF 规格书）" required />
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+        <button type="button" id="close-rfq" class="btn-swiss btn-swiss-outline fx-pressable">取消</button>
+        <button type="submit" class="btn-swiss fx-pressable">发送申请</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module">
+    import { initScrollReveal, initScrollProgress } from '../snippets/motion-utils.js';
+    initScrollReveal();
+    initScrollProgress();
+
+    const dlg = document.getElementById('rfq-dialog');
+    document.getElementById('open-rfq')?.addEventListener('click', () => dlg.showModal());
+    document.getElementById('open-rfq-2')?.addEventListener('click', () => dlg.showModal());
+    document.getElementById('close-rfq')?.addEventListener('click', () => dlg.close());
+  </script>
+</body>
+</html>
