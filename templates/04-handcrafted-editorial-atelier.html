@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN" data-archetype="swiss-print">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模板 04 · 资深前端手搓精雕标杆样本（去特效乱炖、重真实工程与排印）</title>
+  <link rel="stylesheet" href="../snippets/design-tokens.css" />
+  <link rel="stylesheet" href="../snippets/bento-layouts.css" />
+  <link rel="stylesheet" href="../snippets/modern-css-fx.css" />
+  <link rel="stylesheet" href="../snippets/ui-components.css" />
+  <style>
+    :root {
+      --atelier-bg: #f4f2ec;
+      --atelier-surface: #ffffff;
+      --atelier-ink: #121210;
+      --atelier-muted: #5c5b55;
+      --atelier-line: #d4d1c8;
+      --atelier-strong-line: #121210;
+      --atelier-accent: #c83e2b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--atelier-bg);
+      color: var(--atelier-ink);
+      font-family: var(--font-humanist);
+      font-size: 16px;
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--atelier-accent); color: #fff; }
+    :focus-visible { outline: 2px solid var(--atelier-accent); outline-offset: 3px; }
+
+    .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+    .mono { font-family: var(--font-mono-tech); font-variant-numeric: tabular-nums; }
+    .label-tag {
+      font-family: var(--font-mono-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--atelier-muted);
+    }
+
+    /* Ultra-Restrained Header with ScrollSpy Active Underline */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 242, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--atelier-line);
+    }
+    .hdr-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+    .hdr-nav { display: flex; gap: 1.75rem; font-size: 0.88rem; }
+    .hdr-nav a {
+      color: var(--atelier-muted);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .hdr-nav a.is-current,
+    .hdr-nav a:hover {
+      color: var(--atelier-ink);
+      border-bottom-color: var(--atelier-accent);
+    }
+
+    /* Editorial Asymmetric Hero (Boxless Typography + Real CAD Schematic) */
+    .hero {
+      padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--atelier-line);
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .hero-h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0.75rem 0 1.4rem;
+    }
+    .hero-lead {
+      max-width: 54ch;
+      color: var(--atelier-muted);
+      font-size: 1.04rem;
+      margin: 0 0 2rem;
+    }
+    .btn-ink {
+      appearance: none;
+      border: 1px solid var(--atelier-ink);
+      background: var(--atelier-ink);
+      color: var(--atelier-bg);
+      padding: 0.72rem 1.35rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 120ms ease, background-color 150ms ease;
+    }
+    .btn-ink:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--atelier-ink);
+      border-color: var(--atelier-line);
+    }
+    .btn-ghost:hover { border-color: var(--atelier-ink); }
+
+    /* Interactive Technical Schematic (Hand-Crafted SVG Anatomy Diagram) */
+    .cad-panel {
+      background: var(--atelier-surface);
+      border: 1px solid var(--atelier-line);
+      padding: 1.25rem;
+    }
+    .cad-node { cursor: pointer; transition: opacity 180ms ease; }
+    .cad-part { transition: stroke 180ms ease, fill 180ms ease, stroke-width 180ms ease; }
+    .cad-part.is-lit { stroke: var(--atelier-accent); stroke-width: 2.2; fill: rgba(200, 62, 43, 0.08); }
+    .callout-list {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--atelier-line);
+    }
+    .callout-item {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 0.65rem;
+      padding: 0.62rem 0.4rem;
+      border-bottom: 1px solid var(--atelier-line);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .callout-item:hover,
+    .callout-item.is-lit { background: rgba(200, 62, 43, 0.07); }
+
+    /* Boxless Engineering Proof Row (No Card Borders, Typographic Tension) */
+    .sec {
+      padding: clamp(3.5rem, 7vw, 6rem) 0;
+      border-bottom: 1px solid var(--atelier-line);
+    }
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+    .fact-num {
+      font-family: var(--font-mono-tech);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Filterable Spec Table with Copy Feedback */
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .f-pill {
+      appearance: none;
+      border: 1px solid var(--atelier-line);
+      background: transparent;
+      color: var(--atelier-muted);
+      padding: 0.38rem 0.9rem;
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .f-pill[aria-pressed="true"] {
+      border-color: var(--atelier-ink);
+      background: var(--atelier-ink);
+      color: var(--atelier-bg);
+    }
+    .spec-table-wrap { overflow-x: auto; }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--atelier-surface);
+      border: 1px solid var(--atelier-line);
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid var(--atelier-line);
+      vertical-align: middle;
+    }
+    .spec-table th {
+      font-family: var(--font-mono-tech);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--atelier-muted);
+      background: #efede6;
+    }
+    .spec-table tr[hidden] { display: none; }
+    .copy-sku {
+      appearance: none;
+      border: 1px solid var(--atelier-line);
+      background: var(--atelier-bg);
+      color: var(--atelier-ink);
+      font-family: var(--font-mono-tech);
+      font-size: 0.76rem;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+    }
+    .copy-sku:hover { border-color: var(--atelier-ink); }
+
+    @media (max-width: 900px) {
+      .hero-split, .facts-row { grid-template-columns: 1fr; }
+      .hdr-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap hdr-inner">
+      <div style="font-weight:600;font-size:0.95rem;display:flex;align-items:center;gap:0.6rem;">
+        <span style="width:8px;height:8px;background:var(--atelier-accent);display:inline-block;"></span>
+        <span>赫尔曼热工设备 · 苏州研发工坊</span>
+      </div>
+      <nav class="hdr-nav" aria-label="章节导航">
+        <a href="#sec-overview" class="is-current">结构解剖</a>
+        <a href="#sec-evidence">出厂实测</a>
+        <a href="#sec-catalog">可筛选型号表</a>
+      </nav>
+      <button type="button" class="btn-ink" id="copy-mail-btn" style="padding:0.48rem 1rem;font-size:0.82rem;">复制工程部邮箱</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Concrete Fact-Driven Copy + Interactive CAD Schematic -->
+    <section class="hero" id="sec-overview">
+      <div class="wrap hero-split">
+        <div>
+          <div class="label-tag">TEMPLATE 04 // HANDCRAFTED ENGINEERING ATELIER</div>
+          <h1 class="hero-h1">连续运行 720 小时，烤炉腔体首尾温差不超过 &plusmn;0.2&deg;C</h1>
+          <p class="hero-lead">
+            去掉多余的宣传形容词与圆角卡片装饰。我们把每一段结构钢板厚度、实测能耗数据与变频风机拆解图纸直接放到首页，方便采购与车间主管直接对照车间供电负荷做选型判断。
+          </p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+            <a href="#sec-catalog" class="btn-ink" style="text-decoration:none;">筛选对应产能型号</a>
+            <button type="button" class="btn-ink btn-ghost" onclick="document.getElementById('cad-callout-2').dispatchEvent(new Event('mouseenter'))">高亮腔体循环风道</button>
+          </div>
+          <p class="label-tag" style="margin-top:1.75rem;">
+            * 注：出厂前每台设备随附 72 小时纸质连续烤机记录表，非抽检抽样。
+          </p>
+        </div>
+
+        <!-- Interactive SVG Engineering Schematic (Zero AI Generic Icons!) -->
+        <aside class="cad-panel ui-crosshair-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <span class="label-tag">ORTHOGRAPHIC CHAMBER SECTION · REV 4.2</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--atelier-accent);">交互剖面图（悬停部件联动）</span>
+          </div>
+
+          <svg viewBox="0 0 420 220" style="width:100%;height:auto;display:block;border:1px solid var(--atelier-line);background:#faf9f5;" role="img" aria-label="连续式热处理腔体正交工程图">
+            <!-- Engineering grid backdrop lines -->
+            <g stroke="#e7e4db" stroke-width="1">
+              <line x1="0" y1="55" x2="420" y2="55" />
+              <line x1="0" y1="110" x2="420" y2="110" />
+              <line x1="0" y1="165" x2="420" y2="165" />
+              <line x1="105" y1="0" x2="105" y2="220" />
+              <line x1="210" y1="0" x2="210" y2="220" />
+              <line x1="315" y1="0" x2="315" y2="220" />
+            </g>
+            <!-- Dimension lines -->
+            <g stroke="#78756c" stroke-width="0.9" stroke-dasharray="3 2">
+              <line x1="36" y1="24" x2="384" y2="24" />
+              <line x1="36" y1="18" x2="36" y2="42" />
+              <line x1="384" y1="18" x2="384" y2="42" />
+            </g>
+            <text x="210" y="20" text-anchor="middle" fill="#5c5b55" font-family="monospace" font-size="10">W = 1,200 mm / L = 8,500 mm</text>
+
+            <!-- Part 1: Insulated Shell -->
+            <rect id="cad-part-1" class="cad-part" x="36" y="48" width="348" height="122" fill="none" stroke="#121210" stroke-width="1.5" />
+            <!-- Part 2: Upper Air Plenum -->
+            <path id="cad-part-2" class="cad-part" d="M56,64 H364 V92 H56 Z" fill="rgba(18,18,16,0.03)" stroke="#5c5b55" stroke-width="1.2" />
+            <!-- Part 3: SUS316L Conveyor Belt -->
+            <line id="cad-part-3" class="cad-part" x1="20" y1="126" x2="400" y2="126" stroke="#121210" stroke-width="3" stroke-dasharray="8 3" />
+            <!-- Part Callout Badges -->
+            <g class="cad-node" data-part="1">
+              <circle cx="52" cy="48" r="10" fill="#121210" />
+              <text x="52" y="52" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">01</text>
+            </g>
+            <g class="cad-node" data-part="2">
+              <circle cx="210" cy="78" r="10" fill="#121210" />
+              <text x="210" y="82" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">02</text>
+            </g>
+            <g class="cad-node" data-part="3">
+              <circle cx="348" cy="126" r="10" fill="#121210" />
+              <text x="348" y="130" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">03</text>
+            </g>
+          </svg>
+
+          <ul class="callout-list">
+            <li class="callout-item" id="cad-callout-1" data-part="1">
+              <span class="mono" style="color:var(--atelier-accent);font-weight:700;">01</span>
+              <span>高密度硅酸铝双层断桥保温壁板</span>
+              <span class="mono" style="color:var(--atelier-muted);">120 mm</span>
+            </li>
+            <li class="callout-item" id="cad-callout-2" data-part="2">
+              <span class="mono" style="color:var(--atelier-accent);font-weight:700;">02</span>
+              <span>顶部变频均压循环风道与高速风刀</span>
+              <span class="mono" style="color:var(--atelier-muted);">2,400 RPM</span>
+            </li>
+            <li class="callout-item" id="cad-callout-3" data-part="3">
+              <span class="mono" style="color:var(--atelier-accent);font-weight:700;">03</span>
+              <span>快拆式 SUS316L 激光焊接网带导轨</span>
+              <span class="mono" style="color:var(--atelier-muted);">IP65 水洗</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Boxless Editorial Metrics & Real Trade-off Explanations -->
+    <section class="sec" id="sec-evidence">
+      <div class="wrap">
+        <div class="label-tag" style="margin-bottom:2rem;">[ 02 / MEASURED WORKSHOP TELEMETRY ]</div>
+        <div class="facts-row">
+          <div>
+            <div class="fact-num">34.8%</div>
+            <h3 style="margin:0 0 0.5rem;font-size:1.08rem;">实测热回收节电比率</h3>
+            <p style="margin:0;color:var(--atelier-muted);font-size:0.93rem;">对比普通无回风隧道烤炉，按每日开机 14 小时折算，单台年节省电费约 6.4 万元。</p>
+          </div>
+          <div>
+            <div class="fact-num">8 MIN</div>
+            <h3 style="margin:0 0 0.5rem;font-size:1.08rem;">单人免工具水洗清扫时间</h3>
+            <p style="margin:0;color:var(--atelier-muted);font-size:0.93rem;">取消全部底部死角螺栓，侧门掀开后可直接用高压水枪冲洗集屑槽而不损伤电控腔。</p>
+          </div>
+          <div>
+            <div class="fact-num">0.2&deg;C</div>
+            <h3 style="margin:0 0 0.5rem;font-size:1.08rem;">多温区交叉补偿精度</h3>
+            <p style="margin:0;color:var(--atelier-muted);font-size:0.93rem;">独立固态调功模块按每秒 10 次采样调整输出功率，入料骤冷期不掉温、空载不冲温。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Genuine Filterable Spec Table + One-Click Copy SKU -->
+    <section class="sec" id="sec-catalog" style="border-bottom:0;">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <div class="label-tag">[ 03 / INTERACTIVE MODEL FILTER ]</div>
+            <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0.4rem 0 0;letter-spacing:-0.02em;">在售主机规格矩阵（点击按工艺段实时筛选）</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="按工况类型筛选型号">
+            <button type="button" class="f-pill" data-filter="all" aria-pressed="true">全部机型 (4)</button>
+            <button type="button" class="f-pill" data-filter="thermal" aria-pressed="false">高温热加工</button>
+            <button type="button" class="f-pill" data-filter="chill" aria-pressed="false">急冻冷链</button>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型号编码（点击复制）</th>
+                <th>适用工序</th>
+                <th>有效带宽 / 节拍</th>
+                <th>额定装机功率</th>
+                <th>腔体材质与认证</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="thermal">
+                <td><button type="button" class="copy-sku" data-sku="HM-T1200-PRO">HM-T1200-PRO</button></td>
+                <td>连续高温炙烤与上色</td>
+                <td class="mono">1,200 mm &middot; 480 kg/h</td>
+                <td class="mono">42.5 kW (380V)</td>
+                <td>SUS316L / CE EN-60204</td>
+              </tr>
+              <tr data-cat="thermal">
+                <td><button type="button" class="copy-sku" data-sku="HM-T800-COMPACT">HM-T800-COMPACT</button></td>
+                <td>中试车间蒸汽加湿烘烤</td>
+                <td class="mono">800 mm &middot; 260 kg/h</td>
+                <td class="mono">24.0 kW (380V)</td>
+                <td>SUS304 / IP65 卫生防护</td>
+              </tr>
+              <tr data-cat="chill">
+                <td><button type="button" class="copy-sku" data-sku="HM-C950-SPIRAL">HM-C950-SPIRAL</button></td>
+                <td>螺旋速冻至中心 -18&deg;C</td>
+                <td class="mono">950 mm &middot; 650 kg/h</td>
+                <td class="mono">31.0 kW (氟/CO2)</td>
+                <td>双相防锈铝翅片 / HACCP</td>
+              </tr>
+              <tr data-cat="chill">
+                <td><button type="button" class="copy-sku" data-sku="HM-C600-SHOCK">HM-C600-SHOCK</button></td>
+                <td>熟食快速冷却锁鲜通道</td>
+                <td class="mono">600 mm &middot; 210 kg/h</td>
+                <td class="mono">16.5 kW (380V)</td>
+                <td>SUS304 全焊接防冷凝内胆</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--atelier-line);padding:2.25rem 0;font-size:0.84rem;color:var(--atelier-muted);">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <span>赫尔曼热工设备 · 非标工程不夸大参数、不虚标交期</span>
+      <span class="mono">TEMPLATE: 04-HANDCRAFTED-EDITORIAL-ATELIER</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. CAD Diagram Bidirectional Hover Highlight
+    (function () {
+      const links = document.querySelectorAll('[data-part]');
+      const setLit = (id, on) => {
+        document.getElementById('cad-part-' + id)?.classList.toggle('is-lit', on);
+        document.getElementById('cad-callout-' + id)?.classList.toggle('is-lit', on);
+      };
+      links.forEach((el) => {
+        const id = el.getAttribute('data-part');
+        el.addEventListener('pointerenter', () => setLit(id, true));
+        el.addEventListener('pointerleave', () => setLit(id, false));
+      });
+    })();
+
+    // 2. Real Table Filtering
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        document.querySelectorAll('.spec-table tbody tr').forEach((tr) => {
+          tr.hidden = f !== 'all' && tr.getAttribute('data-cat') !== f;
+        });
+      });
+    });
+
+    // 3. Copy with Real State Confirmation Feedback
+    const copyWithFeedback = (btn, text) => {
+      const orig = btn.textContent;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    };
+    document.querySelectorAll('[data-sku]').forEach((b) => {
+      b.addEventListener('click', () => copyWithFeedback(b, b.getAttribute('data-sku')));
+    });
+    document.getElementById('copy-mail-btn')?.addEventListener('click', (e) => {
+      copyWithFeedback(e.currentTarget, 'engineering@hermann-thermal.example');
+    });
+
+    // 4. Header ScrollSpy
+    const sections = document.querySelectorAll('main > section[id]');
+    const navMap = new Map();
+    document.querySelectorAll('.hdr-nav a').forEach((a) => {
+      navMap.set(a.getAttribute('href').slice(1), a);
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navMap.forEach((a) => a.classList.remove('is-current'));
+            navMap.get(entry.target.id)?.classList.add('is-current');
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach((s) => io.observe(s));
+    }
+  </script>
+</body>
+</html>

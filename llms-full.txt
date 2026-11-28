@@ -2,7 +2,33 @@
 > Repo: https://github.com/holz2022/web-design-sucaiku
 > Visual Showcase: https://holz2022.github.io/web-design-sucaiku/
 > Machine Registry: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/registry.json
-> Purpose: Single-URL complete reference for LLMs to build distinctive, non-generic websites and standalone UI components.
+> Purpose: Single-URL complete engineering guide so any AI outputs pages/components crafted like a senior web frontend engineer — NOT recognizable as AI-generated slop.
+
+================================================================================
+0. HANDCRAFTED SENIOR-ENGINEER PROTOCOL (READ & APPLY FIRST — NON-NEGOTIABLE)
+================================================================================
+Goal: Make the output look hand-engineered pixel by pixel, never "AI-generated".
+
+STEP 1 — EFFECT BUDGET LOCK (MAX 1 HERO/FOCAL MOTION PER PAGE):
+  - NEVER stack WebGL + particles + rotating border-beam + 3D tilt + glow blobs on the same page.
+  - Pick AT MOST ONE emotional focal effect (e.g., WebGL2 hero OR clean typography + SVG CAD schematic). Let the remaining 80% rely on crisp 1px hairlines, honest padding tension, and interactive clarity.
+
+STEP 2 — BOXLESS DISCIPLINE (STOP WRAPPING EVERYTHING IN ROUNDED CARDS):
+  - At least 60-70% of text, numbers, and lists MUST sit directly on the page ground or separated only by 1px hairline dividers (`border-top`/`border-bottom`), NOT trapped inside rounded-card containers.
+  - Reserve rounded card shells strictly for interactive panels, comparison sliders, pricing plans, or hardware mockups.
+
+STEP 3 — ANTI-AI COPYWRITING BLACKLIST (ZERO FLUFF / REAL NUMBERS ONLY):
+  - BANNED WORDS (Chinese & English): "重塑未来", "赋能", "下一代", "一站式", "极致体验", "颠覆性", "科技感", "Future-proof", "Revolutionize", "Next-generation", "Empower", "Seamless".
+  - REPLACEMENT RULE: Every headline and KPI MUST cite concrete tolerances, material specs, elapsed ms, physical constraints, or candid trade-offs (e.g., "连续运行 720 小时温差维持 ±0.2°C", "代码提交到 38 节点生效 1.4s 内").
+
+STEP 4 — REAL MICRO-INTERACTIONS & ACCESSIBLE CRAFT:
+  - Never ship static dead controls: add real table filtering (`data-filter`), 1.5s button copy-confirmation state (`已复制`), bidirectional SVG diagram hover callouts, keyboard `:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 3px; }`, ScrollSpy active nav links, and strict `tabular-nums` alignment on every digit/price/metric.
+  - Never use two consecutive sections with the same column count (alternate full-bleed -> asymmetric 1.15fr/0.85fr split -> 1px exposed grid -> filterable table).
+  - For Chinese/CJK + Latin mix: set body to `16-17px` with relaxed `line-height: 1.72-1.85`; keep Hanzi headlines tight (`-0.02em`), NEVER stretch Hanzi with wide tracking; reserve wide uppercase tracking (`0.1em`) strictly for Latin monospace micro-labels.
+
+REFERENCE BENCHMARK FOR PURE HANDCRAFTED NON-AI VIBE:
+  https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/04-handcrafted-editorial-atelier.html
+  Full Protocol Doc: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/16_handcrafted_craft_protocol.md
 
 ================================================================================
 1. ZERO-DEPENDENCY CDN ASSETS (LOAD DIRECTLY IN <head> / <body>)
@@ -103,5 +129,7 @@ STANDALONE UI BUILDING BLOCKS (`ui-components.css` + `creative-blocks.js`):
 - Swiss Industrial B2B Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/01-industrial-swiss-b2b.html
 - Dark Studio SaaS Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/02-dark-studio-saas.html
 - Warm Editorial Story Template: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/03-warm-editorial-story.html
+- **Handcrafted Zero-Slop Senior Engineer Benchmark**: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/04-handcrafted-editorial-atelier.html
 - Deep Cookbook for Standalone Components: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/14_component_blocks_cookbook.md
 - Unconventional Page Layouts & CJK Typography: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/15_unconventional_layouts_and_rhythms.md
+- Handcrafted Craft & Anti-AI Protocol: https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/16_handcrafted_craft_protocol.md

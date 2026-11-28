@@ -16,6 +16,7 @@
 - [templates/01-industrial-swiss-b2b.html](./templates/01-industrial-swiss-b2b.html): Zero-radius Swiss industrial B2B site with exposed 1px grids, sticky spec sheet, marquee, chamfer masks, and `@starting-style` modal.
 - [templates/02-dark-studio-saas.html](./templates/02-dark-studio-saas.html): Warm-dark Linear/Vercel style SaaS flagship with WebGL2 `silk-mesh` hero, glass header, Bento grid, BorderBeam, 3D tilt, and spotlight cards.
 - [templates/03-warm-editorial-story.html](./templates/03-warm-editorial-story.html): Stripe Press / Aesop editorial storytelling page with warm cream palette, serif typography, SVG turbulence hover, and scroll clip unveil.
+- [templates/04-handcrafted-editorial-atelier.html](./templates/04-handcrafted-editorial-atelier.html): Pure handcrafted engineering benchmark — zero visual clutter, boxless typography, bidirectional SVG CAD schematic callouts, live filterable spec table, copy feedback, and ScrollSpy navigation.
 
 ## Reference Guides
 - [01_repo_catalog.md](./01_repo_catalog.md): Curated catalog of 30+ verified open-source web design, React UI, SVG, and WebGL GitHub repositories.
@@ -33,6 +34,7 @@
 - [13_generative_graphics_patterns_and_blocks.md](./13_generative_graphics_patterns_and_blocks.md): Generative Bauhaus/Marble SVG artwork (`boring-avatars`), 12 CSS geometric patterns (`pattern.css`), hand-drawn highlights (`rough-notation`), split-wave/scramble text, comparison slider, number counters, and 2D particle constellation.
 - [14_component_blocks_cookbook.md](./14_component_blocks_cookbook.md): Copy-paste recipes for standalone high-craft UI blocks (scaling Dock, zero-JS CSS Grid Accordion, monthly/annual Pricing Switch, Process Timeline, Command Terminal, Status Badges).
 - [15_unconventional_layouts_and_rhythms.md](./15_unconventional_layouts_and_rhythms.md): 6 anti-cookie-cutter page composition blueprints and CJK + Latin/Monospace typographic calibration rules.
+- [16_handcrafted_craft_protocol.md](./16_handcrafted_craft_protocol.md): **Handcrafted Non-AI Engineering Protocol** — effect budget lock (=1), boxless editorial layout rules, banned AI cliché word list, real interactive micro-states, and SVG CAD schematic guide.
 
 ## Zero-Dependency Code Snippets
 - [snippets/design-tokens.css](./snippets/design-tokens.css): Fluid sizes, CSS `linear()` springs, multi-layer shadows, Radix hex tokens, corner-cut masks, reduced-motion guard.

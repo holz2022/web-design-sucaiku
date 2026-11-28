@@ -16,15 +16,18 @@
 请先联网读取这份单文件全量设计系统手册（包含 8 套美学流派精确色板、全套 CDN 组件与反套路红线）：
 https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms-full.txt
 
-（可选参考其中一套完整页面结构，如仅做局部独立组件可查阅 14_component_blocks_cookbook.md）：
+（可选参考其中一套完整页面结构，追求零 AI 味手工高阶质感优先参考 04 号样板）：
+- **资深前端手搓标杆（零炫技乱炖、交互工程图+可筛选表）**：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/04-handcrafted-editorial-atelier.html
 - 工业制造 / B2B 官网：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/01-industrial-swiss-b2b.html
 - 现代 SaaS / 科技产品：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/02-dark-studio-saas.html
 - 高定品牌 / 社论故事：https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/templates/03-warm-editorial-story.html
 
 强制执行规则：
-1. 先声明本次选用的【唯一美学流派 (`data-archetype`)】、【反常规版式节奏（拒绝全站三栏套模板）】与【字体层级】，严禁出现默认 AI 廉价紫粉发光渐变、无意义悬停光晕、`scale(0)` 弹窗与 `transition: all`。
-2. 在输出的单文件 HTML 中，直接通过 <link> 和 <script type="module"> 引入 `llms-full.txt` 列出的 CDN 地址（`design-tokens.css` / `backgrounds.css` / `bento-layouts.css` / `modern-css-fx.css` / `ui-components.css` / `motion-utils.js` / `shader-canvas.js` / `creative-blocks.js`），禁止手写重复底层样式或留下空文字方框。
-3. 现在请为我制作以下网页或独立组件：
+1. **特效预算锁**：整页最多启用 1 个核心动态视觉焦点，严禁三维画布、粒子、旋转边框与倾斜效果全开堆砌；60% 以上文案直接呼吸在页面底色与 1px 细线上，拒绝全页套圆角卡片盒。
+2. **禁止 AI 八股文**：大标题与卖点中严禁出现“重塑未来/赋能/下一代/一站式/极致体验/颠覆性”，必须用真实容差数字、材质标号或物理场景人话写作。
+3. **手搓微交互闭环**：表单、复制按键、参数筛选表格与 SVG 示意部件必须带真实联动与点击反馈状态。
+4. 先声明本次选用的【唯一美学流派 (`data-archetype`)】与【反常规版式节奏】，在输出的单文件 HTML 中直接通过 <link> 和 <script type="module"> 引入 `llms-full.txt` 列出的 CDN 地址，禁止手写重复底层样式或留下空文字方框。
+5. 现在请为我制作以下网页或独立组件：
 【在这里填写你的行业、核心卖点、需要的组件积木或页面结构】
 ```
 

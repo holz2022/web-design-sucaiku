@@ -15,6 +15,7 @@
 | [`templates/01-industrial-swiss-b2b.html`](./templates/01-industrial-swiss-b2b.html) | 完整单页骨架 01：瑞士工业印刷 + B2B 装备官网（暴露网格 + Sticky 规格书 + 原生询盘弹窗） | 工业设备、外贸建站、机械制造 |
 | [`templates/02-dark-studio-saas.html`](./templates/02-dark-studio-saas.html) | 完整单页骨架 02：暖黑工程豪华 + SaaS 旗舰页（WebGL2 首屏 + Bento + BorderBeam + 3D 倾斜） | AI 工具、研发平台、现代软件官网 |
 | [`templates/03-warm-editorial-story.html`](./templates/03-warm-editorial-story.html) | 完整单页骨架 03：温润社论出版 + 高定品牌叙事页（米纸衬线 + 拱门遮罩 + 液体波纹 + 裁剪揭幕） | 消费品品牌、出版专刊、工作室故事 |
+| [`templates/04-handcrafted-editorial-atelier.html`](./templates/04-handcrafted-editorial-atelier.html) | **完整单页骨架 04：资深前端手搓精雕标杆**（零炫技乱炖、正交剖面图双向联动、实时可筛选规格表与状态反馈） | 对“绝对去 AI 味、专业手搓级高质感”有严苛要求的产品官网 |
 
 ## 知识与代码索引
 
@@ -35,6 +36,7 @@
 | [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) | `pattern.css`、`rough-notation`、`boring-avatars`、`SplitType`、`tsparticles`、`21st-dev` | 程序化包豪斯/大理石矢量插画、12 款纯 CSS 几何底纹、硬件外框、对比拖拽滑块、数字滚动与手绘重点标注 |
 | [`14_component_blocks_cookbook.md`](./14_component_blocks_cookbook.md) | Apple Dock / 原生手风琴 / 定价切换 / 时间轴 / 终端与徽章芯片 | 高定独立组件积木配方手册：单组件或局部板块直接按语义结构拷走即用 |
 | [`15_unconventional_layouts_and_rhythms.md`](./15_unconventional_layouts_and_rhythms.md) | 反套路页面版式工程与中文排印规范 | 6 套打破默认三栏套路的版式蓝图与中文/西文/等宽数字混排校对法则 |
+| [`16_handcrafted_craft_protocol.md`](./16_handcrafted_craft_protocol.md) | **资深前端手搓感戒律书（去 AI 味核心规范）** | 单页特效预算封顶、去盒子化排版、AI 假大空禁词对照改写、真实可交互微状态与正交线框示意图指南 |
 
 ## 即插即用代码资产 (`snippets/`)
 

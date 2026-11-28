@@ -58,7 +58,7 @@
 - [`PROMPTS_FOR_AI.md`](./PROMPTS_FOR_AI.md) — 跨平台 AI 大模型复制即用提示词模板与防廉价感自检清单
 - [`llms.txt`](./llms.txt) — 面向大模型与 Agent 的纯文本资源导览
 - [`data_structure.md`](./data_structure.md) — 详细结构索引表
-- [`templates/`](./templates) — 3 套可直接打开或改写的完整单页成品骨架（瑞士工业风 / 暖黑 SaaS / 温润社论）
+- [`templates/`](./templates) — 4 套可直接打开或改写的完整单页成品骨架（资深手搓精雕标杆 / 瑞士工业风 / 暖黑 SaaS / 温润社论）
 - [`01_repo_catalog.md`](./01_repo_catalog.md) — 30+ 个已核验 GitHub 开源设计仓库总目
 - [`02_stock_media_sources.md`](./02_stock_media_sources.md) — 免费商用高清摄影、视频循环、SVG 工具、Mockup 与压缩站
 - [`03_typography_and_colors.md`](./03_typography_and_colors.md) — 免费商用字体与三元配对 + Radix Colors 配色方案
@@ -74,6 +74,7 @@
 - [`13_generative_graphics_patterns_and_blocks.md`](./13_generative_graphics_patterns_and_blocks.md) — 程序化矢量图形、12 款纯 CSS 几何底纹、对比滑块、数字滚动与粒子连线积木
 - [`14_component_blocks_cookbook.md`](./14_component_blocks_cookbook.md) — 物理放大 Dock 坞、零 JS 手风琴、动态定价对比卡、时间轴与遥测终端组件配方
 - [`15_unconventional_layouts_and_rhythms.md`](./15_unconventional_layouts_and_rhythms.md) — 打破常规的 6 套页面版式骨架与中文高定排印混排法则
+- [`16_handcrafted_craft_protocol.md`](./16_handcrafted_craft_protocol.md) — 资深前端去 AI 味手搓戒律书（特效节制锁、去卡片盒排版、禁词替换与真实微交互）
 - [`llms-full.txt`](./llms-full.txt) & [`registry.json`](./registry.json) — 面向普通聊天 AI 与编程智能体的单文件全量入口与结构化组件词典
 - [`snippets/`](./snippets) — 9 个零依赖可直接引入的 CSS / ES Module / SVG 源码文件
 

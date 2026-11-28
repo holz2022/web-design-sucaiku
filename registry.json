@@ -129,6 +129,8 @@
   "templates": [
     "templates/01-industrial-swiss-b2b.html",
     "templates/02-dark-studio-saas.html",
-    "templates/03-warm-editorial-story.html"
-  ]
+    "templates/03-warm-editorial-story.html",
+    "templates/04-handcrafted-editorial-atelier.html"
+  ],
+  "handcraftedProtocol": "16_handcrafted_craft_protocol.md"
 }
