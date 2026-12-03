@@ -96,7 +96,11 @@
 - **方式一（Vercel Skills CLI 一条命令全局安装）**：
 
 ```bash
+# 1. 设计类 30 项 Skills + 设计素材体系（本仓）
 npx --yes skills add holz2022/web-design-sucaiku -g -y
+
+# 2. 姐妹仓：业务增长、SEO/广告与研发工程 67 项 Skills（互补零冲突）
+npx --yes skills add holz2022/agent-skills -g -y
 ```
 
 - **方式二（克隆全仓素材与脚本并跨平台同步，详看 [`BOOTSTRAP.md`](./BOOTSTRAP.md)）**：

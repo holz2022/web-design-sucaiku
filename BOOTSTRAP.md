@@ -9,7 +9,11 @@
 适用于任何已安装 Node.js 的 macOS / Linux / Windows 终端，可一步安装仓库 `skills/` 下的 30 项设计技能到全局技能目录（Antigravity / Codex / Claude Code 等自动识别）：
 
 ```bash
+# 安装设计类 30 项 Skills（本仓）
 npx --yes skills add holz2022/web-design-sucaiku -g -y
+
+# 若需同时恢复姐妹仓的业务运营、SEO/广告与研发工程 67 项 Skills（互补零冲突）：
+npx --yes skills add holz2022/agent-skills -g -y
 ```
 
 如果只需要同步其中某一项设计技能（例如 `diagram-design` 或 `hallmark`）：
@@ -31,6 +35,11 @@ mkdir -p ~/ai-hub
 git clone https://github.com/holz2022/web-design-sucaiku.git ~/ai-hub/web-design-sucaiku
 chmod +x ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh
 bash ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh --skip-pull
+
+# 如需连同非设计业务/研发 67 项 Skills 一并全仓同步：
+git clone https://github.com/holz2022/agent-skills.git ~/ai-hub/agent-skills
+chmod +x ~/ai-hub/agent-skills/scripts/sync_from_cloud.sh
+bash ~/ai-hub/agent-skills/scripts/sync_from_cloud.sh --skip-pull
 ```
 
 ### Windows PowerShell
@@ -39,6 +48,10 @@ bash ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh --skip-pull
 New-Item -ItemType Directory -Path "$env:USERPROFILE\ai-hub" -Force | Out-Null
 git clone https://github.com/holz2022/web-design-sucaiku.git "$env:USERPROFILE\ai-hub\web-design-sucaiku"
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\ai-hub\web-design-sucaiku\scripts\sync_from_cloud.ps1" -SkipPull
+
+# 如需连同非设计业务/研发 67 项 Skills 一并全仓同步：
+git clone https://github.com/holz2022/agent-skills.git "$env:USERPROFILE\ai-hub\agent-skills"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\ai-hub\agent-skills\scripts\sync_from_cloud.ps1" -SkipPull
 ```
 
 **同步脚本行为说明：**
