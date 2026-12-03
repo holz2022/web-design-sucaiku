@@ -5,3 +5,8 @@ desktop.ini
 *.tmp
 node_modules/
 __pycache__/
+.taste-skill/
+shots/
+skills/image-to-video/config.json
+*.key
+

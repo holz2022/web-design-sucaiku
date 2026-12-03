@@ -293,8 +293,42 @@
     }
     dialog.fx-dialog::backdrop { background: rgba(0, 0, 0, 0.62); }
 
+    /* Design Agent Skills Exhibition */
+    .skill-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 1rem 0 1.25rem; }
+    .skill-tabs button[aria-pressed="true"] { background: var(--fx-accent); color: #ffffff; border-color: var(--fx-accent); }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-hairline);
+      border-radius: var(--fx-radius);
+      padding: 1.05rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .skill-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .skill-slug { font-family: var(--font-mono-tech); font-size: 0.78rem; color: var(--fx-accent); font-weight: 600; word-break: break-word; }
+    .skill-card h3 { margin: 0; font-size: 0.94rem; line-height: 1.4; }
+    .skill-card p { margin: 0; font-size: 0.83rem; color: var(--fx-muted); line-height: 1.62; flex: 1; }
+    .skill-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-top: 0.65rem; border-top: 1px solid var(--fx-hairline); font-size: 0.76rem; }
+    .cmd-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-hairline);
+      border-radius: var(--fx-radius);
+      margin-bottom: 0.65rem;
+    }
+    .cmd-strip code { font-family: var(--font-mono-tech); font-size: 0.78rem; overflow-wrap: anywhere; }
+
     @media (max-width: 980px) {
       .hero-grid, .grid-2, .grid-3, .grid-4, .builder-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .cmd-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -370,7 +404,7 @@
             拒绝对话套模板：打造<span data-rough="circle" data-rough-color="var(--fx-accent)">高辨识度</span>网页积木展厅
           </h1>
           <p style="font-size:1.05rem;color:var(--fx-muted);max-width:54ch;margin:0 0 1.65rem;">
-            不仅收录 35+ 开源设计系统与特效仓库，更沉淀为无需打包编译的样式表、硬件外框、生成矢量插画、粒子网络与三维着色器，全部支持在线实时把玩并一键导出提示词。
+            统一收敛 <strong>30 项精选设计 Agent Skills</strong> 与无需打包的样式表、硬件外框、生成矢量插画、粒子网络、三维着色器及全套手搓设计规范，支持新电脑一键同步与提示词拼装。
           </p>
 
           <!-- Background Engine Live Switcher -->
@@ -383,6 +417,7 @@
 
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="#prompt-builder" class="btn-accent fx-pressable" style="text-decoration:none;" data-magnetic data-magnetic-strength="0.28">拼装指令发给大模型</a>
+            <a href="#design-skills" class="pill-btn fx-pressable" style="text-decoration:none;padding:0.65rem 1.15rem;">浏览 30 项设计 Skills</a>
             <button type="button" class="pill-btn fx-pressable" id="replay-kinetics" style="padding:0.65rem 1.15rem;">重播数字/手绘/拆字动效</button>
           </div>
         </div>
@@ -807,14 +842,44 @@
         </div>
       </div>
     </section>
+
+    <!-- Exhibition 06: 30 Design Agent Skills & New-PC Reuse -->
+    <section class="sec" id="design-skills">
+      <div class="container">
+        <div class="tag-kicker">EXHIBITION 06 // 30 DESIGN AGENT SKILLS &amp; NEW-PC REUSE</div>
+        <h2 class="sec-title">设计类 Skills 与素材库统一归仓：换新电脑一条命令复用</h2>
+        <p class="sec-sub">全套 30 项网页设计、排版抛光、3D 运镜、Figma/Stitch、图表/PPT 与创意视觉技能现已直接托管在本仓 <code>skills/</code> 下，支持 CLI 全局安装或克隆后全平台增量同步。</p>
+
+        <div class="cmd-strip">
+          <code>npx --yes skills add holz2022/web-design-sucaiku -g -y</code>
+          <button type="button" class="btn-accent fx-pressable" data-copy-cmd="npx --yes skills add holz2022/web-design-sucaiku -g -y" style="padding:0.45rem 0.9rem;font-size:0.78rem;">复制 CLI 安装命令</button>
+        </div>
+        <div class="cmd-strip">
+          <code>git clone https://github.com/holz2022/web-design-sucaiku.git ~/ai-hub/web-design-sucaiku && bash ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh --skip-pull</code>
+          <button type="button" class="pill-btn fx-pressable" data-copy-cmd="git clone https://github.com/holz2022/web-design-sucaiku.git ~/ai-hub/web-design-sucaiku && bash ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh --skip-pull" style="padding:0.45rem 0.9rem;font-size:0.78rem;">复制全仓克隆与同步</button>
+        </div>
+
+        <div class="skill-tabs" role="group" aria-label="按设计子域筛选技能">
+          <button type="button" class="pill-btn fx-pressable" data-skill-filter="all" aria-pressed="true">全部 (30)</button>
+          <button type="button" class="pill-btn fx-pressable" data-skill-filter="architecture" aria-pressed="false">网页架构与去 AI 味 (7)</button>
+          <button type="button" class="pill-btn fx-pressable" data-skill-filter="ui-craft" aria-pressed="false">排版布局与 UI 抛光 (7)</button>
+          <button type="button" class="pill-btn fx-pressable" data-skill-filter="motion-figma" aria-pressed="false">动效 3D 与 Figma/Stitch (7)</button>
+          <button type="button" class="pill-btn fx-pressable" data-skill-filter="media-slides" aria-pressed="false">图表 PPT 与视觉媒体 (9)</button>
+        </div>
+
+        <div class="skill-grid" id="skills-grid"></div>
+      </div>
+    </section>
   </main>
 
   <footer style="padding:2.5rem 0;color:var(--fx-muted);font-size:0.84rem;">
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <span>WEB DESIGN ASSETS SHOWCASE // holz2022/web-design-sucaiku</span>
-      <span><a href="./llms-full.txt" style="color:inherit;">llms-full.txt</a> &middot; <a href="./registry.json" style="color:inherit;">registry.json</a> &middot; <a href="./14_component_blocks_cookbook.md" style="color:inherit;">14_component_blocks_cookbook.md</a> &middot; <a href="./15_unconventional_layouts_and_rhythms.md" style="color:inherit;">15_unconventional_layouts_and_rhythms.md</a></span>
+      <span>WEB DESIGN ASSETS &amp; SKILLS // holz2022/web-design-sucaiku</span>
+      <span><a href="./BOOTSTRAP.md" style="color:inherit;">BOOTSTRAP.md</a> &middot; <a href="./llms-full.txt" style="color:inherit;">llms-full.txt</a> &middot; <a href="./registry.json" style="color:inherit;">registry.json</a> &middot; <a href="./14_component_blocks_cookbook.md" style="color:inherit;">14_component_blocks_cookbook.md</a> &middot; <a href="./15_unconventional_layouts_and_rhythms.md" style="color:inherit;">15_unconventional_layouts_and_rhythms.md</a></span>
     </div>
   </footer>
+
+  <script id="skills-seed" type="application/json">[{"name":"handcrafted-web-design","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"资深前端手搓感网页构建协议（Handcrafted Web Design）","summary":"结合 web-design-sucaiku 8 大流派与去 AI 味七大铁律，直接调用零依赖 CSS/ES Module 积木构建手搓级网页。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code","kimi","workbuddy","hermes"],"path":"skills/handcrafted-web-design/SKILL.md"},{"name":"hallmark","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"反 AI 味网页设计协议与审美审计（Hallmark）","summary":"通过结构差异化、Token 锁定、反模板门禁与自检评分消除千篇一律的 AI 网页感，支持新建、审计、重构与 DNA 提取。","sourceRepo":"nutlope/hallmark","platforms":["antigravity","codex","claude-code"],"path":"skills/hallmark/SKILL.md"},{"name":"design-taste-frontend","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"反模板审美与真浏览器门禁设计套件（Taste Skill v2.5.1）","summary":"自带 69 张实拍图库、产品渲染、FX 着色器/组件原语、字体排版系统与无头浏览器一致性门禁脚本的完整工程套件。","sourceRepo":"Leonxlnx/taste-skill","platforms":["antigravity","codex","claude-code"],"path":"skills/design-taste-frontend/SKILL.md"},{"name":"ui-ux-pro-max","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"全栈 UI/UX 设计智能知识库（UI/UX Pro Max）","summary":"内置 80 套视觉风格、194 套行业配色、74 组字体配对、141 条 UX 准则与 23 种技术栈规范的本地可检索设计引擎。","sourceRepo":"nextlevelbuilder/ui-ux-pro-max-skill","platforms":["antigravity","codex","claude-code"],"path":"skills/ui-ux-pro-max/SKILL.md"},{"name":"frontend-design","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"设计总监视角前端界面设计指南（Frontend Design）","summary":"从题材本质出发制定鲜明视觉方向、字体个性与高定版式细节，适用于落地页、后台面板与创意 Web 应用。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/frontend-design/SKILL.md"},{"name":"redesign-existing-projects","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"存量网站审美审计与无损改版升级（Redesign）","summary":"在不破坏既有业务逻辑的前提下，对现有网页或应用进行去模板化审计并系统提升视觉质感，兼容任意 CSS 技术栈。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/redesign-existing-projects/SKILL.md"},{"name":"web-design-guidelines","group":"architecture","groupLabel":"网页架构与去 AI 味","title":"Vercel Web 界面规范与无障碍审计（Web Interface Guidelines）","summary":"依据 Vercel Web Interface Guidelines 对界面交互、无障碍、表单、聚焦态与前端最佳实践做系统性合规检查。","sourceRepo":"vercel-labs/agent-skills","platforms":["antigravity","codex","claude-code"],"path":"skills/web-design-guidelines/SKILL.md"},{"name":"better-interface","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"七维度 UI/UX 界面评审编排器（Better Interface）","summary":"联动无障碍、布局、文案、排版、色彩、UI 抛光与动效 7 个专业检查面，输出按影响排序的一站式界面体检报告。","sourceRepo":"jakubkrehel/skills","platforms":["antigravity","codex","claude-code"],"path":"skills/better-interface/SKILL.md"},{"name":"better-typography","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"精密网页字体与排版细节打磨（Better Typography）","summary":"系统校准字阶比例、无单位行高、最优行宽、等宽数字 tabular-nums、悬垂标点与换行截断细节。","sourceRepo":"jakubkrehel/skills","platforms":["antigravity","codex","claude-code"],"path":"skills/better-typography/SKILL.md"},{"name":"better-layout","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"空间结构、对齐与多语言自适应布局（Better Layout）","summary":"以留白层级取代无意义边框盒，并从视口缩放、长语种翻译膨胀与 RTL 镜像对响应式网格进行结构耐压校核。","sourceRepo":"jakubkrehel/skills","platforms":["antigravity","codex","claude-code"],"path":"skills/better-layout/SKILL.md"},{"name":"better-ui","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"表面质感、同心圆角与图标细节抛光（Better UI）","summary":"用具体工程参数打磨半透明描边、同心圆角半径（outer = inner + padding）、光学对齐、复合阴影与图标状态。","sourceRepo":"jakubkrehel/skills","platforms":["antigravity","codex","claude-code"],"path":"skills/better-ui/SKILL.md"},{"name":"emil-design-eng","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"Emil Kowalski 交互工艺与微动效准则（Design Engineering）","summary":"聚焦高性能动效曲线、可打断交互、触摸设备热区、极克制过渡时长与现代 Web 组件手感打磨。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/emil-design-eng/SKILL.md"},{"name":"apple-design","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"Apple 人机交互、物理弹簧与半透明材质规范（Apple Design）","summary":"将苹果原生手势物理、弹簧阻尼参数、可打断 Sheet 转场、光学字距与克制质感体系迁移至 Web 界面。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/apple-design/SKILL.md"},{"name":"standalone-ui-blocks","group":"ui-craft","groupLabel":"排版布局与 UI 抛光","title":"高定独立网页组件与局部积木锻造（Standalone UI Blocks）","summary":"不重写整站，仅按需精准打造定价开关卡、参数筛选表、手风琴、对比滑块或硬件视窗等高复用局部组件。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/standalone-ui-blocks/SKILL.md"},{"name":"scroll-world","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"3D 沉浸式滚轮一镜到底落地页生成（Scroll World）","summary":"通过场景分镜采访、无切镜镜头飞行视频管线与跨框架滚轮擦洗（scroll-scrub）引擎打造影院级 3D 官网。","sourceRepo":"oso95/scroll-world","platforms":["antigravity","codex","claude-code"],"path":"skills/scroll-world/SKILL.md"},{"name":"animate","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"从零设计网页动效与物理交互状态（Animate）","summary":"按“是否需要动效、运动意图、工具选型、缓动曲线与打断退出状态”顺序落地真实可运行的前端动画代码。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/animate/SKILL.md"},{"name":"clone-website","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"网页布局、样式、动效与资源高精度复刻（Clone Website）","summary":"逆向拆解参考网站的视觉层级、响应式断点、图片素材与 Framer/CSS 交互动画并重建为可维护工程代码。","sourceRepo":"JCodesMore/ai-website-cloner-template","platforms":["antigravity","codex","claude-code"],"path":"skills/clone-website/SKILL.md"},{"name":"taste-design","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"Google Stitch 语义化 DESIGN.md 规范编译（Taste Design）","summary":"Google 官方 Stitch 技能，将反模板审美准则编译为配色 Token、排版尺度与动态约束完备的语义化 DESIGN.md。","sourceRepo":"google-labs-code/stitch-skills","platforms":["antigravity","codex","claude-code"],"path":"skills/taste-design/SKILL.md"},{"name":"stitch-extract-design-md","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"从源码或线上 URL 逆向提取 DESIGN.md（Stitch Extract）","summary":"扫描现有前端仓库或在线网址的 Tailwind、CSS 变量与组件样式，一键反向沉淀标准 DESIGN.md 设计系统文档。","sourceRepo":"google-labs-code/stitch-skills","platforms":["antigravity","codex","claude-code"],"path":"skills/stitch-extract-design-md/SKILL.md"},{"name":"figma","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"Figma MCP 设计上下文提取与变量衔接规范（Figma）","summary":"通过 Figma MCP 获取设计稿结构、截图、Design Tokens 与切图资产，并将设计节点严格映射为生产前端代码。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/figma/SKILL.md"},{"name":"figma-implement-design","group":"motion-figma","groupLabel":"动效 3D 与 Figma/Stitch","title":"Figma 节点 1:1 像素级还原前端实现工作流（Figma Implement）","summary":"围绕 Figma URL / node-id 建立取稿、变量映射、资产下载与视觉一致性验收闭环，确保 1:1 还原设计稿。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/figma-implement-design/SKILL.md"},{"name":"diagram-design","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"54 种出版级 HTML/SVG 专业图表生成器（Diagram Design）","summary":"覆盖架构图、流程图、时序图、ER 图、桑基图、漏斗图与甘特图等 54 类图表，支持 Mermaid/Draw.io 导入与导出。","sourceRepo":"cathrynlavery/diagram-design","platforms":["antigravity","codex","claude-code"],"path":"skills/diagram-design/SKILL.md"},{"name":"archify","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"交互式系统架构图与一页式图解引擎（Archify）","summary":"将系统架构、代码证据或业务流程生成支持明暗主题、动效推演与 SVG/WebM 导出的独立可探索 HTML 图解页。","sourceRepo":"tt-a1i/archify","platforms":["antigravity","codex","claude-code"],"path":"skills/archify/SKILL.md"},{"name":"frontend-slides","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"零依赖高动效 HTML 演示文稿生成（Frontend Slides）","summary":"从零创作或将 PPT/PPTX 转为单文件浏览器演示文稿，具备 16:9 零溢出锁定、视觉方向探索与丝滑转场。","sourceRepo":"zarazhangrui/frontend-slides","platforms":["antigravity","codex","claude-code"],"path":"skills/frontend-slides/SKILL.md"},{"name":"pptx-surgical","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"现有 .pptx 幻灯片无损局部微创编辑（PPTX Surgical）","summary":"仅修改点名页的标题、正文与数据，逐字节保留原始母版、think-cell、内嵌表格与字体而不重打包整套 PPT。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/pptx-surgical/SKILL.md"},{"name":"kimi-design","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"信息图、社交海报与排版简历 DSL 生成（Kimi Design）","summary":"通过结构化 YAML DSL（.pptd）编排文字、图形、图片、表格与图表，稳定导出高清晰度海报长图或 PPTX。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/kimi-design/SKILL.md"},{"name":"banner-design","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"多平台广告主图、网站首屏横幅与社媒头图设计（Banner Design）","summary":"提供极简、复古、波普、玻璃拟态、双色调与社论排版等艺术方向，输出适配 X/YouTube/广告投放的多尺寸横幅规范。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/banner-design/SKILL.md"},{"name":"beautiful-article","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"期刊杂志级长文章视觉编排与阅读体验（Beautiful Article）","summary":"为独立博客、深度报道与技术长文注入出版级网格比例、引文区块、首字下沉与图注节奏。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/beautiful-article/SKILL.md"},{"name":"imagegen","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"OpenAI Image API 商业产品图、首屏主视觉与修图 CLI（ImageGen）","summary":"通过内置 CLI 结构化生成网站 Hero 视觉、产品棚拍图、概念图与批量透明底/遮罩修图，确保可复现出图。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/imagegen/SKILL.md"},{"name":"image-to-video","group":"media-slides","groupLabel":"图表 PPT 与视觉媒体","title":"Google Gemini Veo 图生视频与产品运镜脚本（Image-to-Video）","summary":"将本地产品静物图、首尾帧或整文件夹素材一键转化为 24fps 影院级运镜产品短视频，内置 6 套镜头预设。","sourceRepo":"holz2022/web-design-sucaiku","platforms":["antigravity","codex","claude-code"],"path":"skills/image-to-video/SKILL.md"}]</script>
 
   <dialog id="demo-dialog" class="fx-dialog">
     <div class="tag-kicker">@STARTING-STYLE NATIVE DIALOG</div>
@@ -1044,6 +1109,55 @@ ${topicInp.value.trim()}`;
       } catch {
         outArea.select();
       }
+    });
+
+    // Exhibition 06: Design Agent Skills Grid & New-PC Copy Actions
+    const skillsSeedEl = document.getElementById('skills-seed');
+    const skillsGrid = document.getElementById('skills-grid');
+    let allDesignSkills = [];
+    try {
+      allDesignSkills = JSON.parse(skillsSeedEl?.textContent || '[]');
+    } catch { allDesignSkills = []; }
+
+    const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const renderSkillsGrid = (filter) => {
+      if (!skillsGrid) return;
+      const list = filter === 'all' ? allDesignSkills : allDesignSkills.filter((s) => s.group === filter);
+      skillsGrid.innerHTML = list.map((s) => `
+        <article class="skill-card">
+          <div class="skill-card-head">
+            <span class="skill-slug">${escHtml(s.name)}</span>
+            <span class="tag-kicker" style="margin:0;">${escHtml(s.groupLabel)}</span>
+          </div>
+          <h3>${escHtml(s.title)}</h3>
+          <p>${escHtml(s.summary)}</p>
+          <div class="skill-card-foot">
+            <a href="./${escHtml(s.path)}" style="color:inherit;">查看 SKILL.md</a>
+            <button type="button" class="pill-btn fx-pressable" data-copy-cmd="npx --yes skills add holz2022/web-design-sucaiku --skill ${escHtml(s.name)} -g -y" style="padding:0.28rem 0.65rem;font-size:0.74rem;">复制单项安装</button>
+          </div>
+        </article>
+      `).join('');
+    };
+    renderSkillsGrid('all');
+
+    document.querySelectorAll('[data-skill-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-skill-filter') || 'all';
+        document.querySelectorAll('[data-skill-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderSkillsGrid(filter);
+      });
+    });
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy-cmd]');
+      if (!btn) return;
+      const cmd = btn.getAttribute('data-copy-cmd');
+      if (!cmd) return;
+      try { await navigator.clipboard.writeText(cmd); } catch {}
+      const old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.textContent = old; }, 1400);
     });
   </script>
 </body>

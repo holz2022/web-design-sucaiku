@@ -1,0 +1,51 @@
+{
+  "name": "holz-web-design-sucaiku",
+  "owner": {
+    "name": "holz2022",
+    "url": "https://github.com/holz2022/web-design-sucaiku"
+  },
+  "metadata": {
+    "description": "Unified Web Design Assets Library & 30 Curated Design Agent Skills (architecture, anti-slop craft, typography, layout, UI polish, 3D scroll, Figma/Stitch tokens, diagrams, slides, posters & visual media) for cross-machine reuse.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "web-design-suite",
+      "description": "30 curated design-related skills paired with 8 aesthetic archetypes, 16 craft guides, 9 zero-dependency CSS/JS snippets, and 4 production HTML templates.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/handcrafted-web-design",
+        "./skills/hallmark",
+        "./skills/design-taste-frontend",
+        "./skills/ui-ux-pro-max",
+        "./skills/frontend-design",
+        "./skills/redesign-existing-projects",
+        "./skills/web-design-guidelines",
+        "./skills/better-interface",
+        "./skills/better-typography",
+        "./skills/better-layout",
+        "./skills/better-ui",
+        "./skills/emil-design-eng",
+        "./skills/apple-design",
+        "./skills/standalone-ui-blocks",
+        "./skills/scroll-world",
+        "./skills/animate",
+        "./skills/clone-website",
+        "./skills/taste-design",
+        "./skills/stitch-extract-design-md",
+        "./skills/figma",
+        "./skills/figma-implement-design",
+        "./skills/diagram-design",
+        "./skills/archify",
+        "./skills/frontend-slides",
+        "./skills/pptx-surgical",
+        "./skills/kimi-design",
+        "./skills/banner-design",
+        "./skills/beautiful-article",
+        "./skills/imagegen",
+        "./skills/image-to-video"
+      ]
+    }
+  ]
+}

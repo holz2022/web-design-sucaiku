@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "repository": "holz2022/web-design-sucaiku",
+  "description": "Tracked upstream open-source design skills bundled inside holz2022/web-design-sucaiku",
+  "sources": [
+    {
+      "name": "hallmark",
+      "repo": "nutlope/hallmark",
+      "branch": "main",
+      "subpath": "skills/hallmark",
+      "lastSyncedSha": "f1b81ff2714998c8f5ba71fd14114c48a346e18f"
+    },
+    {
+      "name": "design-taste-frontend",
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "main",
+      "subpath": "skills/taste-skill",
+      "lastSyncedSha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "main",
+      "subpath": ".claude/skills/ui-ux-pro-max",
+      "lastSyncedSha": "068e4d70a4fe1b39fe1015014b50469b7a2c7c8e"
+    },
+    {
+      "name": "scroll-world",
+      "repo": "oso95/scroll-world",
+      "branch": "main",
+      "subpath": "skills/scroll-world",
+      "lastSyncedSha": "9d8cb20b9f6e595e5e7a6d5a9f54607db7969e35"
+    },
+    {
+      "name": "better-interface",
+      "repo": "jakubkrehel/skills",
+      "branch": "main",
+      "subpath": "skills/better-interface",
+      "lastSyncedSha": "96c4f1d28e88c2cfed76840dd221f845fd0a1368"
+    },
+    {
+      "name": "better-typography",
+      "repo": "jakubkrehel/skills",
+      "branch": "main",
+      "subpath": "skills/better-typography",
+      "lastSyncedSha": "96c4f1d28e88c2cfed76840dd221f845fd0a1368"
+    },
+    {
+      "name": "better-layout",
+      "repo": "jakubkrehel/skills",
+      "branch": "main",
+      "subpath": "skills/better-layout",
+      "lastSyncedSha": "96c4f1d28e88c2cfed76840dd221f845fd0a1368"
+    },
+    {
+      "name": "better-ui",
+      "repo": "jakubkrehel/skills",
+      "branch": "main",
+      "subpath": "skills/better-ui",
+      "lastSyncedSha": "96c4f1d28e88c2cfed76840dd221f845fd0a1368"
+    },
+    {
+      "name": "frontend-slides",
+      "repo": "zarazhangrui/frontend-slides",
+      "branch": "main",
+      "subpath": ".",
+      "lastSyncedSha": "c725e52f163c5e61d340d33a02d8fe7f7f781c08"
+    },
+    {
+      "name": "diagram-design",
+      "repo": "cathrynlavery/diagram-design",
+      "branch": "main",
+      "subpath": "skills/diagram-design",
+      "lastSyncedSha": "f9d874e92cb48f31f0a512a022d556159a41bb6f"
+    },
+    {
+      "name": "archify",
+      "repo": "tt-a1i/archify",
+      "branch": "main",
+      "subpath": "archify",
+      "lastSyncedSha": "6107725d7b74ee2b42317b4d3f22b37039a8e2ff"
+    },
+    {
+      "name": "clone-website",
+      "repo": "JCodesMore/ai-website-cloner-template",
+      "branch": "master",
+      "subpath": ".agents/skills/clone-website",
+      "lastSyncedSha": "3497b55f42df53e63722b788e9a9801417d9a7b9"
+    },
+    {
+      "name": "taste-design",
+      "repo": "google-labs-code/stitch-skills",
+      "branch": "main",
+      "subpath": "plugins/stitch-utilities/skills/taste-design",
+      "lastSyncedSha": "efba9344675c616cf7cb29e2058515f38f865604"
+    },
+    {
+      "name": "stitch-extract-design-md",
+      "repo": "google-labs-code/stitch-skills",
+      "branch": "main",
+      "subpath": "plugins/stitch-design/skills/extract-design-md",
+      "lastSyncedSha": "efba9344675c616cf7cb29e2058515f38f865604"
+    },
+    {
+      "name": "web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "branch": "main",
+      "subpath": "skills/web-design-guidelines"
+    }
+  ]
+}

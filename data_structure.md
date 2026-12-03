@@ -51,3 +51,16 @@
 | [`snippets/shader-canvas.js`](./snippets/shader-canvas.js) | 零依赖 WebGL2 流体网格/极光/等高线着色器画布（含懒渲染与 `reduced-motion` 兜底） | 原生 ES Module（零依赖 WebGL2） |
 | [`snippets/creative-blocks.js`](./snippets/creative-blocks.js) | 包豪斯/大理石程序化 SVG 图形生成、字符波浪拆解、乱码解码、数字滚动、手绘标注、对比滑块与交互粒子星云 | 原生 ES Module（零依赖） |
 | [`snippets/svg-filters.html`](./snippets/svg-filters.html) | 6 组可复用 SVG 滤镜（液态粘连/流体波纹/折射玻璃/RGB 色散/胶片噪点）+ 4 组归一化遮罩 + 原生悬停驱动器 | 纯 HTML SVG + CSS + 原生 JS |
+
+
+<!-- DESIGN_SKILLS_INDEX_START -->
+### 设计技能与跨设备复用目录（新增）
+
+| 文件 / 目录 | 说明 | 适用对象 |
+| :--- | :--- | :--- |
+| [`skills/`](./skills) | **30 项完整设计类 Agent Skills**（架构、去 AI 味、排版、动效、Figma/Stitch、图表、PPT、视觉媒体） | Antigravity / Codex / Claude Code 等 AI 工具 |
+| [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | `npx skills add holz2022/web-design-sucaiku` 自动发现清单 | 新电脑 CLI 一键安装 |
+| [`BOOTSTRAP.md`](./BOOTSTRAP.md) | 换新电脑全套设计与素材恢复手册（macOS / Linux / Windows PowerShell） | 新设备初始化与日常同步 |
+| [`scripts/sync_from_cloud.sh`](./scripts/sync_from_cloud.sh) & [`.ps1`](./scripts/sync_from_cloud.ps1) | 云仓增量同步全部设计技能到本机多智能体目录（不破坏非设计技能） | 跨终端同步脚本 |
+| [`scripts/validate_repo.mjs`](./scripts/validate_repo.mjs) | 全仓清单一致性、YAML 头、相对链接、密钥与路径泄露自动体检 | CI / 本地发版校验 |
+| [`upstream-sources.json`](./upstream-sources.json) | 开源社区上游设计仓库来源与固定 Commit SHA 清单 | 版本溯源与升级参考 |

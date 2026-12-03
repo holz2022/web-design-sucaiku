@@ -46,3 +46,39 @@
 - [snippets/shader-canvas.js](./snippets/shader-canvas.js): Vanilla WebGL2 shader canvas (`silk-mesh`, `aurora-ribbon`, `topo-contour`) with DPR cap, IntersectionObserver pause, and reduced-motion static fallback.
 - [snippets/creative-blocks.js](./snippets/creative-blocks.js): Vanilla ES module for procedural Bauhaus/Marble SVG graphics, SplitWave typography, scramble decode, animated count-up, hand-drawn highlights, comparison slider, and 2D particle constellation.
 - [snippets/svg-filters.html](./snippets/svg-filters.html): 6 reusable SVG `<filter>` presets (gooey, liquid turbulence, liquid glass, RGB split, film grain, scroll blur) + 4 `clipPath` masks + vanilla hover controller.
+
+
+# Design Agent Skills Index (30 Skills)
+
+> Install all 30 design skills on any machine: `npx --yes skills add holz2022/web-design-sucaiku -g -y` (see [BOOTSTRAP.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/BOOTSTRAP.md))
+
+- [skills/handcrafted-web-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/handcrafted-web-design/SKILL.md): 资深前端手搓感网页构建协议（Handcrafted Web Design） — 结合 web-design-sucaiku 8 大流派与去 AI 味七大铁律，直接调用零依赖 CSS/ES Module 积木构建手搓级网页。
+- [skills/hallmark/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/hallmark/SKILL.md): 反 AI 味网页设计协议与审美审计（Hallmark） — 通过结构差异化、Token 锁定、反模板门禁与自检评分消除千篇一律的 AI 网页感，支持新建、审计、重构与 DNA 提取。
+- [skills/design-taste-frontend/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/design-taste-frontend/SKILL.md): 反模板审美与真浏览器门禁设计套件（Taste Skill v2.5.1） — 自带 69 张实拍图库、产品渲染、FX 着色器/组件原语、字体排版系统与无头浏览器一致性门禁脚本的完整工程套件。
+- [skills/ui-ux-pro-max/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/ui-ux-pro-max/SKILL.md): 全栈 UI/UX 设计智能知识库（UI/UX Pro Max） — 内置 80 套视觉风格、194 套行业配色、74 组字体配对、141 条 UX 准则与 23 种技术栈规范的本地可检索设计引擎。
+- [skills/frontend-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/frontend-design/SKILL.md): 设计总监视角前端界面设计指南（Frontend Design） — 从题材本质出发制定鲜明视觉方向、字体个性与高定版式细节，适用于落地页、后台面板与创意 Web 应用。
+- [skills/redesign-existing-projects/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/redesign-existing-projects/SKILL.md): 存量网站审美审计与无损改版升级（Redesign） — 在不破坏既有业务逻辑的前提下，对现有网页或应用进行去模板化审计并系统提升视觉质感，兼容任意 CSS 技术栈。
+- [skills/web-design-guidelines/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/web-design-guidelines/SKILL.md): Vercel Web 界面规范与无障碍审计（Web Interface Guidelines） — 依据 Vercel Web Interface Guidelines 对界面交互、无障碍、表单、聚焦态与前端最佳实践做系统性合规检查。
+- [skills/better-interface/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/better-interface/SKILL.md): 七维度 UI/UX 界面评审编排器（Better Interface） — 联动无障碍、布局、文案、排版、色彩、UI 抛光与动效 7 个专业检查面，输出按影响排序的一站式界面体检报告。
+- [skills/better-typography/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/better-typography/SKILL.md): 精密网页字体与排版细节打磨（Better Typography） — 系统校准字阶比例、无单位行高、最优行宽、等宽数字 tabular-nums、悬垂标点与换行截断细节。
+- [skills/better-layout/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/better-layout/SKILL.md): 空间结构、对齐与多语言自适应布局（Better Layout） — 以留白层级取代无意义边框盒，并从视口缩放、长语种翻译膨胀与 RTL 镜像对响应式网格进行结构耐压校核。
+- [skills/better-ui/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/better-ui/SKILL.md): 表面质感、同心圆角与图标细节抛光（Better UI） — 用具体工程参数打磨半透明描边、同心圆角半径（outer = inner + padding）、光学对齐、复合阴影与图标状态。
+- [skills/emil-design-eng/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/emil-design-eng/SKILL.md): Emil Kowalski 交互工艺与微动效准则（Design Engineering） — 聚焦高性能动效曲线、可打断交互、触摸设备热区、极克制过渡时长与现代 Web 组件手感打磨。
+- [skills/apple-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/apple-design/SKILL.md): Apple 人机交互、物理弹簧与半透明材质规范（Apple Design） — 将苹果原生手势物理、弹簧阻尼参数、可打断 Sheet 转场、光学字距与克制质感体系迁移至 Web 界面。
+- [skills/standalone-ui-blocks/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/standalone-ui-blocks/SKILL.md): 高定独立网页组件与局部积木锻造（Standalone UI Blocks） — 不重写整站，仅按需精准打造定价开关卡、参数筛选表、手风琴、对比滑块或硬件视窗等高复用局部组件。
+- [skills/scroll-world/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/scroll-world/SKILL.md): 3D 沉浸式滚轮一镜到底落地页生成（Scroll World） — 通过场景分镜采访、无切镜镜头飞行视频管线与跨框架滚轮擦洗（scroll-scrub）引擎打造影院级 3D 官网。
+- [skills/animate/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/animate/SKILL.md): 从零设计网页动效与物理交互状态（Animate） — 按“是否需要动效、运动意图、工具选型、缓动曲线与打断退出状态”顺序落地真实可运行的前端动画代码。
+- [skills/clone-website/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/clone-website/SKILL.md): 网页布局、样式、动效与资源高精度复刻（Clone Website） — 逆向拆解参考网站的视觉层级、响应式断点、图片素材与 Framer/CSS 交互动画并重建为可维护工程代码。
+- [skills/taste-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/taste-design/SKILL.md): Google Stitch 语义化 DESIGN.md 规范编译（Taste Design） — Google 官方 Stitch 技能，将反模板审美准则编译为配色 Token、排版尺度与动态约束完备的语义化 DESIGN.md。
+- [skills/stitch-extract-design-md/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/stitch-extract-design-md/SKILL.md): 从源码或线上 URL 逆向提取 DESIGN.md（Stitch Extract） — 扫描现有前端仓库或在线网址的 Tailwind、CSS 变量与组件样式，一键反向沉淀标准 DESIGN.md 设计系统文档。
+- [skills/figma/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/figma/SKILL.md): Figma MCP 设计上下文提取与变量衔接规范（Figma） — 通过 Figma MCP 获取设计稿结构、截图、Design Tokens 与切图资产，并将设计节点严格映射为生产前端代码。
+- [skills/figma-implement-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/figma-implement-design/SKILL.md): Figma 节点 1:1 像素级还原前端实现工作流（Figma Implement） — 围绕 Figma URL / node-id 建立取稿、变量映射、资产下载与视觉一致性验收闭环，确保 1:1 还原设计稿。
+- [skills/diagram-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/diagram-design/SKILL.md): 54 种出版级 HTML/SVG 专业图表生成器（Diagram Design） — 覆盖架构图、流程图、时序图、ER 图、桑基图、漏斗图与甘特图等 54 类图表，支持 Mermaid/Draw.io 导入与导出。
+- [skills/archify/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/archify/SKILL.md): 交互式系统架构图与一页式图解引擎（Archify） — 将系统架构、代码证据或业务流程生成支持明暗主题、动效推演与 SVG/WebM 导出的独立可探索 HTML 图解页。
+- [skills/frontend-slides/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/frontend-slides/SKILL.md): 零依赖高动效 HTML 演示文稿生成（Frontend Slides） — 从零创作或将 PPT/PPTX 转为单文件浏览器演示文稿，具备 16:9 零溢出锁定、视觉方向探索与丝滑转场。
+- [skills/pptx-surgical/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/pptx-surgical/SKILL.md): 现有 .pptx 幻灯片无损局部微创编辑（PPTX Surgical） — 仅修改点名页的标题、正文与数据，逐字节保留原始母版、think-cell、内嵌表格与字体而不重打包整套 PPT。
+- [skills/kimi-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/kimi-design/SKILL.md): 信息图、社交海报与排版简历 DSL 生成（Kimi Design） — 通过结构化 YAML DSL（.pptd）编排文字、图形、图片、表格与图表，稳定导出高清晰度海报长图或 PPTX。
+- [skills/banner-design/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/banner-design/SKILL.md): 多平台广告主图、网站首屏横幅与社媒头图设计（Banner Design） — 提供极简、复古、波普、玻璃拟态、双色调与社论排版等艺术方向，输出适配 X/YouTube/广告投放的多尺寸横幅规范。
+- [skills/beautiful-article/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/beautiful-article/SKILL.md): 期刊杂志级长文章视觉编排与阅读体验（Beautiful Article） — 为独立博客、深度报道与技术长文注入出版级网格比例、引文区块、首字下沉与图注节奏。
+- [skills/imagegen/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/imagegen/SKILL.md): OpenAI Image API 商业产品图、首屏主视觉与修图 CLI（ImageGen） — 通过内置 CLI 结构化生成网站 Hero 视觉、产品棚拍图、概念图与批量透明底/遮罩修图，确保可复现出图。
+- [skills/image-to-video/SKILL.md](https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/skills/image-to-video/SKILL.md): Google Gemini Veo 图生视频与产品运镜脚本（Image-to-Video） — 将本地产品静物图、首尾帧或整文件夹素材一键转化为 24fps 影院级运镜产品短视频，内置 6 套镜头预设。

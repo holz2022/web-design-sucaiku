@@ -81,3 +81,23 @@ https://raw.githubusercontent.com/holz2022/web-design-sucaiku/main/llms.txt
 2. 展示型大标题是否使用流体字阶（`clamp(...)`）与紧凑字距（`-0.02em` ~ `-0.03em`），数字参数是否启用 `tabular-nums`？
 3. 是否避免了紫粉光晕背景、无意义发光边框、`scale(0)` 弹出动画与 `transition: all`？
 4. 所有滚动揭示与动态着色器是否在 `@media (prefers-reduced-motion: reduce)` 下安全退化为清晰可读静态排版？
+
+
+<!-- DESIGN_SKILLS_PROMPTS_START -->
+---
+
+## 新电脑复用全部 30 项设计 Skills（一句话启动）
+
+在新电脑终端执行一次即可恢复全部 30 项设计技能与素材底座：
+
+```bash
+npx --yes skills add holz2022/web-design-sucaiku -g -y
+# 或克隆完整素材库并同步全部本地 Agent 客户端：
+mkdir -p ~/ai-hub && git clone https://github.com/holz2022/web-design-sucaiku.git ~/ai-hub/web-design-sucaiku && bash ~/ai-hub/web-design-sucaiku/scripts/sync_from_cloud.sh --skip-pull
+```
+
+随后可在对话中按需组合调用：
+- **整站与去 AI 味**：`handcrafted-web-design` + `hallmark` + `design-taste-frontend` + `ui-ux-pro-max`
+- **界面精修与评审**：`better-interface` / `better-typography` / `better-layout` / `better-ui` / `emil-design-eng` / `apple-design`
+- **动效、3D 运镜与设计稿还原**：`scroll-world` / `animate` / `clone-website` / `taste-design` / `figma-implement-design`
+- **图表、PPT 与视觉媒体**：`diagram-design` / `archify` / `frontend-slides` / `pptx-surgical` / `banner-design` / `imagegen` / `image-to-video`
